@@ -633,5 +633,11 @@
     "c4Tps": 48,
     "c8Tps": 49,
     "notes": "125B MoE UD-Q2_K_XL (78.9GB); -ngl 66 ctx512k parallel2 fa1 q4_0-KV — best of 4 configs 2026-09-02; per-token decode identical to -ngl 999 parallel1 (30ms ITL) but +43% aggregate at c2"
+  },
+  {
+    "model": "qwen4:35b-a3b-balanced",
+    "hardware": "v620x2",
+    "lastTested": "2026-12-12",
+    "c1Tps": 73
   }
 ]
