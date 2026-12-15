@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "devstral-small-2",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the requested split (identity, then key constraint), with no preamble or filler, and correctly captures the run-ID derivation, directory scanning, and the composite `scenario:promptId:model` key scheme. The main flaw is an unsupported inference: the doc comments only state that `readMeta` and `latestRunId` return null, so asserting that 'every reader' (including `readTimings`, documented as returning a map) returns null on missing data is an overreach; the second sentence also bundles two constraints rather than isolating the single most important one, slightly diluting the answer.",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 840,
+    "conciseness": 890,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 38
+}

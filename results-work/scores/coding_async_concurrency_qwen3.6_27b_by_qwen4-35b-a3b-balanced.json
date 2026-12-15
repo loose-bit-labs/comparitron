@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers a correct, idiomatic worker-pool implementation with proper input validation, order-preserving result writes, and a brief usage example — all requirements met with no external libraries. The reasoning about synchronous cursor increments and the note on chunked Promise.all are accurate; minor nits include rejecting `limit = Infinity` via `Number.isInteger` and the extra error-collecting variant plus 'How it works' section, which is useful but beyond the requested scope and adds length.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 955,
+    "conciseness": 845,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 30
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "gemma4-qat:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asked for a one-sentence answer identifying what changed; the model correctly recognized the trick (the lid retains the water, so the cup returns to its original state) and delivered a single sentence with no preamble. The only weakness is a mild overreach: it asserts as fact that the lid kept the water in rather than flagging the assumption that the lid seals well enough to hold water inverted, and it doesn't acknowledge any trivial caveats. Format and length are fully compliant and tight.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 870,
+    "conciseness": 900,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 42
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "qwen3.5:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the requested split (identity, then design constraint), and the core characterization — a filesystem-backed run persistence layer keyed by a composite run ID with null-on-missing semantics — is well supported by the signatures. However, it over-claims in places: run IDs are timestamp-derived so 'deterministic' is wrong, 'one file per run' and 'the directory name' are inferences not stated in the doc comments, and 'every accessor returns null' overstates readTimings, which returns a map. The second sentence is dense and packs three separate assertions, making it a bit of a run-on, though there is no preamble or filler.",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 820,
+    "conciseness": 860,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 39
+}

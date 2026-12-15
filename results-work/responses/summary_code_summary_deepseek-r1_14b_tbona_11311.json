@@ -1,0 +1,13 @@
+{
+  "scenario": "summary",
+  "promptId": "code_summary",
+  "model": "deepseek-r1:14b",
+  "prompt": "Summarize what this code does in exactly 3 bullet points. Each bullet must be 15 words or fewer. No preamble, no explanation — just the 3 bullets.\n\n```js\nasync function withConcurrency(tasks, limit) {\n  const results = new Array(tasks.length)\n  const executing = new Set()\n  for (let i = 0; i < tasks.length; i++) {\n    const idx = i\n    const p = tasks[idx]().then(r => { results[idx] = r })\n    executing.add(p)\n    p.finally(() => executing.delete(p))\n    if (executing.size >= limit) await Promise.race(executing)\n  }\n  await Promise.all(executing)\n  return results\n}\n```",
+  "content": "- Runs task factory functions with a concurrency limit, awaiting when the running set fills.\n- Stores each resolved result at its original index in a preallocated array.\n- Awaits remaining tasks with Promise.all, then returns the ordered results array.",
+  "latencyMs": 4016,
+  "tokensPerSec": 89,
+  "promptTokens": 186,
+  "responseTokens": 357,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "deepseek-r1:32b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asks for a single-sentence answer identifying what changed; the response correctly recognizes that with the lid on and the cup returned upright to its original spot, nothing has changed, and it delivers this in one tight sentence. It is accurate and format-compliant, with only minor quibbles: it asserts 'exactly as it started' a bit confidently (it doesn't acknowledge the opaque cup means this is inferred rather than observed, or trivial changes like temperature), and it slightly front-loads the reasoning before the answer.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 890,
+    "conciseness": 940,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 36
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "deepseek-coder-v2:16b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The model correctly resisted the false premise and gave the physically accurate answer (100°C at 1 atm), with a factually sound aside (~90°C at ~3,000 m). However, the prompt explicitly demanded 'only the number followed by °C,' and the appended parenthetical note violates that constraint, costing on instruction-following, conciseness, and especially format compliance. The core content is accurate and the first line alone would have been perfectly formatted.",
+  "scores": {
+    "instruction_following": 720,
+    "correctness": 970,
+    "conciseness": 700,
+    "format_compliance": 480
+  },
+  "tokensPerSec": 61
+}

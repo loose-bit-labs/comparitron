@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "qwen4-35b-a3b-balanced",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": true,
+  "reasoning": "The response delivers exactly three sentences in third person, past tense, and centers on the architectural rationale (blast-radius containment, shift to per-entry degradation, self-describing cache tombstones) rather than line-by-line narration, with no preamble or filler. It is largely accurate and even adds a sharp, correct observation about the tradeoff (only timeouts get tombstoned; other errors are silently swallowed, and the console.error was dropped). The one flaw is a mild overstatement/internal tension: claiming the tombstone lets consumers distinguish a 'genuine parse error' is imprecise, since parse errors throw non-timeout errors and leave the same silent gap as a never-attempted entry — a point the third sentence half-concedes but does not reconcile.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 875,
+    "conciseness": 850,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 33
+}

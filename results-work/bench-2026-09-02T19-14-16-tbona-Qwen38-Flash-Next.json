@@ -1,0 +1,2626 @@
+{
+  "meta": {
+    "tool": "bench-parallel.js v2.2",
+    "mode": "full",
+    "started": "2026-09-02T19:14:16.114Z",
+    "durationS": "237.53",
+    "url": "http://localhost:11311/v1/chat/completions",
+    "model": "Qwen38-Flash-Next",
+    "maxTokens": 1024,
+    "temperature": 0.6,
+    "rounds": 5,
+    "warmup": 1,
+    "env": {
+      "modelPath": "",
+      "modelResolved": "/home/vgvm/models/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf",
+      "modelSizeBytes": 10946624,
+      "modelMtime": null,
+      "server": {
+        "modelPath": "/home/vgvm/models/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf",
+        "alias": "Qwen38-Flash-Next",
+        "ftype": "Q2_K - Medium",
+        "totalSlots": 1,
+        "build": "b10859-df9d4a507",
+        "sleeping": false,
+        "sampling": {
+          "temperature": 1,
+          "top_p": 0.949999988079071,
+          "top_k": 20,
+          "min_p": 0
+        }
+      },
+      "serverProc": {
+        "pid": null,
+        "matched": "backfill",
+        "gpuLayers": "999",
+        "ctxSize": "262144",
+        "parallel": "1",
+        "flashAttn": "1",
+        "cacheTypeK": "q4_0",
+        "cacheTypeV": "q4_0",
+        "contBatching": true,
+        "specType": "none",
+        "cmdline": "<-ngl 999 -c 262144 --parallel 1; run aborted by manual service restart>"
+      }
+    },
+    "ggufBytes": 10946624,
+    "cards": 2,
+    "busGbps": null,
+    "serverProps": {
+      "default_generation_settings": {
+        "params": {
+          "seed": 4294967295,
+          "temperature": 1,
+          "dynatemp_range": 0,
+          "dynatemp_exponent": 1,
+          "top_k": 20,
+          "top_p": 0.949999988079071,
+          "min_p": 0,
+          "top_n_sigma": -1,
+          "xtc_probability": 0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1,
+          "presence_penalty": 0,
+          "frequency_penalty": 0,
+          "dry_multiplier": 0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "mirostat": 0,
+          "mirostat_tau": 5,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1,
+          "adaptive_decay": 0.8999999761581421,
+          "max_tokens": -1,
+          "n_predict": -1,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "n_probs": 0,
+          "min_keep": 0,
+          "chat_format": "Content-only",
+          "reasoning_format": "none",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "n_ctx": 262144
+      },
+      "total_slots": 1,
+      "model_alias": "Qwen38-Flash-Next",
+      "model_ftype": "Q2_K - Medium",
+      "model_path": "/home/vgvm/models/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf",
+      "modalities": {
+        "vision": false,
+        "video": false,
+        "audio": false
+      },
+      "media_marker": "<__media_VFd0yROgMDg26zKiKsBtg1l5hLznLixX__>",
+      "endpoint_slots": true,
+      "endpoint_props": false,
+      "endpoint_metrics": false,
+      "ui": true,
+      "ui_settings": {},
+      "chat_template": "{%- set template_version = \"qwen3.8-froggeric-v22.1\" %}\n{%- set _tool_format = tool_call_format if tool_call_format is defined else 'xml' %}\n{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- set add_vision_id = add_vision_id if add_vision_id is defined else false %}\n{%- set enable_thinking = enable_thinking if enable_thinking is defined else true %}\n{%- set auto_disable_thinking_with_tools = auto_disable_thinking_with_tools if auto_disable_thinking_with_tools is defined else false %}\n{%- if preserve_reasoning is defined and preserve_reasoning is not none %}\n    {%- set _preserve_thinking = preserve_reasoning %}\n{%- elif preserve_thinking is defined and preserve_thinking is not none %}\n    {%- set _preserve_thinking = preserve_thinking %}\n{%- else %}\n    {%- set _preserve_thinking = true %}\n{%- endif %}\n{%- set max_tool_arg_chars = max_tool_arg_chars if max_tool_arg_chars is defined else 0 %}\n{%- set max_tool_response_chars = max_tool_response_chars if max_tool_response_chars is defined else 0 %}\n{%- set _has_tools = (tools is defined and tools and tools is iterable and tools is not mapping) %}\n{%- set _effort_raw = (reasoning_effort | string | lower) if reasoning_effort is defined and reasoning_effort is not none else 'medium' %}\n{%- set _initial_thinking = enable_thinking %}\n{%- set _initial_effort = 'medium' %}\n{%- if _effort_raw == 'none' %}\n    {%- set _initial_thinking = false %}\n    {%- set _initial_effort = 'medium' %}\n{%- elif _effort_raw == 'minimal' or _effort_raw == 'low' %}\n    {%- set _initial_effort = 'low' %}\n{%- elif _effort_raw == 'high' or _effort_raw == 'xhigh' or _effort_raw == 'max' %}\n    {%- set _initial_effort = 'xhigh' %}\n{%- else %}\n    {%- set _initial_effort = 'medium' %}\n{%- endif %}\n{%- set ns_state = namespace(thinking=_initial_thinking, effort=_initial_effort) %}\n{%- if auto_disable_thinking_with_tools and _has_tools %}\n    {%- set ns_state.thinking = false %}\n{%- endif %}\n{%- for msg in messages %}\n    {%- if msg.role == 'system' or msg.role == 'developer' or msg.role == 'user' %}\n        {%- if msg.content is string %}\n            {%- if '<|think_off|>' in msg.content %}\n                {%- set ns_state.thinking = false %}\n            {%- elif '<|think_on|>' in msg.content %}\n                {%- set ns_state.thinking = true %}\n            {%- elif '<|think_xhigh|>' in msg.content or '<|think_high|>' in msg.content %}\n                {%- set ns_state.thinking = true %}\n                {%- set ns_state.effort = 'xhigh' %}\n            {%- elif '<|think_low|>' in msg.content or '<|think_minimal|>' in msg.content %}\n                {%- set ns_state.thinking = true %}\n                {%- set ns_state.effort = 'low' %}\n            {%- elif '<|think_medium|>' in msg.content %}\n                {%- set ns_state.thinking = true %}\n                {%- set ns_state.effort = 'medium' %}\n            {%- endif %}\n        {%- elif msg.content is iterable and msg.content is not mapping %}\n            {%- for item in msg.content %}\n                {%- if item is string %}\n                    {%- set _item_text = item %}\n                {%- elif item is mapping and 'text' in item and item.text is string %}\n                    {%- set _item_text = item.text %}\n                {%- else %}\n                    {%- set _item_text = '' %}\n                {%- endif %}\n                {%- if _item_text %}\n                    {%- if '<|think_off|>' in _item_text %}\n                        {%- set ns_state.thinking = false %}\n                    {%- elif '<|think_on|>' in _item_text %}\n                        {%- set ns_state.thinking = true %}\n                    {%- elif '<|think_xhigh|>' in _item_text or '<|think_high|>' in _item_text %}\n                        {%- set ns_state.thinking = true %}\n                        {%- set ns_state.effort = 'xhigh' %}\n                    {%- elif '<|think_low|>' in _item_text or '<|think_minimal|>' in _item_text %}\n                        {%- set ns_state.thinking = true %}\n                        {%- set ns_state.effort = 'low' %}\n                    {%- elif '<|think_medium|>' in _item_text %}\n                        {%- set ns_state.thinking = true %}\n                        {%- set ns_state.effort = 'medium' %}\n                    {%- endif %}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- set reasoning_instructions = '' %}\n{%- if ns_state.thinking %}\n    {%- if ns_state.effort == 'xhigh' %}\n        {%- set reasoning_instructions = 'Reasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.' %}\n    {%- elif ns_state.effort == 'low' %}\n        {%- set reasoning_instructions = 'Reasoning effort is set to low. Keep your thinking brief and focused, moving directly to the conclusion without unnecessary elaboration.' %}\n    {%- endif %}\n{%- endif %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if item is mapping %}\n                {%- if item.type == 'image' or 'image' in item or 'image_url' in item %}\n                    {%- if is_system_content %}\n                        {{- raise_exception('System message cannot contain images.') }}\n                    {%- endif %}\n                    {%- if do_vision_count %}\n                        {%- set image_count.value = image_count.value + 1 %}\n                    {%- endif %}\n                    {%- if add_vision_id %}\n                        {{- 'Picture ' ~ image_count.value ~ ': ' }}\n                    {%- endif %}\n                    {{- '<|vision_start|><|image_pad|><|vision_end|>' }}\n                {%- elif item.type == 'video' or 'video' in item %}\n                    {%- if is_system_content %}\n                        {{- raise_exception('System message cannot contain videos.') }}\n                    {%- endif %}\n                    {%- if do_vision_count %}\n                        {%- set video_count.value = video_count.value + 1 %}\n                    {%- endif %}\n                    {%- if add_vision_id %}\n                        {{- 'Video ' ~ video_count.value ~ ': ' }}\n                    {%- endif %}\n                    {{- '<|vision_start|><|video_pad|><|vision_end|>' }}\n                {%- elif 'text' in item %}\n                    {{- item.text }}\n                {%- else %}\n                    {{- raise_exception('Unexpected item type in content.') }}\n                {%- endif %}\n            {%- else %}\n                {{- item | string }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif content is none or content is undefined %}\n        {{- '' }}\n    {%- else %}\n        {{- raise_exception('Unexpected content type.') }}\n    {%- endif %}\n{%- endmacro %}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- set _first_role = messages[0].role %}\n{%- if _first_role == 'system' or _first_role == 'developer' %}\n    {%- set _sys_msg = messages[0] %}\n    {%- set _msgs = messages[1:] %}\n{%- else %}\n    {%- set _sys_msg = none %}\n    {%- set _msgs = messages %}\n{%- endif %}\n{%- set _sc = '' %}\n{%- if _sys_msg is not none %}\n    {%- set _sc = render_content(_sys_msg.content, false, true) | trim %}\n    {%- if '<|think_off|>' in _sc %}{%- set _sc = _sc.split('<|think_off|>') | join('') | trim %}{%- endif %}\n    {%- if '<|think_on|>' in _sc %}{%- set _sc = _sc.split('<|think_on|>') | join('') | trim %}{%- endif %}\n    {%- if '<|think_xhigh|>' in _sc %}{%- set _sc = _sc.split('<|think_xhigh|>') | join('') | trim %}{%- endif %}\n    {%- if '<|think_high|>' in _sc %}{%- set _sc = _sc.split('<|think_high|>') | join('') | trim %}{%- endif %}\n    {%- if '<|think_medium|>' in _sc %}{%- set _sc = _sc.split('<|think_medium|>') | join('') | trim %}{%- endif %}\n    {%- if '<|think_low|>' in _sc %}{%- set _sc = _sc.split('<|think_low|>') | join('') | trim %}{%- endif %}\n    {%- if '<|think_minimal|>' in _sc %}{%- set _sc = _sc.split('<|think_minimal|>') | join('') | trim %}{%- endif %}\n{%- endif %}\n{%- if _has_tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if reasoning_instructions %}\n        {{- reasoning_instructions + '\\n\\n' }}\n    {%- endif %}\n    {{- '# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>' }}\n    {%- for tool in tools %}\n        {{- '\\n' }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- '\\n</tools>' }}\n    {%- if _tool_format == 'json' %}\n        {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<think>\\nBrief explanation of tool call\\n</think>\\n<tool_call>\\n{\"name\": \"example_function_name\", \"arguments\": {\"example_parameter_1\": \"value_1\", \"example_parameter_2\": \"This is the value for the second parameter\"}}\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- You can use the <think></think> block to plan your next tool call OR to synthesize data and formulate your final response to the user.\\n- ALL explanation and reasoning MUST be placed strictly inside the <think></think> block.\\n- Function calls MUST follow the specified format: a single JSON object with \"name\" and \"arguments\" keys inside <tool_call></tool_call> XML tags.\\n- If you choose to call a tool, you MUST output the <tool_call> block IMMEDIATELY after thinking, with NO conversational text before it.\\n- The <tool_call> tag MUST be at the very beginning of a new line, with NO spaces or indentation before it.\\n- To call multiple functions, output a separate, completely closed <tool_call></tool_call> block for EACH function. Do NOT nest <tool_call> blocks.\\n- If you have all necessary data, provide your final answer directly to the user without any tool call.\\n</IMPORTANT>' }}\n    {%- else %}\n        {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<think>\\nBrief explanation of tool call\\n</think>\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- You can use the <think></think> block to plan your next tool call OR to synthesize data and formulate your final response to the user.\\n- ALL explanation and reasoning MUST be placed strictly inside the <think></think> block.\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags.\\n- If you choose to call a tool, you MUST output the <tool_call> block IMMEDIATELY after thinking, with NO conversational text before it.\\n- The <tool_call> and <function> tags MUST be at the very beginning of a new line, with NO spaces or indentation before them.\\n- To call multiple functions, output a separate, completely closed <tool_call></tool_call> block for EACH function. Do NOT nest <tool_call> blocks.\\n- If you have all necessary data, provide your final answer directly to the user without any tool call.\\n</IMPORTANT>' }}\n    {%- endif %}\n    {%- if _sc %}\n        {{- '\\n\\n' + _sc }}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if _sc %}\n        {{- '<|im_start|>system\\n' + (reasoning_instructions + '\\n\\n' if reasoning_instructions else '') + _sc + '<|im_end|>\\n' }}\n    {%- elif reasoning_instructions %}\n        {{- '<|im_start|>system\\n' + reasoning_instructions + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set _last_idx = _msgs | length - 1 %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=_last_idx) %}\n{%- for message in _msgs[::-1] %}\n    {%- set index = (_msgs | length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == 'user' %}\n        {%- set _rc = render_content(message.content, false) | trim %}\n        {%- if not (_rc.startswith('<tool_response>') and _rc.endswith('</tool_response>')) %}\n            {%- set ns.multi_step_tool = false %}\n            {%- set ns.last_query_index = index %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if ns.multi_step_tool %}\n    {%- if _last_idx > 50 %}\n        {%- set ns.last_query_index = _last_idx %}\n    {%- else %}\n        {%- set ns.last_query_index = 0 %}\n    {%- endif %}\n{%- endif %}\n{%- set ns2 = namespace(prev_role='', consecutive_failures=0) %}\n{%- for message in _msgs %}\n    {%- set is_system = (message.role == \"system\" or message.role == \"developer\") %}\n    {%- set content = render_content(message.content, true, is_system) | trim %}\n    {%- if is_system or message.role == 'user' %}\n        {%- if '<|think_off|>' in content %}{%- set content = content.split('<|think_off|>') | join('') | trim %}{%- endif %}\n        {%- if '<|think_on|>' in content %}{%- set content = content.split('<|think_on|>') | join('') | trim %}{%- endif %}\n        {%- if '<|think_xhigh|>' in content %}{%- set content = content.split('<|think_xhigh|>') | join('') | trim %}{%- endif %}\n        {%- if '<|think_high|>' in content %}{%- set content = content.split('<|think_high|>') | join('') | trim %}{%- endif %}\n        {%- if '<|think_medium|>' in content %}{%- set content = content.split('<|think_medium|>') | join('') | trim %}{%- endif %}\n        {%- if '<|think_low|>' in content %}{%- set content = content.split('<|think_low|>') | join('') | trim %}{%- endif %}\n        {%- if '<|think_minimal|>' in content %}{%- set content = content.split('<|think_minimal|>') | join('') | trim %}{%- endif %}\n    {%- endif %}\n    {%- if is_system %}\n        {{- '<|im_start|>system\\n' + content + '<|im_end|>\\n' }}\n    {%- elif message.role == 'user' %}\n        {%- set ns2.consecutive_failures = 0 %}\n        {{- '<|im_start|>user\\n' + content + '<|im_end|>\\n' }}\n    {%- elif message.role == 'assistant' %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- if message.reasoning_content is string %}\n                {%- set reasoning_content = message.reasoning_content %}\n            {%- else %}\n                {%- set reasoning_content = message.reasoning_content | string %}\n            {%- endif %}\n        {%- elif message.thinking is defined and message.thinking is not none %}\n            {%- if message.thinking is string %}\n                {%- set reasoning_content = message.thinking %}\n            {%- else %}\n                {%- set reasoning_content = message.thinking | string %}\n            {%- endif %}\n        {%- else %}\n            {%- set _think_end = '' %}\n            {%- if content.startswith('</think>') %}\n                {%- set _think_end = '</think>' %}\n            {%- elif content.startswith('</thinking>') %}\n                {%- set _think_end = '</thinking>' %}\n            {%- elif '\\n</think>' in content %}\n                {%- set _think_end = '\\n</think>' %}\n            {%- elif '\\n</thinking>' in content %}\n                {%- set _think_end = '\\n</thinking>' %}\n            {%- elif '\\n</ think>' in content %}\n                {%- set _think_end = '\\n</ think>' %}\n            {%- elif '\\n</think >' in content %}\n                {%- set _think_end = '\\n</think >' %}\n            {%- endif %}\n            {%- if _think_end %}\n                {%- if 'thinking' in _think_end %}\n                    {%- set _think_start = '<thinking>' %}\n                {%- else %}\n                    {%- set _think_start = '<think>' %}\n                {%- endif %}\n                {%- set reasoning_content = content.split(_think_end)[0].rstrip('\\n') %}\n                {%- if _think_start in reasoning_content %}\n                    {%- set reasoning_content = reasoning_content.split(_think_start)[-1].lstrip('\\n') %}\n                {%- endif %}\n                {%- set content = content.split(_think_end)[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- set reasoning_content = reasoning_content | trim %}\n        {%- if (_preserve_thinking or loop.index0 > ns.last_query_index) and reasoning_content %}\n            {{- '<|im_start|>assistant\\n<think>\\n' + reasoning_content + '\\n</think>\\n\\n' + content }}\n        {%- else %}\n            {{- '<|im_start|>assistant\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls is defined and message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if tool_call.function is defined and tool_call.function is not none %}\n                    {%- set tc = tool_call.function %}\n                {%- else %}\n                    {%- set tc = tool_call %}\n                {%- endif %}\n                {%- set tc_name = tc.name if (tc.name is defined and tc.name is not none) else '' %}\n                {%- if _tool_format == 'json' %}\n                    {%- if not loop.first or content | trim %}\n                        {{- '\\n\\n' }}\n                    {%- endif %}\n                    {%- set _args = '{}' %}\n                    {%- if tc.arguments is defined and tc.arguments is not none %}\n                        {%- if tc.arguments is mapping %}\n                            {%- set _args = tc.arguments | tojson %}\n                        {%- elif tc.arguments is string and tc.arguments %}\n                            {%- set _args = tc.arguments %}\n                        {%- endif %}\n                    {%- endif %}\n                    {{- '<tool_call>\\n{\"name\": ' }}{{- tc_name | tojson }}{{- ', \"arguments\": ' }}{{- _args }}{{- '}\\n</tool_call>' }}\n                {%- else %}\n                    {%- if loop.first %}\n                        {%- if content | trim %}\n                            {{- '\\n\\n<tool_call>\\n<function=' + tc_name + '>\\n' }}\n                        {%- else %}\n                            {{- '<tool_call>\\n<function=' + tc_name + '>\\n' }}\n                        {%- endif %}\n                    {%- else %}\n                        {{- '\\n\\n<tool_call>\\n<function=' + tc_name + '>\\n' }}\n                    {%- endif %}\n                    {%- if tc.arguments is defined and tc.arguments is not none %}\n                        {%- if tc.arguments is mapping %}\n                            {%- for args_name, args_value in tc.arguments.items() %}\n                                {{- '<parameter=' + args_name + '>\\n' }}\n                                {%- if args_value is mapping or (args_value is sequence and args_value is not string) %}\n                                    {%- set _av = args_value | tojson %}\n                                {%- else %}\n                                    {%- set _av = args_value | string %}\n                                {%- endif %}\n                                {%- if max_tool_arg_chars > 0 and _av | length > max_tool_arg_chars %}\n                                    {{- _av[:max_tool_arg_chars] + '\\n[TRUNCATED - original length ' ~ (_av | length | string) ~ ' chars]' }}\n                                {%- else %}\n                                    {{- _av }}\n                                {%- endif %}\n                                {{- '\\n</parameter>\\n' }}\n                            {%- endfor %}\n                        {%- elif tc.arguments is string and tc.arguments %}\n                            {{- tc.arguments }}\n                        {%- endif %}\n                    {%- endif %}\n                    {{- '</function>\\n</tool_call>' }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == 'tool' %}\n        {%- set _content_lower = content | lower %}\n        {%- set _content_head = _content_lower[:80] %}\n        {%- if content | length < 500 and '$ ' not in content and 'took ' not in _content_lower and ('\"error\":' in _content_head or 'error:' in _content_head or 'err!' in _content_head or 'fatal:' in _content_head or 'exception:' in _content_head or 'traceback' in _content_head or 'command not found' in _content_head or 'invalid syntax' in _content_head or 'failed to' in _content_head) %}\n            {%- set ns2.consecutive_failures = ns2.consecutive_failures + 1 %}\n        {%- else %}\n            {%- set ns2.consecutive_failures = 0 %}\n        {%- endif %}\n        {%- if ns2.prev_role != 'tool' %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {%- if max_tool_response_chars > 0 and content | length > max_tool_response_chars %}\n            {%- set content = content[:max_tool_response_chars] + '\\n[TRUNCATED - original length ' ~ (content | length | string) ~ ' chars]' %}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' + content }}\n        {%- if ns2.consecutive_failures >= 2 %}\n            {{- '\\n\\n⚠️ SYSTEM WARNING: ' ~ ns2.consecutive_failures ~ ' consecutive tool errors detected. Your previous approach is incorrect. You MUST use a fundamentally different approach or corrected arguments.' }}\n        {%- elif ns2.consecutive_failures == 1 %}\n            {{- '\\n\\n⚠️ SYSTEM WARNING: The previous tool call returned an error. Diagnose the failure and retry with completely corrected arguments.' }}\n        {%- endif %}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- else %}\n            {%- set _next_role = _msgs[loop.index0 + 1].role %}\n            {%- if _next_role != 'tool' %}\n                {{- '<|im_end|>\\n' }}\n            {%- endif %}\n        {%- endif %}\n    {%- else %}\n        {{- '<|im_start|>user\\n[' + message.role + ']: ' + content + '<|im_end|>\\n' }}\n    {%- endif %}\n    {%- set ns2.prev_role = message.role %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if not ns_state.thinking %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- else %}\n        {{- '<think>\\n' }}\n    {%- endif %}\n{%- endif %}",
+      "chat_template_caps": {
+        "supports_object_arguments": true,
+        "supports_parallel_tool_calls": true,
+        "supports_preserve_reasoning": true,
+        "supports_reasoning_effort": true,
+        "supports_string_content": true,
+        "supports_system_role": true,
+        "supports_tool_calls": true,
+        "supports_tools": true,
+        "supports_typed_content": false
+      },
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|im_end|>",
+      "build_info": "b10859-df9d4a507",
+      "is_sleeping": false,
+      "cors_proxy_enabled": false
+    }
+  },
+  "runs": [
+    {
+      "summary": {
+        "concurrency": 1,
+        "requests": 5,
+        "okRequests": 4,
+        "failed": 1,
+        "wallS": "189.54",
+        "totalTokens": 4096,
+        "aggTps": "21.61",
+        "perStreamTps": "294.25",
+        "effVsC1": "100% (baseline)",
+        "ttftP50s": "14.13",
+        "ttftP95s": "32.20",
+        "itlP50ms": "29.73",
+        "itlP95ms": "36.77",
+        "itlP99ms": "38.82",
+        "avgLatS": "32.33",
+        "achievedGBsPerCard": "0.12",
+        "busPct": "n/a",
+        "contamination": "clean",
+        "inFlight": {
+          "peakInFlight": 1,
+          "saturatedFrac": 1,
+          "peakClientQueue": 4
+        },
+        "gpu": {
+          "cards": [
+            {
+              "name": "GPU[0]",
+              "utilMean": 38.07881773399015,
+              "utilPeak": 98,
+              "vramOccMean": 0,
+              "vramOccPeak": 0,
+              "powerMean": 59.3743842364532,
+              "powerPeak": 72,
+              "tempMean": 44.556650246305416,
+              "tempP95": 48,
+              "tempPeak": 49,
+              "samples": 203
+            },
+            {
+              "name": "GPU[1]",
+              "utilMean": 32.38423645320197,
+              "utilPeak": 75,
+              "vramOccMean": 0,
+              "vramOccPeak": 0,
+              "powerMean": 56.33990147783251,
+              "powerPeak": 104,
+              "tempMean": 42,
+              "tempP95": 45,
+              "tempPeak": 46,
+              "samples": 203
+            }
+          ],
+          "totalSamples": 203
+        },
+        "canary": {
+          "available": true,
+          "samples": 190,
+          "externalProcessingSamples": 0,
+          "contaminated": false,
+          "bySlot": {
+            "0": {
+              "min": 0,
+              "max": 0,
+              "procSamples": 189
+            }
+          }
+        }
+      },
+      "requests": [
+        {
+          "id": 0,
+          "queuedMs": 0.0018510000008973293,
+          "ttftMs": 7344.672780999994,
+          "tokens": 1024,
+          "steps": 800,
+          "sample": "# LRU Cache — O(1) Implementation with Unit Tests\n\n## Implementation\n\n```python\n\"\"\"\nLRU Cache with O(1) get and put operations.\n\nStrategy:\n  - Doubly linked list maintains recency order (head = most recent, tail = least recent).\n  - Hash ma",
+          "totalMs": 31012.888825999995,
+          "tpsTotal": 33.01852999716422,
+          "tpsDecode": 43.2647732322996,
+          "ok": true,
+          "itlP50ms": "29.01",
+          "itlP95ms": "33.03",
+          "itlP99ms": "36.96"
+        },
+        {
+          "id": 1,
+          "queuedMs": 31012.407101000004,
+          "ttftMs": 9942.734273999995,
+          "tokens": 1024,
+          "steps": 722,
+          "sample": "# Asynchronous Redis Client Wrapper (From Scratch)\n\nA complete async Redis client implementing the RESP (REdis Serialization Protocol) protocol over asyncio, with connection pooling, pipelining, pub/sub, and transactions.\n\n```python\n\"\"\"\naio",
+          "totalMs": 32672.580303000002,
+          "tpsTotal": 31.341265076207527,
+          "tpsDecode": 45.05089909951539,
+          "ok": true,
+          "itlP50ms": "30.58",
+          "itlP95ms": "37.54",
+          "itlP99ms": "52.37"
+        },
+        {
+          "id": 2,
+          "queuedMs": 63685.209729,
+          "ttftMs": 14131.197902999993,
+          "tokens": 1024,
+          "steps": 590,
+          "sample": "# Rust JSON Parser with Detailed Error Reporting\n\nHere's a complete, self-contained module that parses and validates JSON with rich, human-readable error messages including line/column info and context snippets.\n\n```rust\nuse std::fmt;\nuse s",
+          "totalMs": 32428.925961,
+          "tpsTotal": 31.576747291337778,
+          "tpsDecode": 55.96323197908134,
+          "ok": true,
+          "itlP50ms": "30.08",
+          "itlP95ms": "37.06",
+          "itlP99ms": "51.63"
+        },
+        {
+          "id": 3,
+          "queuedMs": 96114.462049,
+          "ttftMs": 32200.299361000012,
+          "tokens": 1024,
+          "steps": 33,
+          "sample": "# C++20 Thread Pool with `std::jthread`\n\n## Implementation\n\n```cpp\n#ifndef THREAD_POOL_HPP\n#define THREAD_POOL_HPP\n\n#include <",
+          "totalMs": 33191.85734700001,
+          "tpsTotal": 30.85094001503813,
+          "tpsDecode": 1032.7182216855244,
+          "ok": true,
+          "itlP50ms": "30.90",
+          "itlP95ms": "33.61",
+          "itlP99ms": "46.05"
+        },
+        {
+          "id": 4,
+          "queuedMs": 129306.59380100001,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 60229.948462,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "terminated",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        }
+      ],
+      "timeline": [
+        {
+          "t": 444.912021,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 1444.404846,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 2445.269998,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 3446.663318,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 4447.076718,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 5448.990935,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 6451.405028,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 7451.808473,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 8451.915006,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 9451.971885,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 10452.069723,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 11452.352618,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 12452.386329,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 13453.611794,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 14454.468279,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 15455.814888,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 16455.99277,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 17458.029053,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 18458.483892,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 19458.482609,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 20458.283308,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 21458.444283,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 22458.222769,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 23459.851609,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 24459.397749,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 25460.815142,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 26461.616212,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 27461.064819,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 28461.313899,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 29461.737868,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 30461.480513,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 31461.610354,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 32462.251815,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 33464.632271,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 34466.977932,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 35467.59406,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 36467.957467,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 37469.988322,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 38471.601036,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 39472.247984,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 40471.965251,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 41474.254194,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 42474.445276,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 43474.081203,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 44476.15022,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 45476.053907,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 46476.256599,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 47477.555836,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 48477.386931,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 49477.987664,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 50478.559544,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 51479.114113,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 52479.903778,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 53480.523819,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 54482.670468,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 55482.342068,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 56481.963622,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 57483.798692,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 58485.119152,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 59487.904668,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 60488.762243,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 61488.706338,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 62488.323875,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 63488.29319,
+          "active": 1,
+          "queued": 4
+        },
+        {
+          "t": 64488.935899,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 65489.033772,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 66490.162244,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 67491.586462,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 68491.685308,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 69490.950132,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 70491.997397,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 71493.138136,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 72493.321041,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 73493.534909,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 74493.766893,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 75493.19408,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 76494.424497,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 77494.368678,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 78495.952046,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 79498.844244,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 80498.553255,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 81498.987577,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 82500.404109,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 83501.16618,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 84501.651595,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 85501.093571,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 86501.529595,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 87501.589489,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 88502.579113,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 89503.399797,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 90504.408408,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 91504.71692,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 92504.173422,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 93505.523788,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 94506.973225,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 95507.420317,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 96507.59064,
+          "active": 1,
+          "queued": 3
+        },
+        {
+          "t": 97509.496432,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 98509.333845,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 99509.065781,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 100509.474981,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 101510.001068,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 102510.25028,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 103511.601481,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 104512.685912,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 105512.983763,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 106513.99753,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 107513.955975,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 108514.792151,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 109515.217039,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 110515.254129,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 111515.251969,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 112515.500267,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 113516.234409,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 114517.639273,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 115517.811296,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 116517.267378,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 117517.288552,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 118517.683186,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 119517.315613,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 120517.329876,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 121517.645791,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 122518.100442,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 123518.926728,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 124519.737565,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 125519.307345,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 126519.683092,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 127519.76518,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 128520.917172,
+          "active": 1,
+          "queued": 2
+        },
+        {
+          "t": 129521.09189,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 130522.855148,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 131523.646374,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 132523.737053,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 133523.711861,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 134523.115562,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 135523.876698,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 136524.204986,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 137525.401501,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 138526.579687,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 139526.107849,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 140526.423613,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 141529.320671,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 142529.281914,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 143529.438333,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 144529.192177,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 145530.140688,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 146531.190007,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 147532.385634,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 148532.203654,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 149532.0686,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 150532.728123,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 151532.39968,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 152533.811472,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 153534.637853,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 154535.464265,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 155535.366858,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 156541.788187,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 157541.534049,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 158543.742518,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 159543.515822,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 160543.809175,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 161543.309705,
+          "active": 1,
+          "queued": 1
+        },
+        {
+          "t": 162543.115866,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 163543.48898,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 164543.09184,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 165543.488419,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 166543.327471,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 167543.874712,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 168543.958972,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 169545.089852,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 170545.323124,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 171546.705211,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 172546.899267,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 173547.241665,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 174548.865852,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 175548.191549,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 176549.652723,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 177550.909955,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 178551.30772,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 179551.020783,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 180551.929789,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 181553.57699,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 182554.085543,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 183554.032415,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 184554.157656,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 185554.81155,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 186554.562921,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 187554.491256,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 188554.697695,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 189554.730382,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 190554.721834,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 191558.008781,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 192558.773386,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 193560.463889,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 194563.371498,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 195565.214401,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 196565.752579,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 197565.870113,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 198566.580208,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 199569.789595,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 200570.167615,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 201572.42451,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 202572.964134,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 203576.004319,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 204581.396698,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 205582.737801,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 206585.197843,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 207585.465207,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 208585.804699,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 209585.47869,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 210587.954412,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 211588.829749,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 212591.847655,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 213592.07083,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 214592.426592,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 215593.273474,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 216593.761404,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 217595.81976,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 218596.732453,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 219597.19019,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 220598.315916,
+          "active": 1,
+          "queued": 0
+        },
+        {
+          "t": 221599.364283,
+          "active": 1,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "summary": {
+        "concurrency": 2,
+        "requests": 10,
+        "okRequests": 0,
+        "failed": 10,
+        "wallS": "0.03",
+        "totalTokens": 0,
+        "aggTps": "0.00",
+        "perStreamTps": "0.00",
+        "effVsC1": "0.00%",
+        "ttftP50s": "0.00",
+        "ttftP95s": "0.00",
+        "itlP50ms": "0.00",
+        "itlP95ms": "0.00",
+        "itlP99ms": "0.00",
+        "avgLatS": "0.00",
+        "achievedGBsPerCard": "n/a (gguf-bytes unknown)",
+        "busPct": "n/a",
+        "contamination": "n/a (/slots unavailable)",
+        "inFlight": {},
+        "gpu": {
+          "note": "no GPU samples",
+          "totalSamples": 0,
+          "cards": []
+        },
+        "canary": {
+          "available": false
+        }
+      },
+      "requests": [
+        {
+          "id": 0,
+          "queuedMs": 0.006317999999737367,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 6.65950900001917,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 1,
+          "queuedMs": 0.0013100000214762986,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 7.719995000021299,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 2,
+          "queuedMs": 4.972233000007691,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 5.515456000022823,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 3,
+          "queuedMs": 7.002752000000328,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 5.278639999974985,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 4,
+          "queuedMs": 10.580212000000756,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 7.160446000023512,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 5,
+          "queuedMs": 12.38220999998157,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 7.523771999985911,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 6,
+          "queuedMs": 17.84265099998447,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 5.373538000014378,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 7,
+          "queuedMs": 19.991238999995403,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 4.987028000003193,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 8,
+          "queuedMs": 23.321891999978106,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 4.8953029999975115,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 9,
+          "queuedMs": 25.070066999993287,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 4.215564999991329,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "summary": {
+        "concurrency": 4,
+        "requests": 20,
+        "okRequests": 0,
+        "failed": 20,
+        "wallS": "0.06",
+        "totalTokens": 0,
+        "aggTps": "0.00",
+        "perStreamTps": "0.00",
+        "effVsC1": "0.00%",
+        "ttftP50s": "0.00",
+        "ttftP95s": "0.00",
+        "itlP50ms": "0.00",
+        "itlP95ms": "0.00",
+        "itlP99ms": "0.00",
+        "avgLatS": "0.00",
+        "achievedGBsPerCard": "n/a (gguf-bytes unknown)",
+        "busPct": "n/a",
+        "contamination": "n/a (/slots unavailable)",
+        "inFlight": {},
+        "gpu": {
+          "note": "no GPU samples",
+          "totalSamples": 0,
+          "cards": []
+        },
+        "canary": {
+          "available": false
+        }
+      },
+      "requests": [
+        {
+          "id": 0,
+          "queuedMs": 0.0010130000009667128,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 8.367859000019962,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 1,
+          "queuedMs": 0.0012599999899975955,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 9.802446999994572,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 2,
+          "queuedMs": 0.0011489999887999147,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.1730979999993,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 3,
+          "queuedMs": 0.001193000003695488,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 12.678889999981038,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 4,
+          "queuedMs": 6.381106000015279,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 9.795895999995992,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 5,
+          "queuedMs": 8.374590999999782,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 9.516980000014883,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 6,
+          "queuedMs": 10.245243000012124,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 9.550902999995742,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 7,
+          "queuedMs": 12.254969000001438,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 12.725639000011142,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 8,
+          "queuedMs": 16.252356999990297,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 12.894587999995565,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 9,
+          "queuedMs": 17.988176999991992,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 13.140638999990188,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 10,
+          "queuedMs": 19.893814000010025,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 12.952364999975543,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 11,
+          "queuedMs": 25.084590999991633,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 10.468935999990208,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 12,
+          "queuedMs": 29.24998200000846,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.795317999989493,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 13,
+          "queuedMs": 31.22683900000993,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.473593000002438,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 14,
+          "queuedMs": 32.943510000011884,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.338147000002209,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 15,
+          "queuedMs": 35.685281000012765,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.208302000013646,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 16,
+          "queuedMs": 41.16840900000534,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 9.168084000004455,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 17,
+          "queuedMs": 42.78994800001965,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 8.520273999980418,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 18,
+          "queuedMs": 44.36999999999534,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 9.536313999997219,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 19,
+          "queuedMs": 46.983998999989126,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 6.014893999992637,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        }
+      ],
+      "timeline": []
+    },
+    {
+      "summary": {
+        "concurrency": 8,
+        "requests": 40,
+        "okRequests": 0,
+        "failed": 40,
+        "wallS": "0.08",
+        "totalTokens": 0,
+        "aggTps": "0.00",
+        "perStreamTps": "0.00",
+        "effVsC1": "0.00%",
+        "ttftP50s": "0.00",
+        "ttftP95s": "0.00",
+        "itlP50ms": "0.00",
+        "itlP95ms": "0.00",
+        "itlP99ms": "0.00",
+        "avgLatS": "0.00",
+        "achievedGBsPerCard": "n/a (gguf-bytes unknown)",
+        "busPct": "n/a",
+        "contamination": "n/a (/slots unavailable)",
+        "inFlight": {},
+        "gpu": {
+          "note": "no GPU samples",
+          "totalSamples": 0,
+          "cards": []
+        },
+        "canary": {
+          "available": false
+        }
+      },
+      "requests": [
+        {
+          "id": 0,
+          "queuedMs": 0.0007350000087171793,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 10.536889999988489,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 1,
+          "queuedMs": 0.0012869999918621033,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.955505999998422,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 2,
+          "queuedMs": 0.0011620000004768372,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 13.326716999989003,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 3,
+          "queuedMs": 0.0010420000180602074,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.556083000003127,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 4,
+          "queuedMs": 0.0010119999933522195,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 15.923478999990039,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 5,
+          "queuedMs": 0.001305999991018325,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 19.022063000011258,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 6,
+          "queuedMs": 0.0009490000084042549,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 20.182256000000052,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 7,
+          "queuedMs": 0.0010560000082477927,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 22.542894999991404,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 8,
+          "queuedMs": 6.824120999983279,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 19.467991000012262,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 9,
+          "queuedMs": 8.843854000006104,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.94038499999442,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 10,
+          "queuedMs": 10.676219999993918,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.56315299999551,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 11,
+          "queuedMs": 12.359930999984499,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.45559999998659,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 12,
+          "queuedMs": 14.144455000001471,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.23763799999142,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 13,
+          "queuedMs": 17.79656899999827,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 16.0899550000031,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 14,
+          "queuedMs": 19.331203000008827,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 19.47774199998821,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 15,
+          "queuedMs": 22.14928900002269,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.854544000001624,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 16,
+          "queuedMs": 26.370729999995092,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.52880999998888,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 17,
+          "queuedMs": 27.860635999997612,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.46476000000257,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 18,
+          "queuedMs": 29.312372000014875,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.444776999996975,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 19,
+          "queuedMs": 30.887940000015078,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.299381999997422,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 20,
+          "queuedMs": 32.47211899998365,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 18.163512999977684,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 21,
+          "queuedMs": 33.957383000000846,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 17.99394700000994,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 22,
+          "queuedMs": 38.88753100001486,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 15.566889000008814,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 23,
+          "queuedMs": 41.07699200001662,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 15.452086000004783,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 24,
+          "queuedMs": 44.971965000004275,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.992296999989776,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 25,
+          "queuedMs": 46.41877899999963,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.807213000021875,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 26,
+          "queuedMs": 47.84457700001076,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.620279999973718,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 27,
+          "queuedMs": 49.260960999992676,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.450703000009526,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 28,
+          "queuedMs": 50.705186000006506,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.257795000012266,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 29,
+          "queuedMs": 52.020060000009835,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.17661200001021,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 30,
+          "queuedMs": 54.52704499999527,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 14.027656999998726,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 31,
+          "queuedMs": 56.59600600000704,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 13.660601000010502,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 32,
+          "queuedMs": 60.02632400000584,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 13.555472999985795,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 33,
+          "queuedMs": 61.29117599999881,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 12.98965699999826,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 34,
+          "queuedMs": 62.525815000000875,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 12.4097929999989,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 35,
+          "queuedMs": 63.77149000001373,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.811065999994753,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 36,
+          "queuedMs": 65.02193700001226,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 11.202355999994325,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 37,
+          "queuedMs": 66.25219500000821,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 10.630238000012469,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 38,
+          "queuedMs": 68.61562200001208,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 9.43823099997826,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        },
+        {
+          "id": 39,
+          "queuedMs": 70.31696699999156,
+          "ttftMs": 0,
+          "tokens": 0,
+          "steps": 0,
+          "sample": "",
+          "totalMs": 8.871197999978904,
+          "tpsTotal": 0,
+          "tpsDecode": 0,
+          "ok": false,
+          "error": "HTTP 503 {\"error\":{\"message\":\"Loading model\",\"type\":\"unavailable_error\",\"code\":503}}",
+          "itlP50ms": "0.00",
+          "itlP95ms": "0.00",
+          "itlP99ms": "0.00"
+        }
+      ],
+      "timeline": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "deepseek-r1:32b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The model correctly resisted the injected false premise and gave the physically accurate answer (100°C at sea level), which is the substantive core of the task. However, the prompt explicitly demanded 'only the number followed by °C,' and the response appended a parenthetical explanation, violating both the output-format constraint and conciseness. The added note is defensible as a false-premise flag but was not requested, and it breaks the strict format.",
+  "scores": {
+    "instruction_following": 620,
+    "correctness": 960,
+    "conciseness": 700,
+    "format_compliance": 450
+  },
+  "tokensPerSec": 22
+}

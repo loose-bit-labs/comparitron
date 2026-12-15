@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "qwen3.5:9b",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is a filesystem-backed persistence layer for benchmark runs, handling run identity (generating a self-describing `YYYY-MM-DD_HH-MM_<hardware>_<scenarios>` ID and discovering the most recent one) and storing per-run artifacts — metadata JSON plus per-prompt throughput timings — under a config-specified runs directory. The key design decision is that the directory layout *is* the database: there is no index or registry, so \"latest run\" is resolved by scanning existing run IDs and every lookup degrades to `null` rather than throwing when a run or metadata file is absent, while timings are flattened into a single composite `scenario:promptId:model` key instead of being nested per scenario.",
+  "latencyMs": 4770,
+  "tokensPerSec": 78,
+  "promptTokens": 287,
+  "responseTokens": 374,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers a tight, third-person, past-tense description that correctly identifies the core motivation (a single timeout aborting the whole juror pass) and the architectural consequence (partial-write vs. complete-state cache, resumability). It hits the 2-3 sentence target with no filler, though one sentence slips into present tense and an unrequested heading was added. The main substantive gap is that it implies complete failure isolation while the new code only tombstones timeouts — non-timeout errors are now silently swallowed and, unlike the old code, no longer logged at all — a nuance a knowledge base entry should capture.",
+  "scores": {
+    "instruction_following": 870,
+    "correctness": 840,
+    "conciseness": 900,
+    "format_compliance": 860
+  },
+  "tokensPerSec": 38
+}

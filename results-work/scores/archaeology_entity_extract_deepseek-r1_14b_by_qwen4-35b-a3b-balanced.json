@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare, valid JSON with all four required fields and no fences or commentary. Content is accurate and genuinely insightful — it correctly identifies the singleton export with require-time directory creation side effect, the blanket error swallowing in `read`, the absence of TTL/eviction/atomic writes, and the real id-collision hazard from the sanitizer regex. Minor deductions: the description is technically 3 sentences but each is very long (~130 words total), pushing against the spirit of '2-3 sentences'; the `name` field carries an awkward parenthetical; and tags extend beyond the requested tech/domain prefixes into pattern/quirk/config namespaces (useful, but a deviation), with some `uses` entries duplicating `depends_on`.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 950,
+    "conciseness": 870,
+    "format_compliance": 980
+  },
+  "tokensPerSec": 37
+}

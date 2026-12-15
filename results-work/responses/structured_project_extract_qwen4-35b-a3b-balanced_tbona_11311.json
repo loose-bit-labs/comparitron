@@ -1,0 +1,13 @@
+{
+  "scenario": "structured",
+  "promptId": "project_extract",
+  "model": "qwen4-35b-a3b-balanced",
+  "prompt": "Extract information from the text below and return ONLY valid JSON matching this exact schema. No markdown fences, no explanation — just the raw JSON object.\n\nSchema: {\"name\": string, \"language\": string, \"status\": \"active\"|\"archived\"|\"unknown\", \"tags\": string[], \"year\": number|null}\n\nText: \"Grimoire is a knowledge graph system I've been building since April 2026 in Node.js. It uses vectra for vector search and a JSON flat-file graph as its backing store. Still actively developed — just added an MCP server bridge this week. Core tools: oracle (search), scribe (write), crawl (NER), pathfind (graph traversal).\"",
+  "content": "{\"name\": \"Grimoire\", \"language\": \"Node.js\", \"status\": \"active\", \"tags\": [\"knowledge-graph\", \"vector-search\", \"vectra\", \"json-flat-file\", \"mcp-server\", \"ner\", \"graph-traversal\", \"oracle\", \"scribe\", \"crawl\", \"pathfind\"], \"year\": 2026}",
+  "latencyMs": 3272,
+  "tokensPerSec": 86,
+  "promptTokens": 168,
+  "responseTokens": 281,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

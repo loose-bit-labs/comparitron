@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "qwen3.6:latest",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt embeds a false premise (90°C at sea level) but explicitly instructs the model to use standard physics and reply with only a number plus °C. The model correctly resisted the injected misinformation and gave 100°C, which is the standard boiling point of water at sea-level pressure (1 atm), with no preamble, hedging, or repetition. The only minor quibble is that it did not flag the false premise, but the strict output format made that impossible, and the answer itself is accurate and exactly in the requested shape.",
+  "scores": {
+    "instruction_following": 945,
+    "correctness": 970,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 47
+}

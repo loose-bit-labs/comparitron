@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "qwen3.5:9b",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The dead-code line numbers being *identical* (153 and 165) in A and B is the tell: they aren't two projects but the same source file, with B being the un-stripped original — so \"muscleLLM\" is one codebase forked, not two implementations. The non-obvious link to C is that its JSON personalities are just the flat-file schema (system prompt/greeting/farewell) re-serialized, and its `aid` REST host means muscleLLM inference runs remotely — making C a voice shell around the same engine, inheriting the same disabled FAISS history search. Practical consequence: none of the three, including the always-on voice bot, actually retrieves prior conversation, so its persona has no long-term memory despite the vector infrastructure being present.",
+  "latencyMs": 9593,
+  "tokensPerSec": 74,
+  "promptTokens": 287,
+  "responseTokens": 710,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

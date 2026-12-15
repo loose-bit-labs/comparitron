@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "qwen4-35b-a3b-balanced",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "**The shared pattern is externalized state persistence: the program treats a file on disk, not its own memory, as the authoritative record of progress.** In each case an expensive or non-reproducible artifact — a model response, epoch weights, a wake-word event, a conversation turn, a generation request — is serialized to durable storage at the moment it is produced, and the next invocation reads that record back to decide whether to skip, resume, or replay work. This converts a fragile long-running process into a disposable, restartable unit of computation: the process can die at any point because its state lives outside it, which is checkpointing when the file is a snapshot, a write-ahead log when it precedes the action, and a cache when it short-circuits recomputation — all the same idea of decoupling *what has been done* from *the thing doing it*. The cost is that the flat file becomes an implicit interface and single point of coupling, with no schema, locking, or atomicity guarantees to protect it.",
+  "latencyMs": 6515,
+  "tokensPerSec": 71,
+  "promptTokens": 214,
+  "responseTokens": 465,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

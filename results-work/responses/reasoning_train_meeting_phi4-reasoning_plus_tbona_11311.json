@@ -1,0 +1,13 @@
+{
+  "scenario": "reasoning",
+  "promptId": "train_meeting",
+  "model": "phi4-reasoning:plus",
+  "prompt": "Train A leaves City X at 8:00 AM traveling at 60 mph toward City Y. Train B leaves City Y at 9:00 AM traveling at 90 mph toward City X. The cities are 300 miles apart. At what time do the trains meet, and how far from City X is the meeting point? Show your work step by step.",
+  "content": "## Setting Up\n\n**Given:**\n- Distance between cities: 300 miles\n- Train A: leaves City X at 8:00 AM, speed 60 mph (toward Y)\n- Train B: leaves City Y at 9:00 AM, speed 90 mph (toward X)\n\n---\n\n## Step 1: Account for Train A's head start\n\nTrain A travels alone for 1 hour (8:00 → 9:00 AM):\n\n$$\\text{Distance} = 60 \\text{ mph} \\times 1 \\text{ hr} = 60 \\text{ miles}$$\n\n**Gap remaining at 9:00 AM:**\n$$300 - 60 = 240 \\text{ miles}$$\n\n---\n\n## Step 2: Use closing speed\n\nAfter 9:00 AM both trains move toward each other, so the gap shrinks at:\n\n$$60 + 90 = 150 \\text{ mph}$$\n\n---\n\n## Step 3: Time to close the gap\n\n$$t = \\frac{240 \\text{ mi}}{150 \\text{ mph}} = 1.6 \\text{ hours} = 1\\text{ hr } 36 \\text{ min}$$\n\n---\n\n## Step 4: Meeting time\n\n$$9\\!:\\!00 \\text{ AM} + 1\\text{ hr }36\\text{ min} = \\boxed{10\\!:\\!36 \\text{ AM}}$$\n\n---\n\n## Step 5: Distance from City X\n\nTrain A's total travel time: 8:00 AM → 10:36 AM = 2.6 hours\n\n$$d = 60 \\times 2.6 = \\boxed{156 \\text{ miles from City X}}$$\n\n---\n\n## Verification\n\n| | Train A | Train B |\n|---|---|---|\n| Travel time | 2.6 hr | 1.6 hr |\n| Distance | 60 × 2.6 = **156 mi** | 90 × 1.6 = **144 mi** |\n\n- Sum: 156 + 144 = 300 miles ✓\n- Train B's distance from City Y: 144 mi → 300 − 144 = 156 mi from City X ✓\n\n**Answer: The trains meet at 10:36 AM, 156 miles from City X (144 miles from City Y).**",
+  "latencyMs": 9508,
+  "tokensPerSec": 101,
+  "promptTokens": 102,
+  "responseTokens": 958,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

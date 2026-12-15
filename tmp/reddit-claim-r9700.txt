@@ -1,0 +1,256 @@
+AMD Radeon 1xR9700, 153 tok/s decode, Prefill @ 3,619. Conc 8 @ 471
+r/ROCm - AMD Radeon 1xR9700, 153 tok/s decode, Prefill @ 3,619.  Conc 8 @ 471
+
+Yesterday someone decided to compare our fully unoptimized single R9700 GPU build to their own that was barely faster. Well, we are back with a fully optimized ggz14 mxfp4 build now for 1xr9700. I won't even waste time building a comparison chart as it's not even close.
+
+Decode
+ ┌───────────────┬───────────────┬──────────────────┐                                                                                                                          
+ │ category      │ update p50 ms │ decode t/s (med) │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ chat          │ 42.3          │ 67.1             │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ code          │ 42.5          │ 120.5            │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ file_edit     │ 42.5          │ 138.0            │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ json          │ 42.4          │ 153.1            │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ math          │ 42.5          │ 140.0            │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ prose         │ 42.3          │ 69.2             │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ reasoning     │ 34.3          │ 123.9            │                                                                                                                          
+ ├───────────────┼───────────────┼──────────────────┤                                                                                                                          
+ │ summarization │ 34.2          │ 141.7            │                                                                                                                          
+ └───────────────┴───────────────┴──────────────────┘
+
+
+
+Prefill
+ ┌───────────────┬───────────────┐                                                                                                                          
+ │ prefill depth │ pp tok/s      │                                                                                                                        
+ ├───────────────┼───────────────|                                                                                                                        
+ │ 2000          │ 3552          │                                                                                                                       
+ ├───────────────┼───────────────|                                                                                                                         
+ │ 8000          │ 3536          │                                                                                                                       
+ ├───────────────┼───────────────|                                                                                                                         
+ │ 16000         │ 3619          │                                                                                                                       
+ ├───────────────┼───────────────|                                                                                                                         
+ │ 32000         │ 3437          │                                                                                                                        
+ ├───────────────┼───────────────|                                                                                                                      
+ │ 64000         │ 3192          │                                                                                                                         
+ ├───────────────┼───────────────|                                                                                                                       
+
+
+
+Concurrency
+ ┌───────────────┬───────────────┐                                                                                                                          
+ │ level         │ tok/s         │                                                                                                                        
+ ├───────────────┼───────────────|                                                                                                                        
+ │ 1             │ 120           │                                                                                                                       
+ ├───────────────┼───────────────|                                                                                                                         
+ │ 2             │ 215           │                                                                                                                       
+ ├───────────────┼───────────────|                                                                                                                         
+ │ 4             │ 322           │                                                                                                                       
+ ├───────────────┼───────────────|                                                                                                                         
+ │ 8             │ 471           │                                                                                                                        
+ ├───────────────┼───────────────|   
+Links (Both repo's updated as some users wanted Github)
+
+https://codeberg.org/ggz14/radiance-vllm-mxfp4
+
+https://github.com/GGZ14/vllm-mxfp4
+
+https://x.com/bkuyper
+
+I hope you single R9700 card owners enjoy this release!
+
+
+Upvote
+74
+
+Downvote
+
+49
+Go to comments
+
+Repost
+
+Share
+Join the conversation
+Sort by:
+
+Best
+
+Search Comments
+Expand comment search
+Comments Section
+u/evp-cloud avatar
+evp-cloud
+•
+3d ago
+Ohh nice!
+
+We’re not going to be posting criticism to your post like you did on ours, in stead we will congratulate you!
+Very nicely done!
+
+Nothing better for the community then some competition :)
+
+
+Upvote
+19
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+k_rol
+•
+3d ago
+Rivalry can also be fun too!
+
+
+Upvote
+9
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/evp-cloud avatar
+evp-cloud
+•
+3d ago
+Absolutely!
+Again, the end winners here are the community members :)
+
+
+Upvote
+5
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/evp-cloud avatar
+evp-cloud
+•
+3d ago
+•
+Edited 3d ago
+On a side note:
+Next time, when comparing to our results we posted earlier, please do an Apples to Apples comparison mate, these results were done on a different quant -> Qwen3.8-27B-NVFP4 vs Qwen3.8-27B-Quark-AWQ-MXFP4
+
+But still, kudo's! Keep it up!
+
+
+Upvote
+3
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/whodoneit1 avatar
+whodoneit1
+OP
+•
+3d ago
+it loads as MXFP4. Same path. Only difference is a few seconds load time. The graphic was all just for fun. Congrats on your plugin!
+
+
+Upvote
+6
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+deathcom65
+•
+3d ago
+Now make it work with 7900xtx please 🥺
+
+
+Upvote
+5
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/No-Recover109 avatar
+No-Recover109
+•
+3d ago
+Is it possible?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/blackhawk00001 avatar
+blackhawk00001
+•
+3d ago
+I don’t believe so, xtx doesn’t have the near the same fp processing ability. I have an xtx and a few r9700s.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/redditnosedive avatar
+redditnosedive
+•
+3d ago
+guidellm 0.7.4, concurrency 1, synthetic prompts, 256-token outputs, same box, back to back. prefill = prompt/TTFT_median, decode = 1000/ITL_median.
+
+Depth	Phase	Paiton	old vllm Radiance	TP1-MXFP4	TP1-NVFP4
+8k	prefill	2525	2407	2897	2905
+64k	prefill	1906	2029	2406	2379
+128k	prefill	1491	1718	2023	n/a (cap 65536)
+8k	decode	60.9	44.6	67.9	62.8
+64k	decode	51.7	42.2	74.1	60.4
+128k	decode	48.8	41.5	61.9	n/a
+128k	TTFT	85840	74491	63277	n/a
+I'm not able to reproduce the prefill speeds in the claim, but this is clearly an improvement over whatever I had before, decode speed is awesome, awesome work u/whodoneit1 ! btw, this test was done on 210w limited, maybe i could expect 5-10% improvement from running this at 330w but i dont want the noise neither in testing nor in real world use :D

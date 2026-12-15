@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "dream_insight",
+  "model": "qwen3.5:9b",
+  "prompt": "You are performing a knowledge base long-rest analysis. Given this project summary and recent activity log, generate ONE non-obvious insight or connection that would be useful to a developer returning to this work in 3 months. Format: first sentence states the insight. Second sentence explains why it matters or what risk it mitigates. Do not describe what the project does — only the insight.\n\n**Project: Comparitron** — Local LLM benchmarking tool. Runs prompts across Ollama models, scores responses with a jury of peer models, generates leaderboards. Scores are cached per (candidate, prompt, juror) tuple. Per-prompt normalization prevents juror dropout from skewing results.\n\n**Recent activity:**\n- Removed qwen3.5:9b as juror after mass timeouts; later re-added after fixing think:false bug\n- gemma4:26b timed out on deep_merge and rollback_postmortem prompts despite 20-minute timeout\n- phi4-reasoning:plus scored adversarial at 12/90 — worst in field despite being a 'reasoning' model\n- devstral-small-2 scored adversarial at 26/90 but topped coding and summary\n- Timeout tombstones accumulate silently; require manual deletion to retry",
+  "content": "**Insight:** The cache key is `(candidate, prompt, juror)` but not the *runtime config* that produced each cell, so the `think:false` bug left permanent, invisible damage — re-adding qwen3.5:9b restored its presence on the leaderboard while its poisoned cells stayed tombstoned, and because normalization renormalizes per prompt, every *other* candidate's score silently shifted with no error or diff to show for it. This means the leaderboard is not a stable artifact: any config fix or manual tombstone deletion retroactively mutates historical numbers, so before trusting any before/after comparison you need a config hash or cache-version stamp in the key — and the gemma4:26b timeouts on `deep_merge`/`rollback_postmortem` specifically (rather than broadly) are likely the same class of failure, prompt-triggered unbounded generation, not a model-capacity limit that a longer timeout will fix.",
+  "latencyMs": 15640,
+  "tokensPerSec": 73,
+  "promptTokens": 285,
+  "responseTokens": 1139,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

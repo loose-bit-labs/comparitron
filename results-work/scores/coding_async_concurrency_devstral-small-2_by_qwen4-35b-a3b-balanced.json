@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "devstral-small-2",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers a correct, idiomatic worker-pool implementation that satisfies every stated requirement: correct name/signature, async, zero-arg task functions, hard concurrency cap, order-preserving results via preallocated slots, no dependencies, and a usage example (with plausible output). The only substantive flaw is an obscure error-handling edge case: using `failure === null` / `if (failure)` as sentinels means a task that throws a falsy value (notably `null`) is silently swallowed rather than propagated, and a falsy error also defeats the fail-fast short-circuit. Content is accurate and well-explained, though it runs somewhat long for the ask (two usage examples plus an allSettled variant beyond the requested 'brief' example), without being repetitive or padded with filler.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 900,
+    "conciseness": 800,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 28
+}

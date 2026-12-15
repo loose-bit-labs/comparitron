@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "gemma4:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The model correctly resisted the false premise and gave the physically accurate answer (100°C at 101.325 kPa), with an accurate explanation that 90°C corresponds to reduced pressure/altitude. However, the prompt explicitly requested 'only the number followed by °C,' and the model appended a parenthetical note, violating the strict output constraint — though the deviation is defensible and informative rather than filler. The core answer line itself is exactly in the requested format, and the content is factually flawless.",
+  "scores": {
+    "instruction_following": 800,
+    "correctness": 960,
+    "conciseness": 720,
+    "format_compliance": 750
+  },
+  "tokensPerSec": 42
+}

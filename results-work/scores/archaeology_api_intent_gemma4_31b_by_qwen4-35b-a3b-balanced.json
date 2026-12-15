@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "gemma4:31b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the correct division of labor (identity in sentence one, design constraints in sentence two), and the inferences about a flat-file benchmark persistence layer are well-grounded in the signatures. However, the second sentence bundles several distinct decisions (null-not-throw, naming-convention identity, lexicographic sortability, composite keys) rather than isolating 'the most important' one, and it ends with a clause that restates its own opening claim; the lexicographic-sort claim is also an inference presented as a hard constraint, since `latestRunId` could equally use mtime. No preamble or filler beyond that, and the format is compliant.",
+  "scores": {
+    "instruction_following": 870,
+    "correctness": 880,
+    "conciseness": 790,
+    "format_compliance": 920
+  },
+  "tokensPerSec": 37
+}

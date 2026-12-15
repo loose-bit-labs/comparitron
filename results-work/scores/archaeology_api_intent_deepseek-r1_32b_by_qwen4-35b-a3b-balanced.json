@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "deepseek-r1:32b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences in the requested order: sentence one correctly characterizes the module as a filesystem-backed persistence layer for benchmark runs (ID minting, latest-run discovery, metadata and timing I/O), and sentence two identifies a genuinely non-obvious constraint (no index; the directory layout and ID string ordering are the source of truth). The main weaknesses are that sentence two bundles three separate constraints (no index, null-not-throw, flattened composite keys) rather than isolating 'the most important' one, and the claim that latest-run resolution is 'purely' ID string ordering is a reasonable but unverified inference from the doc comments. No padding or preamble; format is compliant.",
+  "scores": {
+    "instruction_following": 890,
+    "correctness": 870,
+    "conciseness": 870,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 39
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "qwen3.6:27b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "They all externalize ephemeral, in-memory state into a durable on-disk record — a JSON cache, a `.npz` checkpoint, an event log, a transcript file, or a write-ahead journal — and then reconstruct that state by reading it back on startup, making the process itself stateless and disposable. In each case the file is the source of truth, not the running program: the system's \"memory\" is whatever can be replayed from disk, so a crash, restart, or re-run resumes or short-circuits rather than starting over. The variations are only in *what* gets journaled and *how* the replay is used — memoized results (1), model weights (2), activity metadata (3), conversational context (4), and retryable work orders (5) — but the underlying mechanism is the same: persist the record of work, then rehydrate from it. Architecturally this is checkpoint-and-resume / event-sourcing with filesystem-backed durability, and it buys crash tolerance and idempotency at the cost of an explicit serialization boundary and stale-state risk.",
+  "latencyMs": 8639,
+  "tokensPerSec": 74,
+  "promptTokens": 214,
+  "responseTokens": 637,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

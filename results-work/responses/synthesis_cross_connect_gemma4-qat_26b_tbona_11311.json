@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "gemma4-qat:26b",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The dead-code line numbers matching exactly (153/165) in both A and B prove they're line-for-line siblings descended from one ancestor `musellm.py` — and Entry C is that same ancestor re-targeted: its JSON personalities are the flat-file schema (system prompt/greeting/farewell) serialized, and its Ollama backend replaces the LlamaCpp one. The conceptual link neither entry states: C's wake-word pipeline is the *consumer* that would resurrect the disabled FAISS history search, because a voice bot must persist and retrieve prior turns across sessions to keep a persona coherent between wake events — the memory subsystem was commented out precisely where it became load-bearing.",
+  "latencyMs": 9027,
+  "tokensPerSec": 67,
+  "promptTokens": 287,
+  "responseTokens": 605,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

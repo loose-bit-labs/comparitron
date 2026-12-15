@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "deepseek-coder-v2:16b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly what was asked: a correctly named async `withConcurrency(tasks, limit)` using a worker-pool pattern that caps in-flight tasks at `limit`, writes into a pre-sized array so results stay in input order, uses no external libraries, and includes a runnable usage example whose printed output is accurate. The implementation is sound (the `next++` cursor is safe under JS's single-threaded semantics, `Math.min(limit, n)` handles `Infinity`, and Promise.all attaches handlers to every worker so no unhandled rejections arise); the only real quibbles are that fail-fast means the function rejects rather than returning results on partial failure (documented, and the prompt didn't specify), and that the response adds a rationale section plus two alternative error-handling snippets that go beyond the requested 'brief' scope.",
+  "scores": {
+    "instruction_following": 955,
+    "correctness": 975,
+    "conciseness": 840,
+    "format_compliance": 965
+  },
+  "tokensPerSec": 40
+}

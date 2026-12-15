@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "qwen4-35b-a3b-balanced",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": true,
+  "reasoning": "The response returns a bare, valid JSON object with all four required fields, no fences or commentary, and the description lands at exactly three sentences covering what it is, the singleton export decision, entry points, and real quirks (silent error swallowing, non-atomic writes, no eviction). Minor inaccuracies: dependencies are listed as `node:fs`/`node:path` when the source uses bare `fs`/`path` specifiers, and the sanitization allowlist is described as `[a-z0-9_-]` though the `i` flag also permits uppercase; the `uses` values are prose sentences rather than entity references, and several tag prefixes (pattern/, api/, quirk/, config/) go beyond the domain/tech scheme the prompt specified. Content is dense and accurate overall, with no padding, though the third sentence is a long run-on.",
+  "scores": {
+    "instruction_following": 900,
+    "correctness": 880,
+    "conciseness": 870,
+    "format_compliance": 960
+  },
+  "tokensPerSec": 41
+}

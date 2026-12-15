@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "gemma4:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers a genuinely architectural, WHY-focused description in three sentences with no filler, and correctly identifies the core shift from fail-whole-pass to per-entry isolation plus the semantic value of tombstones over absent files. However, it contains a factual slip: the diff removes the `console.error` entirely, so non-timeout errors are now silently swallowed — the claim that they are 'logged but unrecorded' is wrong, and 'silently discarded' overstates the prior behavior (it was logged). Tense also drifts from the requested past tense into present tense in sentences two and three ('is now isolated', 'this shifts'), and the opening uses a subjectless changelog fragment rather than a clean third-person construction.",
+  "scores": {
+    "instruction_following": 815,
+    "correctness": 715,
+    "conciseness": 880,
+    "format_compliance": 800
+  },
+  "tokensPerSec": 38
+}

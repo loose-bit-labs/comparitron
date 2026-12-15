@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "deepseek-coder-v2:16b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly three sentences in third person, past tense, and centers on the causal problem (a single try/catch aborting the whole juror pass) and the architectural shift to per-entry fault isolation with tombstones — precisely what was asked. Minor deductions: the bold \"**Description:**\" label is unnecessary preamble, the claim that consumers can distinguish \"never evaluated\" from \"evaluated and scored\" is slightly imprecise (a tombstone marks an attempted-but-timed-out entry, not a never-evaluated one), the re-run targeting claim is inferred rather than evidenced by the diff, and it omits that non-timeout errors are now silently swallowed with the console.error removed. It is dense and non-repetitive, with no line-by-line recitation beyond the one supporting tombstone shape.",
+  "scores": {
+    "instruction_following": 890,
+    "correctness": 860,
+    "conciseness": 870,
+    "format_compliance": 900
+  },
+  "tokensPerSec": 41
+}

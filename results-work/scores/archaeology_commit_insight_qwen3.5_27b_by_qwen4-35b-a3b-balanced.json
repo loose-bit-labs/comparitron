@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "qwen3.5:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The content is strong: it correctly diagnoses the root cause (try/catch wrapping the whole loop rather than each call), explains the architectural shift from implicit to explicit cache completeness, and stays in third person with mostly past tense. However, it delivers four sentences across two paragraphs plus a markdown header and bolded commit line, exceeding the explicit 2-3 sentence constraint and adding structural padding the prompt did not request. Minor accuracy gaps: it uses present tense for the new behavior ('now writes'), and it does not note that non-timeout errors are now silently swallowed with no log or cache write — a real behavioral consequence of the diff.",
+  "scores": {
+    "instruction_following": 700,
+    "correctness": 890,
+    "conciseness": 790,
+    "format_compliance": 750
+  },
+  "tokensPerSec": 43
+}

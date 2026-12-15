@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "devstral-small-2",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The real link is genealogical, not thematic: Entries A and B aren't two projects but two snapshots of one file lineage — the *identical* dead-code coordinates (lines 153 and 165) prove a literal copy-paste fork rather than independent reimplementation, and Entry C is the third descendant where that FAISS history-search branch was deleted outright instead of commented out. So all three share the same unfinished architecture: persona-as-loadable-directory (flat-file dirs → JSON), swappable local inference backend (LlamaCpp → Ollama), and a retrieval/memory layer that was never completed — meaning none of them actually has working long-term conversational memory. C's only true departure is modality (wake word/STT/TTS/image) plus offloading inference to a remote host 'aid' rather than running the model in-process.",
+  "latencyMs": 10565,
+  "tokensPerSec": 70,
+  "promptTokens": 287,
+  "responseTokens": 740,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

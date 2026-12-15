@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "qwen3.5:9b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly the requested artifact: three sentences, third person, past tense, focused on the architectural rationale (failure-boundary narrowing, fault isolation, cache-completeness invariant) rather than a line-by-line walkthrough. It is dense but free of preamble or filler. One substantive inaccuracy: it asserts a blanket invariant that 'every entry path is guaranteed a record,' but the new code only writes a tombstone on timeout — non-timeout exceptions are caught and swallowed with no cache write, so the path remains unpopulated. It also calls the old behavior 'silent' when it did log 'juror failed:', a minor imprecision.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 800,
+    "conciseness": 880,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 38
+}

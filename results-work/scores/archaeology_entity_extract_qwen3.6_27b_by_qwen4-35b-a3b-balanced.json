@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns a bare JSON object with all four required fields, valid relationship types, and no fences or commentary. Content is largely accurate and insight-rich (singleton export, env-at-require-time, silent catch, non-atomic write, no eviction), but the description is over-stuffed — three sentences that are extremely long and run-on, with the third packing six distinct quirks — and it slightly misstates the key-sanitization rule (the regex carries the `i` flag, so uppercase letters are preserved, not replaced). Tags extend beyond the suggested tech/domain prefixes into pattern/api/caveat namespaces and partly duplicate the description, which is mild padding rather than a violation.",
+  "scores": {
+    "instruction_following": 890,
+    "correctness": 870,
+    "conciseness": 790,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 42
+}

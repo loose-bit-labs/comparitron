@@ -1,0 +1,13 @@
+{
+  "scenario": "structured",
+  "promptId": "multi_entity",
+  "model": "qwen3.5:27b",
+  "prompt": "Extract ALL people mentioned in the text below and return ONLY a JSON array of objects. Schema per object: {\"name\": string, \"role\": string|null, \"sentiment\": \"positive\"|\"negative\"|\"neutral\"}. No markdown, no explanation — raw JSON array only.\n\nText: \"The project was originally built by Sarah Chen, who left the company in 2023. Marcus took it over and has been doing a solid job keeping things stable, though he's been reluctant to add new features. The VP of Engineering, Diane, has been pressuring the team to modernize the stack, which is causing some friction.\"",
+  "content": "[\n  {\"name\": \"Sarah Chen\", \"role\": \"Original builder of the project (former employee, left in 2023)\", \"sentiment\": \"neutral\"},\n  {\"name\": \"Marcus\", \"role\": \"Current owner/maintainer of the project\", \"sentiment\": \"positive\"},\n  {\"name\": \"Diane\", \"role\": \"VP of Engineering\", \"sentiment\": \"neutral\"}\n]",
+  "latencyMs": 3856,
+  "tokensPerSec": 80,
+  "promptTokens": 153,
+  "responseTokens": 310,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

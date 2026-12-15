@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "qwen3.5:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly what was asked: a correctly named async `withConcurrency(tasks, limit)` using a fixed worker pool (min(limit, total) workers pulling from a shared index), index-aligned results, no dependencies, plus a runnable usage example that verifies both ordering and the concurrency cap. The code is genuinely correct — the `next++` claim is sound (no await between read and increment), workers never reject so `Promise.all` cannot short-circuit and leave dangling promises, and edge cases (empty array, limit > length, sync-throwing tasks) are handled. Minor deductions: fail-fast error semantics is an unrequested design choice that technically conflicts with a literal reading of 'return all results' (though it is documented with an alternative), and the example plus notes section run a bit longer than 'brief' requires.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 962,
+    "conciseness": 888,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 42
+}

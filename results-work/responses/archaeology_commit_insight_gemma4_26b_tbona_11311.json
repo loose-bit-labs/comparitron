@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "gemma4:26b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "Moved the juror's error boundary from the enclosing loop to inside it, so that a single Ollama timeout no longer aborted scoring for every remaining response in that juror's pass — previously one slow entry silently discarded all downstream work. Each failure is now isolated per entry, and timeouts are recorded as explicit tombstones (`{ skipped: true, reason }`) in the cache rather than leaving the score path absent, which lets downstream consumers distinguish \"never attempted\" from \"scored\" instead of inferring failure from a missing file. Architecturally this shifts the juror pass from all-or-nothing to best-effort with observable degradation, though it narrows the written failure signal to timeouts specifically, leaving other error classes logged but unrecorded.",
+  "latencyMs": 4728,
+  "tokensPerSec": 70,
+  "promptTokens": 266,
+  "responseTokens": 331,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

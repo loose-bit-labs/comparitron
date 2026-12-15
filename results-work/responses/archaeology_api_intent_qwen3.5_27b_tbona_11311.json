@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "qwen3.5:27b",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is a filesystem-backed persistence layer for benchmark runs: it mints deterministic, human-readable run IDs (timestamp + hardware tag + scenario list), discovers the most recent run by scanning the runs directory, and reads/writes per-run metadata plus per-prompt timing artifacts (tokens/sec, prompt-eval rate). The key non-obvious constraint is that all state hangs off that single composite run ID as the directory name, with timings flattened into one file per run under `scenario:promptId:model` string keys rather than nested per-scenario files, and every accessor returns `null` instead of throwing when a run or artifact is missing — so absent data is a normal, caller-handled outcome rather than an error.",
+  "latencyMs": 6144,
+  "tokensPerSec": 79,
+  "promptTokens": 287,
+  "responseTokens": 484,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "deepseek-r1:14b",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The hidden link is the inference backend: Ollama is a wrapper around llama.cpp, so Entry C's \"Ollama LLM\" is the *same* LlamaCpp engine that muscleLLM links directly — all three projects converge on one runtime despite appearing to use different stacks. Second, Entry C is the only one with a persistent, network-addressable service (host `aid`), which is exactly the missing dependency that would let the FAISS history search dead at lines 153/165 be revived rather than deleted. Finally, C's Stable Diffusion output makes it the natural visual counterpart to Entry B's `muscle-man` personality — the three are one persona pipeline split across repos.",
+  "latencyMs": 8407,
+  "tokensPerSec": 72,
+  "promptTokens": 287,
+  "responseTokens": 608,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "deep_merge",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly what was asked: a variadic `deepMerge` with correct plain-object detection, array concatenation (including scalar/array coercion in both directions), later-wins scalars, and a `cloneValue` pass that guarantees no shared mutable structure with inputs. I traced all four examples by hand and every documented output is accurate, including the frozen-object and type-conflict cases; the use of `hasOwn` avoids inherited-property pitfalls. Remaining flaws are minor and mostly undocumented: `result[key] = ...` / `copy[key] = ...` with a `__proto__` own-key is a prototype-pollution vector, `Object.create(null)` sources get rehydrated with `Object.prototype`, cross-realm plain objects fail the proto check, and the `undefined`-skip is a semantic choice that slightly deviates from strict 'later wins' (though it is flagged). Length is on the generous side — Example 4 partly restates Examples 1–3 — but the rules table and caveats earn their place rather than padding.",
+  "scores": {
+    "instruction_following": 955,
+    "correctness": 900,
+    "conciseness": 820,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 46
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "devstral-small-2",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is a filesystem-backed persistence layer for benchmark runs: it derives human-readable run IDs from the current timestamp plus hardware tag and scenario list, discovers the latest run by scanning the runs directory, and reads/writes per-run metadata and per-prompt throughput measurements (tokensPerSec, promptEvalRate). Its key non-obvious constraint is that timing data is stored as one flat map per run whose keys are concatenated `\"scenario:promptId:model\"` strings rather than a nested structure — so lookups depend on that exact composite key format, and every reader returns `null` on missing metadata/timings instead of throwing.",
+  "latencyMs": 4823,
+  "tokensPerSec": 70,
+  "promptTokens": 287,
+  "responseTokens": 337,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

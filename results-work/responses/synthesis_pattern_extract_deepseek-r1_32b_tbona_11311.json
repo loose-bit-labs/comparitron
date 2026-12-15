@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "deepseek-r1:32b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "**The pattern is durable, append-only state externalization with restart-time recovery** — each project writes a persistent record to the local filesystem at every unit-of-work boundary (before or after an expensive operation), then reads that record back at startup to decide what to skip, resume, restore, or replay. The file acts as the system's authoritative memory rather than mere output, which converts recomputation into lookup and makes the pipeline idempotent: an interrupted run costs nothing twice. The only thing that varies across the five is *what* the record stores — a completed result (1), a model snapshot (2), an event timestamp (3), conversational context (4), or the intent to perform work (5) — while the architecture itself is identical: persist the state transition, then recover from it.",
+  "latencyMs": 7787,
+  "tokensPerSec": 76,
+  "promptTokens": 214,
+  "responseTokens": 589,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

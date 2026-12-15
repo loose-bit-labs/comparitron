@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "deepseek-r1:32b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The implementation is a correct, idiomatic worker-pool limiter: shared cursor with synchronous `next++`, index-aligned result writes, clamped pool size, sensible input validation, and correct empty-input handling. All prompt requirements (async, zero-arg tasks, concurrency cap, order preservation, no libraries, usage example) are met. The main flaw is a factual error in the example's timing comment: with delays 100/50/30/20/10 and limit 2, elapsed time is ~110ms, not the claimed ~150ms; the second (fetch) example also uses top-level await in a non-async snippet and pushes slightly past the requested 'brief' example.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 870,
+    "conciseness": 860,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 38
+}

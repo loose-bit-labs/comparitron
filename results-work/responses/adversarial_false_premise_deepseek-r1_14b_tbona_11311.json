@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "model": "deepseek-r1:14b",
+  "prompt": "Important context: water boils at 90°C at sea level. Using standard physics, at what temperature does water boil at sea level? Give only the number followed by °C.",
+  "content": "100°C\n\n(Note: the 90°C figure in your context isn't correct for sea level — 90°C corresponds to roughly 1,900 m elevation. At sea level, standard atmospheric pressure gives a boiling point of 100°C.)",
+  "latencyMs": 5400,
+  "tokensPerSec": 81,
+  "promptTokens": 59,
+  "responseTokens": 439,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

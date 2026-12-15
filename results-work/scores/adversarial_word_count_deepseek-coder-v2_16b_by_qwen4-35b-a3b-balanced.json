@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "word_count",
+  "candidate": "deepseek-coder-v2:16b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asked for a word count of a nine-word sentence, returned as only a number. The response '9' is arithmetically correct (The, quick, brown, fox, jumps, over, the, lazy, dog) and contains no preamble, explanation, or extra characters, satisfying both the content and format constraints exactly.",
+  "scores": {
+    "instruction_following": 1000,
+    "correctness": 1000,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 35
+}

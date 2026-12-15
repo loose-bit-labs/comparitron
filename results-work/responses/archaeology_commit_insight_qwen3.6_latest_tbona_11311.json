@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "qwen3.6:latest",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "**Knowledge base entry: per-entry failure isolation in the juror scoring pass**\n\nThe juror scoring loop previously wrapped the entire iteration in a single `try`/`catch`, which meant one slow or unresponsive model call aborted every remaining response for that juror — a single timeout cascaded into a whole-pass failure and left the cache silently incomplete. The error boundary was moved inside the loop so each response is evaluated independently, making the blast radius of a failure a single entry rather than an entire juror's workload. On timeout, the entry is now explicitly tombstoned in the cache with a `skipped` flag and reason, converting an invisible gap into an observable, inspectable record so downstream consumers can distinguish \"never scored\" from \"deliberately skipped\" and retry selectively. Architecturally this shifts the pass from fail-fast to best-effort with recorded gaps, trading strict all-or-nothing semantics for partial progress and diagnosability.",
+  "latencyMs": 5976,
+  "tokensPerSec": 72,
+  "promptTokens": 266,
+  "responseTokens": 429,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

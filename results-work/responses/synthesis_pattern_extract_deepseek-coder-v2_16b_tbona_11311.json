@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "deepseek-coder-v2:16b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "**The pattern: externalized durable state with restart-time recovery — the filesystem as the process's memory.** In each case the program refuses to trust volatile RAM, so it serializes what it has already done (a response, an epoch, a wake-word event, a turn, a prompt) to a local file as an append-only or overwrite-once record, then at startup reads that record back to decide what to skip, resume, restore, or replay. The deeper unifying move is that current behavior becomes a *function of persisted history* rather than of live state: the log is the source of truth, and \"where am I?\" is answered by re-reading it instead of recomputing from scratch. Notably, all five hand-roll this same durability primitive — cache, checkpoint, event log, and write-ahead log are the same idea wearing different clothes — which is usually the signal that a project has outgrown in-process state and is converging, independently, on something like an event-sourced or resumable pipeline.",
+  "latencyMs": 9982,
+  "tokensPerSec": 72,
+  "promptTokens": 214,
+  "responseTokens": 716,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

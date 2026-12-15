@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "gemma4-qat:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns a bare, valid JSON object with all four required fields, no fences or commentary, and the description is three dense sentences that correctly capture the singleton export, sync I/O, error-swallowing read, and the lossy-but-traversal-blocking key sanitization — all technically accurate against the source. Deductions: the prompt explicitly asked for entry points, yet only read() is named (write/has/list are omitted); the tag set invents 'pattern/' and 'quality/' namespaces beyond the sanctioned tech/domain prefixes; and a few relationship entries are loose or redundant ('fs.mkdirSync(recursive: true)' under uses duplicates depends_on: fs, and 'part_of: cache layer' is odd for a module that *is* the cache layer).",
+  "scores": {
+    "instruction_following": 890,
+    "correctness": 900,
+    "conciseness": 870,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 40
+}

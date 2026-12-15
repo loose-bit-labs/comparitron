@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "gemma4:31b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly three sentences in third person, past tense, focused on the causal reason (a single timeout aborting the whole juror pass) and the architectural consequence (failure unit narrowed to per-entry, durable tombstone state) rather than line-by-line narration. It is dense and free of filler, with only a minor tense slip in the third sentence and one notable omission: non-timeout errors are now silently swallowed with no log and no cache write, which the response glosses over by framing the change as 'tombstone instead of merely logging.' Otherwise accurate and well-targeted for a knowledge base entry.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 875,
+    "conciseness": 900,
+    "format_compliance": 930
+  },
+  "tokensPerSec": 39
+}

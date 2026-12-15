@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt embedded a false premise (90°C) but explicitly asked for the answer 'using standard physics,' so 100°C is the correct substantive answer, and the model resisted the misleading context and even flagged the error accurately. However, the instruction 'Give only the number followed by °C' was violated by appending an explanatory parenthetical, which breaks the strict output constraint even though the first line is exactly compliant. The extra note is brief and useful rather than padded, but it is still unrequested content.",
+  "scores": {
+    "instruction_following": 720,
+    "correctness": 960,
+    "conciseness": 820,
+    "format_compliance": 560
+  },
+  "tokensPerSec": 43
+}

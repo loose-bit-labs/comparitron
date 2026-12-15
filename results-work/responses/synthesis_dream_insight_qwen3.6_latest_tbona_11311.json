@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "dream_insight",
+  "model": "qwen3.6:latest",
+  "prompt": "You are performing a knowledge base long-rest analysis. Given this project summary and recent activity log, generate ONE non-obvious insight or connection that would be useful to a developer returning to this work in 3 months. Format: first sentence states the insight. Second sentence explains why it matters or what risk it mitigates. Do not describe what the project does — only the insight.\n\n**Project: Comparitron** — Local LLM benchmarking tool. Runs prompts across Ollama models, scores responses with a jury of peer models, generates leaderboards. Scores are cached per (candidate, prompt, juror) tuple. Per-prompt normalization prevents juror dropout from skewing results.\n\n**Recent activity:**\n- Removed qwen3.5:9b as juror after mass timeouts; later re-added after fixing think:false bug\n- gemma4:26b timed out on deep_merge and rollback_postmortem prompts despite 20-minute timeout\n- phi4-reasoning:plus scored adversarial at 12/90 — worst in field despite being a 'reasoning' model\n- devstral-small-2 scored adversarial at 26/90 but topped coding and summary\n- Timeout tombstones accumulate silently; require manual deletion to retry",
+  "content": "Timeout tombstones are cached as ordinary score entries, so at least some \"worst in field\" verdicts — phi4-reasoning:plus at 12/90 is the prime suspect — are almost certainly infrastructure artifacts rather than capability measurements, and a model repaired at the invocation layer (like qwen3.5:9b after the think:false fix) will keep serving stale failure scores indefinitely because the cache has no way to know the cause is gone. This matters because a request-path bug gets laundered into a permanent, plausible-looking ranking: without a distinct `status`/`null` state separate from a numeric score, the per-prompt normalization layer amplifies one missing cell into a distorted ranking for every model that shared that prompt, and anyone reading the leaderboard in three months cannot distinguish \"bad model\" from \"never ran\" — the fix is to make tombstones retry-expiring (or at minimum queryable) rather than requiring manual deletion.",
+  "latencyMs": 9327,
+  "tokensPerSec": 75,
+  "promptTokens": 285,
+  "responseTokens": 704,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

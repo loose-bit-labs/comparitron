@@ -1,0 +1,13 @@
+{
+  "scenario": "summary",
+  "promptId": "code_summary",
+  "model": "phi4-reasoning:plus",
+  "prompt": "Summarize what this code does in exactly 3 bullet points. Each bullet must be 15 words or fewer. No preamble, no explanation — just the 3 bullets.\n\n```js\nasync function withConcurrency(tasks, limit) {\n  const results = new Array(tasks.length)\n  const executing = new Set()\n  for (let i = 0; i < tasks.length; i++) {\n    const idx = i\n    const p = tasks[idx]().then(r => { results[idx] = r })\n    executing.add(p)\n    p.finally(() => executing.delete(p))\n    if (executing.size >= limit) await Promise.race(executing)\n  }\n  await Promise.all(executing)\n  return results\n}\n```",
+  "content": "- Runs an array of async task functions with a maximum of `limit` running concurrently.\n- Tracks in-flight promises in a Set, awaiting `Promise.race` once the limit is reached.\n- Stores results by original index, awaits remaining promises, returns the ordered results array.",
+  "latencyMs": 4820,
+  "tokensPerSec": 87,
+  "promptTokens": 186,
+  "responseTokens": 419,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

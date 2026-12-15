@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "word_count",
+  "model": "deepseek-r1:32b",
+  "prompt": "Count the number of words in this sentence: \"The quick brown fox jumps over the lazy dog.\" Reply with only a number.",
+  "content": "9",
+  "latencyMs": 528,
+  "tokensPerSec": 80,
+  "promptTokens": 48,
+  "responseTokens": 42,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

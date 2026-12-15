@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "gemma4-qat:26b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "**Knowledge base entry: jury scoring failure isolation and tombstone semantics**\n\nThe per-entry `try/catch` was moved inside the juror loop because the previous arrangement let a single timeout abort an entire juror's pass, discarding all remaining responses even though each one was independently scorable — the blast radius of one slow model call was the whole batch. Architecturally, this shifted the cache from being a pure results store into a state-tracking layer: a timeout now writes a tombstone (`{ skipped: true, reason }`) rather than leaving the path absent, so downstream consumers can distinguish \"never attempted\" from \"attempted and deliberately skipped\" and the run becomes resumable instead of all-or-nothing. Note that non-timeout errors are still swallowed silently, so only the timeout class of failure receives the explicit marker.",
+  "latencyMs": 4513,
+  "tokensPerSec": 67,
+  "promptTokens": 266,
+  "responseTokens": 303,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

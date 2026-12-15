@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "qwen3.5:27b",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The hidden link is the **shared externalized-personality abstraction**: all three treat a character as a swappable data artifact (system prompt + greeting + farewell) loaded at runtime from disk — muscleLLM's `personalties/<name>/` flat files, redux-mmllm's six named personas, and marvin-mcmarvelous's JSON files — so marvin is effectively the voice/image I/O shell of the same persona framework, not a separate project. The tell is the *identical* dead-code offsets at lines 153 and 165 in A and B: those files are literal copies of one ancestor, meaning the \"disabled FAISS history search\" is an inherited trait rather than an independent decision. Corollary: the local-inference layer is the only truly divergent component (LlamaCpp vs. Ollama), and marvin's REST indirection via host `aid` would be the natural place to reattach that same vector-history retrieval muscleLLM abandoned.",
+  "latencyMs": 9622,
+  "tokensPerSec": 73,
+  "promptTokens": 287,
+  "responseTokens": 703,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

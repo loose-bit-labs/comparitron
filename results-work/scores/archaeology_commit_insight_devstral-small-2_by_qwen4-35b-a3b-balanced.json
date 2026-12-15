@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "devstral-small-2",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly the requested artifact: three sentences, third person, past tense, focused on cause (try/catch wrapped the whole loop) and architectural consequence (per-entry isolation plus an observable tombstone record) rather than line-by-line narration. Accuracy is strong but not flawless — it omits that the `console.error` was removed entirely, so non-timeout failures are now completely silent, and it asserts the tombstone makes skips \"retryable,\" which is an unsupported inference (a cache write could equally suppress retries). A bolded title line was added that wasn't requested, and the third sentence drifts into present tense; conciseness is otherwise tight with no filler or repetition.",
+  "scores": {
+    "instruction_following": 890,
+    "correctness": 840,
+    "conciseness": 870,
+    "format_compliance": 840
+  },
+  "tokensPerSec": 37
+}

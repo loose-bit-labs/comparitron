@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "qwen3.5:27b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "## Knowledge Base Entry\n\n**Commit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass**\n\nA single timeout inside a juror's scoring loop previously aborted the entire pass, because the try/catch wrapped the whole iteration rather than each individual LLM call — one slow response silently discarded every remaining entry for that juror and left the cache with unexplained gaps. The error boundary was moved inward to the per-entry level and narrowed to timeout specifically, so that a timeout now writes a tombstone record (`{ skipped: true, reason }`) instead of nothing at all.\n\nArchitecturally, this shifts the jury cache from an implicit-completeness model — where a missing key was indistinguishable from a never-attempted entry — to one where every attempt leaves an explicit, self-describing trace. Failures became observable, attributable, and independently retryable, and the blast radius of a single flaky model call was reduced from a whole juror pass to a single entry.",
+  "latencyMs": 5495,
+  "tokensPerSec": 75,
+  "promptTokens": 266,
+  "responseTokens": 414,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

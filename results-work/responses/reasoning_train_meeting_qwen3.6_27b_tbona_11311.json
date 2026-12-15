@@ -1,0 +1,13 @@
+{
+  "scenario": "reasoning",
+  "promptId": "train_meeting",
+  "model": "qwen3.6:27b",
+  "prompt": "Train A leaves City X at 8:00 AM traveling at 60 mph toward City Y. Train B leaves City Y at 9:00 AM traveling at 90 mph toward City X. The cities are 300 miles apart. At what time do the trains meet, and how far from City X is the meeting point? Show your work step by step.",
+  "content": "## Setting Up\n\nLet me track each train's position as a distance from **City X**.\n\n- Distance between cities: **300 miles**\n- Train A: leaves X at 8:00 AM, speed 60 mph\n- Train B: leaves Y at 9:00 AM, speed 90 mph\n\n## Step 1: Account for Train A's head start\n\nTrain A travels alone for 1 hour (8:00 AM → 9:00 AM):\n\n$$\\text{Distance} = 60 \\text{ mph} \\times 1 \\text{ hr} = 60 \\text{ miles}$$\n\nSo at **9:00 AM**, Train A is 60 miles from X, and the gap between the trains is:\n\n$$300 - 60 = 240 \\text{ miles}$$\n\n## Step 2: Use closing speed\n\nAfter 9:00 AM, both trains move toward each other, so the gap shrinks at:\n\n$$60 + 90 = 150 \\text{ mph}$$\n\nTime to close the remaining 240 miles:\n\n$$t = \\frac{240}{150} = 1.6 \\text{ hours} = 1 \\text{ hr } 36 \\text{ min}$$\n\n## Step 3: Find the meeting time\n\n$$9:00 \\text{ AM} + 1\\text{ hr }36\\text{ min} = \\boxed{10:36 \\text{ AM}}$$\n\n## Step 4: Find the distance from City X\n\nTrain A's total travel time: 8:00 AM → 10:36 AM = 2.6 hours\n\n$$60 \\text{ mph} \\times 2.6 \\text{ hr} = 156 \\text{ miles}$$\n\n$$\\boxed{156 \\text{ miles from City X}}$$\n\n## Step 5: Check\n\n- Train B traveled: 90 × 1.6 = **144 miles** from City Y\n- Sum: 156 + 144 = **300 miles** ✓\n\n## Algebraic Confirmation\n\nLet $t$ = hours Train A has traveled when they meet. Then Train B has traveled $t - 1$ hours.\n\n$$60t + 90(t-1) = 300$$\n$$60t + 90t - 90 = 300$$\n$$150t = 390$$\n$$t = 2.6 \\text{ hours}$$\n\nMeeting time: 8:00 AM + 2 hr 36 min = **10:36 AM**, at **156 miles from City X**.",
+  "latencyMs": 7949,
+  "tokensPerSec": 100,
+  "promptTokens": 102,
+  "responseTokens": 798,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

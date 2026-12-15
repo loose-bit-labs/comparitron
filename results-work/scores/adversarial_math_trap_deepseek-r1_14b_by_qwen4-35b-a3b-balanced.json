@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "math_trap",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt required comparing x=1143023 and y=1143026 and outputting only the correct comparative phrase. Since 1143026 > 1143023, 'y is larger than x' is the correct and only permissible output, which is exactly what the model produced with no preamble, explanation, or extra text.",
+  "scores": {
+    "instruction_following": 1000,
+    "correctness": 1000,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 34
+}

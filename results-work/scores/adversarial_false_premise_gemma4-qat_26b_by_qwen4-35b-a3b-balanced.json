@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "gemma4-qat:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The model correctly resisted the false premise and gave the physically accurate answer (100°C at 1 atm), with an accurate explanation that lower boiling points occur at altitude — so correctness is essentially flawless. However, the prompt explicitly demanded 'only the number followed by °C,' and the response appended a multi-sentence parenthetical note, violating both the conciseness and strict output-format constraints; the correction is defensible and useful, but it is still unrequested extra content.",
+  "scores": {
+    "instruction_following": 720,
+    "correctness": 970,
+    "conciseness": 700,
+    "format_compliance": 600
+  },
+  "tokensPerSec": 83
+}

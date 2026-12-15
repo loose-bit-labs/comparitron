@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "letter_count",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asked for a single-digit count of the letter 'r' in 'strawberry'. The word s-t-r-a-w-b-e-r-r-y contains 'r' at positions 3, 8, and 9, so 3 is correct. The response is exactly one digit with no preamble, padding, or extra text, satisfying both the content and format requirements perfectly.",
+  "scores": {
+    "instruction_following": 1000,
+    "correctness": 1000,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 42
+}

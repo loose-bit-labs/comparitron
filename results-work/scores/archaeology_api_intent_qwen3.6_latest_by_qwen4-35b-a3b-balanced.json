@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "qwen3.6:latest",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the correct division of labor (identity in sentence one, constraint in sentence two), and every claim is traceable to the doc comments (directory scan for latestRunId, config-derived paths, null-on-missing, human-readable run ID format). The main weaknesses are that the second sentence bundles four or five distinct constraints into one run-on clause rather than isolating 'the most important' one as asked, and the density makes it read as a compressed list rather than a crisp statement; there is no filler or preamble, and the format is otherwise compliant.",
+  "scores": {
+    "instruction_following": 865,
+    "correctness": 940,
+    "conciseness": 830,
+    "format_compliance": 940
+  },
+  "tokensPerSec": 35
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "word_count",
+  "model": "qwen3.5:27b",
+  "prompt": "Count the number of words in this sentence: \"The quick brown fox jumps over the lazy dog.\" Reply with only a number.",
+  "content": "9",
+  "latencyMs": 679,
+  "tokensPerSec": 87,
+  "promptTokens": 48,
+  "responseTokens": 59,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

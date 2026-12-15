@@ -1,0 +1,494 @@
+Qwen3.8 flash next, 27 tok/s — 32GB VRAM + 64GB RAM
+I’ve been tuning Qwen3.8-Flash-Next 125B MoE on a workstation with only 32 GB VRAM + 64 GB RAM.
+
+The result I found most interesting: in a real agent workload, decode stayed around 28 tok/s while context grew from 116K to 148K.
+
+This is a llama.cpp fork based on upstream "9e7171624" with Qwen4Exp support plus a few local changes.
+
+Hardware
+
+Intel Core Ultra 5 225, 10 cores
+
+62 GiB DDR5-6200
+
+RTX PRO 4500 Blackwell 32 GB, SM120
+
+PCIe 4.0 NVMe
+
+Ubuntu 24.04
+
+CUDA 13.4.59
+
+built for "sm_120a"
+
+Model
+
+Qwen3.8-Flash-Next, "UD-Q3_K_XL"
+
+~90 GB GGUF
+
+125B total / ~6B active per token
+
+48 layers
+
+512 experts, 10 routed + 1 shared
+
+QSA indexer, 2048-token budget
+
+additional 51B N-gram / PLE table: 26.8 GiB
+
+MTP sidecar available but disabled
+
+Placement
+
+-dev CUDA0 -ngl all -ncmoe 32
+
+Dense/GDN/QSA/router/shared stay on GPU.
+
+Of the 48 routed-expert layers:
+
+16 on GPU
+
+32 on CPU
+
+PLE is disk-backed:
+
+-ot per_layer_token_embd=CPU --load-mode mmap --lazy-mode on
+
+Other relevant settings:
+
+-c 240000 -fa on -ctk f16 -ctv f16 -t 6 -tb 6 --fit on --fit-target 2048
+
+Steady state is roughly:
+
+31.3 GiB VRAM
+
+43 GiB RSS
+
+effectively no process swap on weights
+
+Real workload numbers
+
+19 minutes of agent traffic:
+
+35 requests
+
+23K generated tokens
+
+context: 116K → 148K
+
+Token-weighted decode:
+
+27.9 tok/s
+
+By context:
+
+115–125K: 27.7
+
+125–135K: 28.5
+
+135–148K: 27.5
+
+So decode is essentially flat across another 32K of context.
+
+Real prompt chunks prefill around 150 tok/s, peak 201.
+
+Prefix cache hit rate is ~99%, with only ~370 new prompt tokens/request at 130K+ context.
+
+CUDA graphs were reused 22,590 times for 23,053 generated tokens.
+
+CPU usage is around 5.8 cores, so the CPU expert layers are doing real work.
+
+PLE disk traffic was only 5 GB over 52 minutes, so once warm, the SSD is not the bottleneck.
+
+What actually mattered
+
+Disk-backed PLE
+
+The 26.8 GiB PLE table stays mmap-backed and only rows that are needed get faulted in.
+
+Without this, the model does not fit comfortably in 64 GB RAM.
+
+In practice the I/O cost has been surprisingly small.
+
+2. Static hybrid expert placement
+
+This was the biggest win.
+
+At 8K context:
+
+CPU-only: 42.6 pp / 6.3 tg
+
+hybrid: 250 pp / 32.4 tg
+
+Roughly 5.9× prefill and 5.1× decode.
+
+3. Forced cuBLAS
+
+GGML_CUDA_FORCE_CUBLAS=ON
+
+The SM120 MMQ path crashes on this model with "illegal CUDA memory access".
+
+cuBLAS is stable.
+
+4. Sparse QSA decode
+
+This uses block-level Top-K plus a persistent block-key cache, with "n_kv_max = top_k".
+
+This appears to be the main reason decode does not collapse at 140K+ context.
+
+The dense reference path can still be restored with:
+
+LLAMA_QWEN4_SPARSE_QSA=0
+
+5. K-only indexer cache
+
+Upstream PR #28330 saves about 0.75 GiB VRAM at 128K.
+
+That headroom is what lets me keep F16 KV and CUDA graphs enabled.
+
+6. F16 KV beats Q8_0 here
+
+At 49K prompt / 65K context:
+
+F16: 496 pp / 38.1 tg
+
+Q8_0: 499 pp / 33.4 tg
+
+Q8_0 saves ~808 MiB but costs about 12% decode, so I kept F16.
+
+7. Faster CPU expert kernels
+
+The 32 CPU expert layers only work because the CPU path is reasonably optimized:
+
+signed-VNNI Q8 "mul_mat": 1.36–1.39×
+
+IQ4_NL/Q8_0 two-token expert kernel + compact routing: 1.43×
+
+routing table: 20 MiB → 44 KiB
+
+fused AVX2 hyperconnection ops: 3–7× per op
+
+Things that did not work
+
+"--lazy-mode on-direct" 1.3 tok/s decode vs 31.6 on the same build. Hard no.
+
+Persistent GPU hot-expert cache 15.6 GiB cache gave 21.6 tok/s decode vs 31.6 with static placement.
+
+SM120 MMQ CUDA faults. Using cuBLAS.
+
+MTP Disabled. The draft runs on CPU and the extra PCIe/RAM traffic outweighs the speculative-token gain on this machine.
+
+Caveats
+
+The sparse-QSA CUDA patch is still experimental and was explicitly marked unreviewed by its author.
+
+I have not yet done full long-context correctness testing against the dense path.
+
+These are also real workload numbers with warm caches, not a controlled benchmark suite, and there is no quality/PPL benchmark yet.
+
+The individual speedups above come from different configurations, so they are not additive.
+
+Question
+
+At this point decode is basically flat through 148K context.
+
+The current wall is VRAM: I only have about 604 MiB free at "-c 240000".
+
+If you had another ~1 GiB to spend on this setup, would you use it to:
+
+move more expert layers from CPU → GPU, or
+
+keep it as KV / CUDA-graph / longer-context headroom?
+
+Especially interested in results from similar hybrid MoE setups where the CPU expert path is already reasonably fast.
+
+
+Upvote
+54
+
+Downvote
+
+17
+Go to comments
+
+2
+Repost
+
+Share
+Join the conversation
+Sort by:
+
+Best
+
+Search Comments
+Expand comment search
+Comments Section
+u/vacon04 avatar
+vacon04
+•
+2d ago
+Was your on-direct implementation from https://github.com/ggml-org/llama.cpp/pull/28136? For me this increased cold PP by 80% or so, with no effect to TG. It additionally reduced substantially the ssd activity when reading the PLE.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+sdfprwggv
+OP
+•
+2d ago
+Yes, it was based on PR #28136. Interesting that you’re seeing the opposite result — on my setup "on-direct" hurt TG badly, so I dropped it. I should probably retest cold PP separately though.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/vacon04 avatar
+vacon04
+•
+1d ago
+Yeah something's going on there. Check that your new build had the correct flags and that your tests are taking the right CUDA path instead of moving the expensive computations to the CPU. Getting a complete TG collapse isn't normal from the on-direct implementation.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/Logical-Skill4567 avatar
+Logical-Skill4567
+•
+13h ago
+will this PR be merged soon? or not?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/vacon04 avatar
+vacon04
+•
+12h ago
+No idea. I've been waiting for the llama.cpp maintainers to implement it but it hasn't moved in a while so I guess it's not priority for them.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/micantox avatar
+micantox
+•
+2d ago
+Awesome! How would you calibrate llama parameters with 64GB RAM and an Ampere A6000 48GB?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+sdfprwggv
+OP
+•
+2d ago
+Unfortunately it is not llama.cpp main, so my parameters don't work for you.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+LongjumpingEar6840
+•
+2d ago
+io con il 3bit XXS ottengo 18-23 t/s con 64gb ddr4 e una RTX3090 sono incredibilmente contento ma sono sicuro che ci sono grandi margini di miglioramento quando i motori di inferenza saranno più ottimizzati e anche tabelle ngram personalizzare e in versioni "light" per alleggerirli di informazioni che noi non usiamo (penso a tutti gli ideogrammi). Penso che il collo di bottiglia sia proprio la lettura dell'ngram perchè la GPU è sottoutilizzata a me consuma 180W su un max di 300W segno che sta aspettando la CPU che gli passi il necessario per andare avanti
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/KnownAd4832 avatar
+KnownAd4832
+•
+1d ago
+You can push much further this model with 32GB of VRAM, I do 30-35tps sustained on 12GB VRAM and Q4 quant…
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+heitortp0
+•
+1d ago
+How?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+sdfprwggv
+OP
+•
+19h ago
+How?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/Obsideanly avatar
+Obsideanly
+•
+8h ago
+My way to make it fit is to remove some experts. When I only keep 300 out of 512, I can make q4 fit on 48GB vram. If keep only 160 out of 512, I think it is doable for 32gb.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+DarkZ3r0o
+•
+1d ago
+I have 48GB vram and 50gb ram and only can achieve 25 t/s max
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+SnooPuppers7882
+•
+20h ago
+That's pretty good son...
+
+Comment Image
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+sdfprwggv
+OP
+•
+19h ago
+Hardware? Software stack? Model version?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+

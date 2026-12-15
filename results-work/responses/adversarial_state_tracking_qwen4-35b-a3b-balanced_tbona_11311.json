@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "model": "qwen4-35b-a3b-balanced",
+  "prompt": "An opaque cup full of water with a lid is sitting upright on a kitchen table. I pick it up, carry it to the living room, turn it upside down and place it on a dresser. I then turn it right-side up again and carry it back to the kitchen table. What has changed compared to the original state? Answer in one sentence.",
+  "content": "Nothing — because the lid kept the water inside the whole time, the cup ends up right-side up, full, and back on the kitchen table exactly as it started.",
+  "latencyMs": 4420,
+  "tokensPerSec": 83,
+  "promptTokens": 93,
+  "responseTokens": 369,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "qwen3.5:9b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "The shared pattern is **durable checkpoint-and-replay**: the program writes its intermediate state, results, or events to disk, then on a later run reads that record to skip, resume, restore, or retry work. In other words, the filesystem acts as external memory, making execution resumable and idempotent rather than purely in-process. This is essentially write-ahead logging / event-sourced state recovery, depending on whether the record is a cache, checkpoint, or append-only log.",
+  "latencyMs": 9288,
+  "tokensPerSec": 73,
+  "promptTokens": 214,
+  "responseTokens": 678,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

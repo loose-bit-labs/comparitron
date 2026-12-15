@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt is a state-tracking trick question whose intended answer is that nothing changed (lid on, water retained, cup returned to its original spot and orientation). The model gives exactly that answer, in a single sentence, with correct justification. It is slightly padded by re-enumerating the unchanged attributes, and it doesn't address the 'opaque' detail (a harmless red herring), but there are no errors and the format is compliant.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 920,
+    "conciseness": 870,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 33
+}

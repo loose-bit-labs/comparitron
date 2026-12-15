@@ -1,0 +1,38 @@
+{
+  "runId": "2026-12-12_18-37_p40_coding-reasoning-structured-summary-adversarial-archaeology-synthesis",
+  "date": "2026-12-12T23:37:09.148Z",
+  "hardware": {
+    "tag": "p40",
+    "gpu": "Tesla P40 24GB",
+    "vramTotal": 24
+  },
+  "candidates": [
+    "gemma4-qat:26b",
+    "qwen3.6:latest",
+    "qwen3.6:27b",
+    "qwen3.5:27b",
+    "qwen3.5:9b",
+    "gemma4:26b",
+    "phi4-reasoning:plus",
+    "gemma4:31b",
+    "devstral-small-2",
+    "deepseek-r1:14b",
+    "deepseek-r1:32b",
+    "deepseek-coder-v2:16b",
+    "qwen4-35b-a3b-balanced"
+  ],
+  "jurors": [
+    "gemma4:26b",
+    "qwen3.6:27b",
+    "qwen3.5:9b"
+  ],
+  "scenarios": [
+    "coding",
+    "reasoning",
+    "structured",
+    "summary",
+    "adversarial",
+    "archaeology",
+    "synthesis"
+  ]
+}

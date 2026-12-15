@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "qwen4-35b-a3b-balanced",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The identical dead-code coordinates (lines 153 and 165) prove A and B are literally the same source file copied, not two implementations — and the non-obvious extension is that C inherits the same three-field persona contract (system prompt / greeting / farewell) but drops the memory layer entirely, so the FAISS retrieval that was never executed in muscleLLM was never *shipped* anywhere in this family: all three are stateless single-turn persona shells. In C that schema gets repurposed invisibly — the \"greeting\" and \"farewell\" strings become the spoken session open/close lines for a hands-free pipeline that has no text UI to greet or exit from.",
+  "latencyMs": 12990,
+  "tokensPerSec": 75,
+  "promptTokens": 287,
+  "responseTokens": 974,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

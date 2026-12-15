@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "gemma4-qat:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers a genuinely architectural 'why' explanation — blast radius of a single timeout, cache shifting from results store to state-tracking layer, tombstone semantics distinguishing 'never attempted' from 'skipped' — which is exactly what the prompt asked for, in three sentences. Minor deductions: the bolded title is unrequested preamble, the final sentence breaks the third-person past-tense frame ('Note that... are still swallowed'), and 'still swallowed' is slightly imprecise since the diff actually removed the console.error logging for non-timeout errors (a real behavioral regression the entry doesn't flag). The 'resumable' claim is a reasonable but mildly speculative extrapolation from the diff.",
+  "scores": {
+    "instruction_following": 860,
+    "correctness": 870,
+    "conciseness": 870,
+    "format_compliance": 820
+  },
+  "tokensPerSec": 37
+}

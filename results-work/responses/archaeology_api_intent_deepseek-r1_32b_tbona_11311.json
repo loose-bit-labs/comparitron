@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "deepseek-r1:32b",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is a filesystem-backed persistence layer for benchmark runs: it mints human-readable, lexicographically sortable run IDs from a timestamp plus hardware tag and scenario list, discovers the most recent run by scanning the runs directory, and stores/loads per-run metadata and per-prompt performance timings. The key non-obvious constraint is that there is no index or state store — the directory itself is the source of truth, so \"latest run\" is derived purely from ID string ordering (making the ID format load-bearing and effectively immutable), and lookups for missing runs or metadata return `null` rather than throwing, with timings flattened into composite `scenario:promptId:model` string keys instead of a nested structure.",
+  "latencyMs": 5102,
+  "tokensPerSec": 72,
+  "promptTokens": 287,
+  "responseTokens": 365,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

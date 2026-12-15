@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "deepseek-r1:32b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly three sentences in third person, past tense, and centers on the causal reason (a single timeout aborted the entire juror pass) and the architectural consequence (per-entry isolation plus an explicit tombstone that converts absent data into recorded data) rather than restating the diff. It is accurate about the loop-break behavior and the timeout-conditional tombstone, though it omits the secondary consequence that non-timeout errors are now silently swallowed with no logging, and its claim about downstream consumers distinguishing 'never scored' from 'skipped' is a reasonable but unverified inference. Sentences are dense and slightly long for a knowledge base entry, but there is no preamble, repetition, or filler.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 910,
+    "conciseness": 880,
+    "format_compliance": 960
+  },
+  "tokensPerSec": 39
+}

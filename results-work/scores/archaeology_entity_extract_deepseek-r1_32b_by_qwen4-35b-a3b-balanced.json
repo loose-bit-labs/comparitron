@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "deepseek-r1:32b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare, valid JSON with all four required fields and no fences or commentary. Content is accurate and demonstrates real code reading (singleton export, cwd-relative fallback, error-swallowing read, id-sanitization collisions, non-atomic writes, list() picking up foreign .json files); the description lands at exactly three sentences, though the third is a dense run-on. Minor deductions: the tag set extends beyond the suggested tech/domain scheme into invented prefix families (pattern/, style/, concern/, quality/) and includes 'quality/no-tests', which is not inferable from the module; relationships are correct but shallow.",
+  "scores": {
+    "instruction_following": 890,
+    "correctness": 920,
+    "conciseness": 860,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 37
+}

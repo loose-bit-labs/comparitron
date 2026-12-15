@@ -1,0 +1,13 @@
+{
+  "scenario": "summary",
+  "promptId": "incident_summary",
+  "model": "gemma4:31b",
+  "prompt": "Summarize this incident report in exactly 3 bullet points. Each bullet must be 15 words or fewer. No preamble — just the 3 bullets.\n\nIncident: On April 15th at 14:32 UTC, the payment service began returning 503 errors for approximately 23% of requests. The on-call engineer identified elevated database connection pool exhaustion as the immediate cause. Root cause analysis revealed a recently deployed config change had reduced the connection pool size from 100 to 10 by mistake. The change was reverted at 15:07 UTC, restoring normal operation. Total user impact: 35 minutes, approximately 12,000 failed transactions.",
+  "content": "- April 15, 14:32 UTC: payment service returned 503 errors for 23% of requests.\n- Cause: misconfigured deployment cut database connection pool from 100 to 10, exhausting connections.\n- Fix reverted at 15:07 UTC; 35-minute outage caused ~12,000 failed transactions.",
+  "latencyMs": 4254,
+  "tokensPerSec": 97,
+  "promptTokens": 172,
+  "responseTokens": 412,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

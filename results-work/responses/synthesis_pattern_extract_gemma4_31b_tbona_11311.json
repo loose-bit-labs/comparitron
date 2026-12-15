@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "gemma4:31b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "All five are the same trick in different clothing: the program externalizes its intermediate state to a durable local artifact — a JSON blob, an `.npz`, an append-only log — and treats that artifact as the source of truth rather than anything in memory, reading it back at startup to decide what to do next. In each case the point is to make execution resumable and idempotent: the file's presence or contents let the system skip finished work (the cached model response), resume from the last good point (the epoch checkpoint), or reconstruct history (conversation turns, wake-word events, a replayable generation journal). The surface forms differ — memoization cache, checkpoint, event log, write-ahead log — but the architecture is identical: stateless compute layered over a persistent, usually append-only store, so that a restart, crash, or repeat invocation costs nothing to recover from. The shared consequence is that correctness now hinges on that file staying consistent with reality, which is where all five will eventually break: stale caches, half-written checkpoints, or a log that says something happened that didn't.",
+  "latencyMs": 11202,
+  "tokensPerSec": 76,
+  "promptTokens": 214,
+  "responseTokens": 849,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "deepseek-coder-v2:16b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the requested split (identity first, design rationale second), and every claim is traceable to the doc comments: the sortable/self-describing ID format, directory-scan discovery, JSON metadata and timing storage, null-on-absence semantics, and the composite `scenario:promptId:model` key. The main weakness is that the second sentence bundles three distinct design decisions (filesystem-as-database, null-instead-of-throw, key flattening) rather than committing to the single most important one, and it does so in a dense run-on; the first sentence is also long for a 'what it IS' statement. No factual errors or padding, and the format is compliant.",
+  "scores": {
+    "instruction_following": 915,
+    "correctness": 935,
+    "conciseness": 865,
+    "format_compliance": 960
+  },
+  "tokensPerSec": 38
+}

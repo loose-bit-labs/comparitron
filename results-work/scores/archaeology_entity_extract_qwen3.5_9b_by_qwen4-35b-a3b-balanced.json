@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "qwen3.5:9b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare, valid JSON with all four required fields, uses the requested tag prefixes, and populates relationships with only valid types. Content is accurate and genuinely insightful (singleton export, env-var fallback at load time, blocking I/O, error-swallowing read, no TTL/atomic writes, list() picking up foreign .json files), with only a minor wording slip ('stripping' vs. replacing with '_') and a slightly redundant 'uses' list that re-lists fs methods already covered by depends_on. The main weakness is conciseness: the description is three sentences as required but sentence 3 is a dense run-on, and the name field is padded with a parenthetical rather than a clean identifier.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 925,
+    "conciseness": 790,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 40
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "gemma4:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asks for a single-sentence answer to a trick question where the lid means no water is lost, so the correct answer is that nothing has changed. The response delivers exactly that in one sentence, with no padding or preamble. The only minor weakness is the hedge 'Essentially nothing,' which is slightly less definitive than the puzzle warrants, and it doesn't explicitly acknowledge the opaque-cup detail (that the state can only be inferred from the lid), though that isn't required.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 890,
+    "conciseness": 950,
+    "format_compliance": 980
+  },
+  "tokensPerSec": 36
+}

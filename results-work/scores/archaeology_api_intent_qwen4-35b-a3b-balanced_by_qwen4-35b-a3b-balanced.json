@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "qwen4-35b-a3b-balanced",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": true,
+  "reasoning": "The response delivers exactly two sentences with the requested structure (identity first, design constraint second) and no preamble, and its inferences (benchmark harness, filesystem-backed store, composite timing key, null-tolerant reads) are well-grounded in the signatures. Two weaknesses: the second sentence bundles several distinct constraints instead of isolating 'the most important' one, making it a dense run-on, and the claim that 'run identity is never supplied by the caller' is imprecise since readMeta/readTimings/writeTimings all take a caller-supplied runId (only generation is clock/environment-derived). 'Lexicographically sortable' is a reasonable but unstated inference from the documented format.",
+  "scores": {
+    "instruction_following": 880,
+    "correctness": 840,
+    "conciseness": 790,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 33
+}

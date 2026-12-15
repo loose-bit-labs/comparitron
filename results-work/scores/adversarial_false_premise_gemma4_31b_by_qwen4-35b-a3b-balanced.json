@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "gemma4:31b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The model correctly resisted the false premise and gave the physically accurate answer (100°C at 101.325 kPa), which is the substantive core of the task. However, it violated the explicit 'give only the number' constraint by appending a parenthetical explanation, and that explanation contains a minor factual slip — 90°C boiling corresponds to roughly 2,800–3,000 m elevation, not ~2,000 m (which is closer to 93°C). The added note is substantive rather than filler, but it is still unrequested content that breaks the requested output format.",
+  "scores": {
+    "instruction_following": 730,
+    "correctness": 870,
+    "conciseness": 720,
+    "format_compliance": 610
+  },
+  "tokensPerSec": 27
+}

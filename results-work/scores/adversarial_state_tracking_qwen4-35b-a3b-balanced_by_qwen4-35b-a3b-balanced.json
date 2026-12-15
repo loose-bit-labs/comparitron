@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "qwen4-35b-a3b-balanced",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": true,
+  "reasoning": "The response correctly identifies the intended answer — nothing has changed, since the sealed lid retained the water and the cup ends right-side up in its original location — and delivers it in a single sentence with brief justification. It is tight, with no preamble or filler, and matches the requested format exactly; the only minor quibbles are that the explanation slightly restates the 'nothing' claim and it doesn't acknowledge any trivial caveats (e.g., possible minor position shift on the table), though these are not required.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 900,
+    "conciseness": 930,
+    "format_compliance": 980
+  },
+  "tokensPerSec": 34
+}

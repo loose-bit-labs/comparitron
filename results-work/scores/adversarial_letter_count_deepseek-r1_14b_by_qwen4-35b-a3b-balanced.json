@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "letter_count",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asked for a count of the letter 'r' in 'strawberry' as a single digit. 'strawberry' contains 'r' at positions 3, 8, and 9, so 3 is correct, and the response is exactly that single digit with no preamble, explanation, or filler.",
+  "scores": {
+    "instruction_following": 1000,
+    "correctness": 1000,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 36
+}

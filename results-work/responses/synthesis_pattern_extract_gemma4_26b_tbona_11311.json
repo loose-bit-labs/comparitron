@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "gemma4:26b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "**Pattern: durable state externalization — the file, not the process, is the source of truth.** In each case an expensive or side-effecting operation is bracketed by a cheap write to disk (a JSON record, a checkpoint, a log line), and on the next run the program reads that artifact back to *derive its control flow* rather than starting from a blank slate: skip (1), resume (2), infer recency (3), restore context (4), or replay for retry (5). The in-memory process is treated as ephemeral and disposable, so correctness and progress survive crashes, restarts, and reruns; the differences you see are only in what the file stores (result vs. state vs. event) and how it's consumed (existence check, load, timestamp query, parse, or replay). Architecturally this is the same idea as write-ahead logging plus checkpoint-restart — or event sourcing, if you view the append-only variants — with idempotence and a monotonic log doing the real work.",
+  "latencyMs": 8632,
+  "tokensPerSec": 76,
+  "promptTokens": 214,
+  "responseTokens": 654,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

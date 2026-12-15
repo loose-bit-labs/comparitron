@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "deepseek-coder-v2:16b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asked for a single-sentence answer identifying what changed; the model correctly recognized this as a no-change scenario (the lid prevents spillage, and the cup returns to its original position and orientation) and delivered it in exactly one sentence with brief justification. The answer is accurate and appropriately tight, with only a minor over-confidence in asserting the water is 'still full' (it assumes a perfectly sealed lid) and no acknowledgment that the cup's exact spot on the table or water temperature might differ.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 890,
+    "conciseness": 950,
+    "format_compliance": 960
+  },
+  "tokensPerSec": 40
+}

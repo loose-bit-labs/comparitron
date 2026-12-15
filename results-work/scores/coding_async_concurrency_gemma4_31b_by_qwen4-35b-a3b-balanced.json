@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "gemma4:31b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The core implementation is correct and idiomatic: a fixed worker pool pulling from a shared `next` cursor, pre-allocated results array preserving order, sensible clamping of `limit`, correct empty-array handling, and no external dependencies — all requirements met, plus a usage example. However, the response contains a fabricated/incorrect output trace (it shows `end 1` before `start 3`, though task 3 starts at 50ms and task 1 ends at 100ms; it also shows `end 3` before `end 5`, though task 5 finishes at 200ms and task 3 at 350ms), and a stray dead line `const sleep = (ms) => ms;` that is confusing leftover code. The unrequested 'collecting errors' variant and the verbose 5-task example add mild padding beyond what was asked.",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 830,
+    "conciseness": 790,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 39
+}

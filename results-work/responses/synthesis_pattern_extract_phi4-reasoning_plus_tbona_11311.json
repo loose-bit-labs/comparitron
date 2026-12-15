@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "phi4-reasoning:plus",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "**The pattern is durable externalized state: an append-only (or idempotently overwritten) record of work already done, kept outside the process and reconciled at startup.** In all five cases the artifact—not memory—is treated as the source of truth for what has happened, so the program's first act on boot is to consult it and decide what to skip, restore, or replay: the benchmark short-circuits model calls whose responses are already on disk, the trainer resumes from the last epoch checkpoint, the assistant infers recent activity from its event log, the chatbot rebuilds context by replaying turns, and the image pipeline re-drives its journal to recover interrupted generations. The essential move is decoupling logical progress from volatile execution—the process becomes disposable and stateless, making crash, restart, and rerun cheap and non-duplicative, whether the durable write happens *before* the expensive call (write-ahead, as in #5) or *after* it (memoization, as in #1).",
+  "latencyMs": 10525,
+  "tokensPerSec": 80,
+  "promptTokens": 214,
+  "responseTokens": 839,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

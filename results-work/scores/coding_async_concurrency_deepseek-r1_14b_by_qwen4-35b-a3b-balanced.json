@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly what was asked: a dependency-free worker-pool implementation that preserves input order, plus a usage example. The core logic is correct — `const i = next++` is genuinely atomic in single-threaded JS, `min(limit, n)` avoids over-spawning, and the example's expected output and peak-concurrency claim are accurate. The main weaknesses are scope creep (an unrequested `withConcurrencyAllSettled` variant and a fairly elaborate example with instrumentation) and a slightly imprecise error-handling note: with fail-fast, sibling workers don't merely finish in-flight tasks, they keep pulling and running new ones before the rejection surfaces.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 945,
+    "conciseness": 790,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 32
+}

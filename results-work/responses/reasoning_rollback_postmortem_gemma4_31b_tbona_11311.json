@@ -1,0 +1,13 @@
+{
+  "scenario": "reasoning",
+  "promptId": "rollback_postmortem",
+  "model": "gemma4:31b",
+  "prompt": "A team ships a feature on Monday. Tuesday: error rates spike 40%. Wednesday: they roll back — but errors stay elevated. Thursday: they discover a background migration job started by the feature is still running and corrupting a shared cache. Friday: job killed, errors normalize. What was the true root cause? What specific process failure allowed it to persist for 3 days after rollback? Be precise.",
+  "content": "**True root cause:** The feature introduced a *persistent, stateful side effect* (the background migration writing to a shared cache) that existed outside the deployable code unit. The errors were not caused by the application logic itself, but by the **corrupted shared state** the migration produced. Rollback reverted the code, but it did not revert the state mutation.\n\n**Specific process failure:** The rollback procedure was scoped to **code artifacts only**, with no corresponding **state-reversal or side-effect remediation step**. Specifically:\n\n1.  **No Side-Effect Inventory/Manifest:** The release lacked a documented manifest of all persistent changes (migrations, cache writes, external API calls, data transformations). Because this side effect wasn’t tracked as a deployable unit, the rollback plan had no entry for it.\n2.  **Coupled Deployment, Decoupled Lifecycle:** The migration job’s lifecycle was tied to the feature’s *deployment* but not its *rollback*. There was no mechanism (e.g., a feature flag gating the job, a reversible migration script, or a transactional boundary) to ensure that reverting code also neutralized its runtime effects.\n3.  **Absence of Post-Rollback Verification:** The rollback was declared complete based solely on code version confirmation. There was no validation step (e.g., synthetic checks, cache integrity audits, or error-rate baselines post-rollback) to confirm that the *system behavior* had actually returned to pre-deploy state.\n\n**Why this is distinct from \"bad code\":** If the root cause were purely the application code, Wednesday’s rollback would have fixed Tuesday’s spike. The fact that errors persisted proves the failure mode was **state corruption**, and the process failure was treating rollback as a *code operation* rather than a *system state restoration*.\n\n**Residual risk note:** Killing the job stopped *new* corruption, but unless the shared cache was explicitly purged/rebuilt on Friday, stale corrupted entries may still exist. Verify cache integrity before declaring full resolution.",
+  "latencyMs": 20028,
+  "tokensPerSec": 78,
+  "promptTokens": 105,
+  "responseTokens": 1555,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "qwen3.5:27b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "All five externalize a program's ephemeral state into a durable, append-only artifact on disk — a JSON response cache, an `.npz` checkpoint, a wake-word event log, a transcript file, a generation journal — and treat that artifact rather than process memory as the source of truth. In each case the running process is effectively disposable: on startup it reloads or replays the log to reconstruct where it left off, then either skips already-completed work (1, 3, 5) or continues from the recorded position (2, 4). This is the durable-log-first pattern — write-ahead logging and event sourcing wearing different clothes — and it buys the same three properties every time: resumability, idempotency, and tolerance of crashes or interruption, at the cost of a disk round-trip and a schema that must stay backward-compatible as the log format evolves.",
+  "latencyMs": 11240,
+  "tokensPerSec": 74,
+  "promptTokens": 214,
+  "responseTokens": 833,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

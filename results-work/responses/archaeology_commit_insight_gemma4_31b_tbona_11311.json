@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "gemma4:31b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "This change relocated the juror scoring error boundary from the outer loop to inside the per-response iteration, because a single timeout had previously aborted the entire juror pass and silently discarded all remaining unscored entries. Architecturally, the failure unit was narrowed from \"juror pass\" to \"individual entry,\" so a slow or unreachable model now degrades only the response that triggered it rather than cascading across the batch. On timeout the cache is written with a tombstone record (`{ skipped: true, reason }`) instead of merely logging, making the skip a durable, inspectable state that downstream consumers can distinguish from an entry that was never attempted — a prerequisite for resumable and partially-complete scoring runs.",
+  "latencyMs": 4161,
+  "tokensPerSec": 72,
+  "promptTokens": 266,
+  "responseTokens": 301,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

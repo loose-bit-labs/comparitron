@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "phi4-reasoning:plus",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asks for a one-sentence answer identifying what changed; the model correctly identifies that nothing changed (lid on, no spill, cup returned upright to its original spot) and delivers it in a single sentence. The content is accurate and the reasoning is sound, though the closing clause ('upright, lidded, and full, exactly as it was at the start') slightly restates the opening claim, adding mild redundancy. Format is exactly as requested.",
+  "scores": {
+    "instruction_following": 970,
+    "correctness": 965,
+    "conciseness": 880,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 42
+}

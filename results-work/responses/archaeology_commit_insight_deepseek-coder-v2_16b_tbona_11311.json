@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "deepseek-coder-v2:16b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "**Description:** The juror scoring loop previously wrapped its entire iteration in a single `try`/`catch`, which meant one failing model call — typically a timeout — aborted every remaining response for that juror, turning an isolated slow inference into a wholesale loss of that juror's pass. The failure boundary was moved inside the loop so each response is evaluated independently, and timeouts are now recorded as explicit tombstones (`{ skipped: true, reason }`) in the cache rather than leaving a silent gap. Architecturally this shifts the pipeline from fail-fast to per-entry fault isolation, making partial results representable: downstream consumers can distinguish \"never evaluated\" from \"evaluated and scored,\" and re-runs can target only the tombstoned entries instead of recomputing the whole set.",
+  "latencyMs": 4807,
+  "tokensPerSec": 72,
+  "promptTokens": 266,
+  "responseTokens": 348,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

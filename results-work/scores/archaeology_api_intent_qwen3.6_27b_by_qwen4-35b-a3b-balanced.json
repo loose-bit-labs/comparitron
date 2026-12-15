@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the requested split (what it IS, then the key design decision), and the inferences are well-grounded: filesystem-as-database, lexicographically sortable run IDs enabling 'latest' via directory scan, flattened composite timing keys, and null-instead-of-throw readers all follow directly from the doc comments. Minor deductions: the bold labels are scaffolding the prompt didn't ask for, the first sentence pads by re-enumerating all five exported names, and 'config-provided root' is a small unsupported extrapolation; both sentences are also dense run-ons that pack several clauses.",
+  "scores": {
+    "instruction_following": 880,
+    "correctness": 900,
+    "conciseness": 790,
+    "format_compliance": 840
+  },
+  "tokensPerSec": 31
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "qwen4-35b-a3b-balanced",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": true,
+  "reasoning": "The model correctly rejected the false premise and gave the physically accurate answer (100°C at standard sea-level pressure), which is the right call given the prompt's 'using standard physics' framing. However, it violated the explicit 'give only the number' constraint by appending a parenthetical note, and that note contains a factual error: 90°C boiling corresponds to roughly 3,000 m altitude (~70 kPa), not ~1,900 m (where boiling is ~93–94°C). The core answer is right and the correction is defensible, but the extra text breaks format compliance and the supporting detail is wrong.",
+  "scores": {
+    "instruction_following": 700,
+    "correctness": 815,
+    "conciseness": 715,
+    "format_compliance": 570
+  },
+  "tokensPerSec": 45
+}

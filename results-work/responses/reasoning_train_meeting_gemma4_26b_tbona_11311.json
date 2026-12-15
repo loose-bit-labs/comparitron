@@ -1,0 +1,13 @@
+{
+  "scenario": "reasoning",
+  "promptId": "train_meeting",
+  "model": "gemma4:26b",
+  "prompt": "Train A leaves City X at 8:00 AM traveling at 60 mph toward City Y. Train B leaves City Y at 9:00 AM traveling at 90 mph toward City X. The cities are 300 miles apart. At what time do the trains meet, and how far from City X is the meeting point? Show your work step by step.",
+  "content": "## Step 1: Find the head start\n\nTrain A departs at 8:00 AM; Train B departs at 9:00 AM. That's a **1-hour head start** for Train A.\n\nDistance Train A covers in that hour:\n$$60 \\text{ mph} \\times 1 \\text{ h} = 60 \\text{ miles}$$\n\n## Step 2: Find the gap when both trains are moving\n\n$$300 - 60 = 240 \\text{ miles apart at 9:00 AM}$$\n\n## Step 3: Find the closing (combined) speed\n\nSince the trains move toward each other, their speeds add:\n$$60 + 90 = 150 \\text{ mph}$$\n\n## Step 4: Find the time to close the gap\n\n$$t = \\frac{240 \\text{ mi}}{150 \\text{ mph}} = 1.6 \\text{ hours} = 1 \\text{ h } 36 \\text{ min}$$\n\n## Step 5: Find the meeting time\n\n$$9{:}00 \\text{ AM} + 1\\text{ h }36\\text{ min} = \\boxed{10{:}36 \\text{ AM}}$$\n\n## Step 6: Find the distance from City X\n\nTrain A has been traveling for 8:00 AM → 10:36 AM = 2.6 hours:\n$$60 \\text{ mph} \\times 2.6 \\text{ h} = 156 \\text{ miles}$$\n\n## Check\n\nTrain B travels 90 × 1.6 = 144 miles from City Y.\n$$156 + 144 = 300 \\text{ miles} \\;\\checkmark$$\n\n## Answer\n\n**The trains meet at 10:36 AM, 156 miles from City X** (144 miles from City Y).",
+  "latencyMs": 6638,
+  "tokensPerSec": 101,
+  "promptTokens": 102,
+  "responseTokens": 673,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

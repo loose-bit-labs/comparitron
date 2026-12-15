@@ -1,0 +1,42 @@
+Qwen3.8-Flash-Next workcase part 2: after the self-portrait, a painting and a map sheet, both unattended on a 3060
+Show and Tell
+
+0:11 / 1:30
+
+
+
+
+Part 2 of my Qwen3.8-Flash-Next runs. Part 1 was the self-portrait page. This time a painting and a map.
+
+Same setup both times: UD-IQ3\_XXS, 200K context, Unsloth Desktop, no system prompt, default sampling, RTX 3060 12 GB with 62 GB of DDR4 and an i5-12400F. One prompt each, then I walked away. 15 tok/s at the start, 7 at full context.
+
+Run 1, a painting. 1 h 49 m.
+The prompt said paint, don’t illustrate. First thing it did was write out the palette with a reason for every single colour: petrol to hold the picture down, magenta for the smallest area and the strongest pull, umber so nothing floats. Then it built the whole image as procedural SVG with a seeded RNG. Then it realised it had no way to actually see what it had made, so it wrote a node DOM stub to catch NaN in the path data and a Python script that renders its own output back as an ASCII luminance and colour map. It read that, decided the contrast was wrong, and went back and fixed the composition. 19.5 KB of HTML, one file, no assets.
+
+Run 2, a map. 7 h 58 m.
+An island, drawn as a proper map sheet. 18 JS modules: terrain, hydrology, roads, settlements, and a constructed language for the names. Halfway through it threw out the lexicon and rebuilt it, because the names didn’t sound like they came from one language. Then it wrote 12 checks and ran them against its own output. Rivers only flow downhill: 5455 segments, 0 uphill. No rivers running across the sea. Every river reaches the sea or another river. Settlements on land and below the treeline. 28 labels, 0 overlaps. Coastline closed, no roads over water, every settlement connected. 12 of 12 passed.
+
+Nothing was fixed by hand in either run. No failed tool calls, no retries, no intervention.
+
+Video has both screen recordings, both results, and the full llama-server command.
+
+
+Valerie: from the screenshot
+```
+the machine
+
+Intel i5-12400F
+62 GB DDR4 3600 MHz
+RTX 3060, GA104
+ADATA LEGEND 960 1TB, NVMe 4.0
+
+llama-server
+./llama.cpp-qwen4/build/bin/llama-server \
+-m models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00003.gguf \
+-c 200000 -fa on -ctk q4_0 -ctv q4_0 --port 8083 \
+-b 2048 -ub 1024 --slot-save-path /llama/llama-cache \
+-n 8192 --temp 0.55 --metrics --lm mmap -ngl 99 -t 6 \
+-ot 'per_layer_token_embd=CPU,blk.0{[0-2]}:ffn_.*_exps\.*=CUDA0,exps=CPU' \
+--spec-type ngram-mod --spec-ngram-mod-n-match 12 \
+--spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 16
+```

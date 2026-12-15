@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "deepseek-coder-v2:16b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare, valid JSON with all four required fields, exactly 3 description sentences, and only valid relationship types — strong format and instruction compliance. Content is largely accurate and insightful (singleton export, eager mkdir, error-swallowing read, non-atomic writes), but has two small factual slips: it labels dependencies as 'node:fs'/'node:path' when the code requires bare 'fs'/'path', and it claims keys are sanitized to [a-z0-9_-] when the /i flag actually preserves uppercase letters. Minor redundancy exists between depends_on and uses (fs.* methods listed twice), and the caveat/pattern/convention tag prefixes stretch the requested tech/domain convention, though they remain readable.",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 845,
+    "conciseness": 870,
+    "format_compliance": 975
+  },
+  "tokensPerSec": 42
+}

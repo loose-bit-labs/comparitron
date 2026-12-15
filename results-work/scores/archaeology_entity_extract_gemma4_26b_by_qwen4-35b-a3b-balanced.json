@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "gemma4:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns a bare JSON object with all four required fields, no fences or commentary, and the description hits the 2–3 sentence limit while covering what it is, the singleton-export design decision, and several genuinely sharp quirks (error-swallowing read vs. has() divergence, key-sanitization collisions, no atomicity/TTL/locking, blocking I/O). Deductions: the sanitization claim is slightly imprecise (the regex carries the `i` flag, so uppercase letters are preserved, not replaced), entry points are only partially enumerated (read/has named, write/list omitted), and `part_of: [\"build/tooling infrastructure\"]` is unsupported speculation given the source. Tags add `pattern/` and `quirk/` prefixes beyond the stated domain/tech convention, though this is a reasonable extension rather than a violation.",
+  "scores": {
+    "instruction_following": 905,
+    "correctness": 870,
+    "conciseness": 855,
+    "format_compliance": 980
+  },
+  "tokensPerSec": 41
+}

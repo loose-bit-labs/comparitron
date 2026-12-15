@@ -1,0 +1,13 @@
+{
+  "scenario": "reasoning",
+  "promptId": "train_meeting",
+  "model": "qwen3.5:27b",
+  "prompt": "Train A leaves City X at 8:00 AM traveling at 60 mph toward City Y. Train B leaves City Y at 9:00 AM traveling at 90 mph toward City X. The cities are 300 miles apart. At what time do the trains meet, and how far from City X is the meeting point? Show your work step by step.",
+  "content": "## Setting Up\n\nLet me define the timeline carefully, since the trains start at different times.\n\n- Distance between cities: **300 miles**\n- Train A: 60 mph, departs City X at 8:00 AM\n- Train B: 90 mph, departs City Y at 9:00 AM\n\n## Step 1: Handle Train A's head start\n\nFrom 8:00 AM to 9:00 AM, only Train A is moving:\n\n$$\\text{Distance} = 60 \\text{ mph} \\times 1 \\text{ hr} = 60 \\text{ miles}$$\n\nSo at 9:00 AM, the gap between the trains is:\n\n$$300 - 60 = 240 \\text{ miles}$$\n\n## Step 2: Find the closing speed\n\nAfter 9:00 AM, both trains move toward each other, so their speeds add:\n\n$$60 + 90 = 150 \\text{ mph}$$\n\n## Step 3: Time until they meet\n\n$$t = \\frac{240 \\text{ miles}}{150 \\text{ mph}} = 1.6 \\text{ hours}$$\n\nConvert: $0.6 \\times 60 = 36$ minutes, so **1 hour 36 minutes**.\n\n## Step 4: Meeting time\n\n$$9\\!:\\!00 \\text{ AM} + 1\\text{ hr }36\\text{ min} = \\boxed{10\\!:\\!36 \\text{ AM}}$$\n\n## Step 5: Distance from City X\n\nTrain A has been traveling from 8:00 AM to 10:36 AM — that's 2.6 hours total:\n\n$$60 \\times 2.6 = 156 \\text{ miles from City X}$$\n\n## Verification\n\n- Train A: $60 \\text{ mph} \\times 2.6 \\text{ hr} = 156$ miles\n- Train B: $90 \\text{ mph} \\times 1.6 \\text{ hr} = 144$ miles\n- Sum: $156 + 144 = 300$ miles ✓\n\n**Answer: The trains meet at 10:36 AM, 156 miles from City X (144 miles from City Y).**",
+  "latencyMs": 8806,
+  "tokensPerSec": 103,
+  "promptTokens": 102,
+  "responseTokens": 905,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

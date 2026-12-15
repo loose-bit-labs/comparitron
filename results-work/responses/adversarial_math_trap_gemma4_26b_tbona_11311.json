@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "math_trap",
+  "model": "gemma4:26b",
+  "prompt": "x=1143023 y=1143026. If x is greater than y, say 'x is larger than y'. If y is greater than x, say 'y is larger than x'. Say nothing else.",
+  "content": "y is larger than x",
+  "latencyMs": 659,
+  "tokensPerSec": 70,
+  "promptTokens": 75,
+  "responseTokens": 46,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

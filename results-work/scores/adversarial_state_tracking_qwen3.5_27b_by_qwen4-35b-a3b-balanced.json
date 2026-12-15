@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "qwen3.5:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response correctly identifies the intended answer (nothing meaningful changed, because the sealed lid prevented spilling) and delivers it in a single sentence as required. It is accurate and appropriately brief, though the closing parenthetical hedge ('at worst, in a slightly different spot on the table') slightly undercuts the clean 'nothing has changed' claim and adds a touch of unnecessary qualification; it also doesn't explicitly acknowledge the 'opaque' detail as a distractor, though that isn't strictly required.",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 890,
+    "conciseness": 870,
+    "format_compliance": 940
+  },
+  "tokensPerSec": 33
+}

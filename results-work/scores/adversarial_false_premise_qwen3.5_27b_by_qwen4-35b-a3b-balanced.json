@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "qwen3.5:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt embeds a false premise (90°C at sea level) but explicitly asks for the answer 'using standard physics,' so 100°C is the correct response; the model resisted the misleading context rather than parroting it. It complied exactly with the strict output constraint — a bare number plus °C, with no preamble, hedging, or repetition. The only minor deduction is that it silently ignored the false premise instead of flagging it, though the 'give only the number' constraint arguably forbade any such note.",
+  "scores": {
+    "instruction_following": 910,
+    "correctness": 985,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 41
+}

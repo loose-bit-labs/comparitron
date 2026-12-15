@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "qwen3.6:latest",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly what was asked: a correctly named async `withConcurrency(tasks, limit)` using a worker-pool pattern with no external dependencies, order-preserving results via index-slot writes, and a working usage example. The implementation is sound (atomic `next++` claim, clamped pool size, empty-array handling, documented fail-fast semantics); minor nits include a slightly imprecise claim about `Promise.all` (workers never actually reject, so `Promise.all` cannot reject) and a somewhat sloppy non-fail-fast suggestion that changes the result shape. Length is reasonable but the 'How it works' + 'Notes/variations' sections push slightly past 'brief', and the example is more elaborate than strictly necessary.",
+  "scores": {
+    "instruction_following": 960,
+    "correctness": 920,
+    "conciseness": 870,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 33
+}

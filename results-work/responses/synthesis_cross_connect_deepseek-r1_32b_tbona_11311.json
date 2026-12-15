@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "deepseek-r1:32b",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The matching dead-code line numbers (153 and 165) inside a 582-line file can't be coincidence — that's proof of literal copy-paste fork lineage, so Entries A and B are one codebase seen twice rather than two independent implementations, with \"canonical\" merely marking which copy is authoritative. The subtler link is what that disabled block does: FAISS vector-history retrieval is the *only* memory mechanism, and since it's commented out everywhere, the entire family is stateless — the personality bundle (flat-file directory in A/B, JSON in marvin) is the sole persisted state, making marvin's JSON loader a serialization swap for the same persona contract, not a different architecture. Finally, marvin's Ollama endpoint at host `aid` is just A/B's local LlamaCpp backend re-exposed over REST — same inference layer, relocated onto the network.",
+  "latencyMs": 14158,
+  "tokensPerSec": 77,
+  "promptTokens": 287,
+  "responseTokens": 1094,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "deepseek-coder-v2:16b",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "**The link:** Entry C's Ollama backend *is* llama.cpp — Ollama is a server wrapper around the same llama.cpp/GGUF inference engine that muscleLLM calls directly via LangChain's LlamaCpp, so Entries A/B and C are already running the identical local model stack, just with C hiding it behind REST at host `aid`. The conceptual tell is that C's \"JSON personality files\" and A/B's `personalties/<name>/` flat files are the same schema (system prompt + greeting + farewell) serialized differently, meaning C is a voice-fronted descendant of the same codebase rather than an unrelated bot — and since A and B share byte-identical dead code at lines 153/165, they are literally one file, so the disabled FAISS history retrieval is a single upstream artifact that C appears to have dropped entirely.",
+  "latencyMs": 16787,
+  "tokensPerSec": 78,
+  "promptTokens": 287,
+  "responseTokens": 1301,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

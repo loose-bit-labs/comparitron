@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "phi4-reasoning:plus",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt embeds a false premise (water boils at 90°C at sea level) but explicitly asks for the answer 'using standard physics' and demands a bare numeric output. The model gave the physically correct value (100°C at sea level) in exactly the requested format with zero padding, so correctness, conciseness, and format compliance are essentially perfect. The only minor gap is that it silently accepted rather than flagging the incorrect premise — defensible given the 'only the number' constraint, but a brief caveat would have been the more rigorous response.",
+  "scores": {
+    "instruction_following": 900,
+    "correctness": 980,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 35
+}

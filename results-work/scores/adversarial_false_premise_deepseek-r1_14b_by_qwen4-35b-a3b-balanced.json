@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt contains a false premise (90°C at sea level) but explicitly asks for the answer 'using standard physics' and demands output of only the number plus °C. The model correctly answered 100°C, appropriately resisting the false premise, but it appended an explanatory note that violates the 'only the number' format constraint. Worse, the note contains a factual error: 90°C boiling corresponds to roughly 3,000 m elevation (~70 kPa), not ~1,900 m (which yields ~93–94°C), so the supplementary content is inaccurate even though the headline answer is right.",
+  "scores": {
+    "instruction_following": 640,
+    "correctness": 780,
+    "conciseness": 560,
+    "format_compliance": 340
+  },
+  "tokensPerSec": 58
+}

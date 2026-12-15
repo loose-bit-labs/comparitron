@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "qwen3.6:27b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "This change narrowed the error boundary in the jury scoring pass from a single try/catch wrapping the entire loop to a per-entry try/catch, because a timeout on one juror's response previously aborted the whole pass and silently left every remaining entry unscored. Architecturally, it shifted the system from all-or-nothing batch failure to partial-result tolerance: each entry now owns its own outcome, and timeouts are recorded as explicit tombstones (`{ skipped: true, reason }`) rather than being swallowed into a console log. That makes cache state self-describing — downstream consumers can distinguish \"never attempted\" from \"attempted and timed out\" — and isolates blast radius so one slow model call no longer degrades the entire jury verdict.",
+  "latencyMs": 2773,
+  "tokensPerSec": 63,
+  "promptTokens": 266,
+  "responseTokens": 176,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

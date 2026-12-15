@@ -1,0 +1,13 @@
+{
+  "scenario": "summary",
+  "promptId": "code_summary",
+  "model": "gemma4:26b",
+  "prompt": "Summarize what this code does in exactly 3 bullet points. Each bullet must be 15 words or fewer. No preamble, no explanation — just the 3 bullets.\n\n```js\nasync function withConcurrency(tasks, limit) {\n  const results = new Array(tasks.length)\n  const executing = new Set()\n  for (let i = 0; i < tasks.length; i++) {\n    const idx = i\n    const p = tasks[idx]().then(r => { results[idx] = r })\n    executing.add(p)\n    p.finally(() => executing.delete(p))\n    if (executing.size >= limit) await Promise.race(executing)\n  }\n  await Promise.all(executing)\n  return results\n}\n```",
+  "content": "- Runs async task factory functions with a cap on simultaneously executing promises.\n- Stores each resolved value at its original index, preserving input order.\n- Waits for in-flight tasks via `Promise.race`, then `Promise.all`, before returning results.",
+  "latencyMs": 3616,
+  "tokensPerSec": 88,
+  "promptTokens": 186,
+  "responseTokens": 319,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

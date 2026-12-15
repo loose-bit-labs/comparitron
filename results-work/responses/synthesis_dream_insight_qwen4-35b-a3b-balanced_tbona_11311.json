@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "dream_insight",
+  "model": "qwen4-35b-a3b-balanced",
+  "prompt": "You are performing a knowledge base long-rest analysis. Given this project summary and recent activity log, generate ONE non-obvious insight or connection that would be useful to a developer returning to this work in 3 months. Format: first sentence states the insight. Second sentence explains why it matters or what risk it mitigates. Do not describe what the project does — only the insight.\n\n**Project: Comparitron** — Local LLM benchmarking tool. Runs prompts across Ollama models, scores responses with a jury of peer models, generates leaderboards. Scores are cached per (candidate, prompt, juror) tuple. Per-prompt normalization prevents juror dropout from skewing results.\n\n**Recent activity:**\n- Removed qwen3.5:9b as juror after mass timeouts; later re-added after fixing think:false bug\n- gemma4:26b timed out on deep_merge and rollback_postmortem prompts despite 20-minute timeout\n- phi4-reasoning:plus scored adversarial at 12/90 — worst in field despite being a 'reasoning' model\n- devstral-small-2 scored adversarial at 26/90 but topped coding and summary\n- Timeout tombstones accumulate silently; require manual deletion to retry",
+  "content": "The lowest scores in the leaderboard are probably not capability measurements at all — a timeout writes a tombstone into the same (candidate, prompt, juror) cache slot as a real response, so \"scored 12/90\" and \"never actually ran\" are byte-identical in the data, and nothing downstream distinguishes them. Before treating phi4-reasoning:plus's adversarial result as a finding, purge tombstones and re-run, because timeouts cluster by prompt length (gemma4:26b only fails deep_merge and rollback_postmortem) and by client-side config rather than by model quality — the qwen3.5:9b episode already proved a \"mass timeout\" can be a `think:false` flag, not an overloaded model.",
+  "latencyMs": 6969,
+  "tokensPerSec": 74,
+  "promptTokens": 285,
+  "responseTokens": 517,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

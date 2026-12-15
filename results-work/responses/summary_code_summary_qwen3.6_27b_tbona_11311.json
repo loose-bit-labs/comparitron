@@ -1,0 +1,13 @@
+{
+  "scenario": "summary",
+  "promptId": "code_summary",
+  "model": "qwen3.6:27b",
+  "prompt": "Summarize what this code does in exactly 3 bullet points. Each bullet must be 15 words or fewer. No preamble, no explanation — just the 3 bullets.\n\n```js\nasync function withConcurrency(tasks, limit) {\n  const results = new Array(tasks.length)\n  const executing = new Set()\n  for (let i = 0; i < tasks.length; i++) {\n    const idx = i\n    const p = tasks[idx]().then(r => { results[idx] = r })\n    executing.add(p)\n    p.finally(() => executing.delete(p))\n    if (executing.size >= limit) await Promise.race(executing)\n  }\n  await Promise.all(executing)\n  return results\n}\n```",
+  "content": "- Runs async task functions with at most `limit` executing simultaneously.\n- Writes each resolved value to its original index, preserving input order.\n- Awaits leftover promises via `Promise.all`, then returns the results array.",
+  "latencyMs": 5099,
+  "tokensPerSec": 77,
+  "promptTokens": 186,
+  "responseTokens": 392,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

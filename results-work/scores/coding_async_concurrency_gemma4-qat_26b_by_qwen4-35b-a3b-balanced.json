@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "gemma4-qat:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The core deliverable is correct and idiomatic: a worker-pool implementation with a shared synchronous cursor, index-based result writes preserving order, sensible input validation, and a worker count capped at min(limit, tasks.length) — all requirements met with no external libraries and a working usage example that even verifies peak concurrency. The main flaw is the 'Notes on error handling' section, which contains a visible self-correction artifact ('...actually sibling workers continue') that leaves a factually wrong claim in the text, plus an undeclared-variable sketch snippet; the extra explanatory and error-handling sections also push the response well past 'brief'.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 880,
+    "conciseness": 720,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 34
+}

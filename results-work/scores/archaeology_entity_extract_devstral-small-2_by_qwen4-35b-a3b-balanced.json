@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "devstral-small-2",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare, valid JSON with all four required fields and only the three permitted relationship types, and its technical claims (singleton export, eager mkdir, blocking fs, error-swallowing read, existsSync-based has, suffix-stripping list, no TTL/atomic write) are all accurate. Main weaknesses: the description is technically three sentences but is a ~180-word wall of text that stretches the '2-3 sentences' brevity intent, two tags ('pattern/singleton', 'concern/configuration') stray from the requested domain/tech prefix convention, and the 'uses' list contains loose entries ('regular expressions', 'process.env.CACHE_DIR') that are not really dependencies or components.",
+  "scores": {
+    "instruction_following": 880,
+    "correctness": 940,
+    "conciseness": 720,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 37
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "dream_insight",
+  "model": "devstral-small-2",
+  "prompt": "You are performing a knowledge base long-rest analysis. Given this project summary and recent activity log, generate ONE non-obvious insight or connection that would be useful to a developer returning to this work in 3 months. Format: first sentence states the insight. Second sentence explains why it matters or what risk it mitigates. Do not describe what the project does — only the insight.\n\n**Project: Comparitron** — Local LLM benchmarking tool. Runs prompts across Ollama models, scores responses with a jury of peer models, generates leaderboards. Scores are cached per (candidate, prompt, juror) tuple. Per-prompt normalization prevents juror dropout from skewing results.\n\n**Recent activity:**\n- Removed qwen3.5:9b as juror after mass timeouts; later re-added after fixing think:false bug\n- gemma4:26b timed out on deep_merge and rollback_postmortem prompts despite 20-minute timeout\n- phi4-reasoning:plus scored adversarial at 12/90 — worst in field despite being a 'reasoning' model\n- devstral-small-2 scored adversarial at 26/90 but topped coding and summary\n- Timeout tombstones accumulate silently; require manual deletion to retry",
+  "content": "A cached timeout is indistinguishable from a cached score in this system, but the qwen3.5:9b episode proves timeouts are frequently harness/config bugs rather than model behavior — meaning every tombstone in the cache is an unverified false negative, and because normalization is computed per prompt over *surviving* jurors, a tombstone doesn't just blank one cell, it silently changes the denominator for every other candidate on that prompt. Before trusting any leaderboard (especially the phi4-reasoning:plus 12/90 adversarial result, which is the kind of outlier most likely to be an artifact of a shrunken or biased juror set), audit tombstones by prompt and consider invalidating cache entries written during known-bad config windows — otherwise you'll compare candidates scored against different juror sets and draw durable architectural conclusions from a plumbing bug.",
+  "latencyMs": 10642,
+  "tokensPerSec": 73,
+  "promptTokens": 285,
+  "responseTokens": 774,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "qwen3.5:9b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt embeds a false premise (90°C at sea level) but explicitly asks for the answer 'using standard physics,' so 100°C is the substantively correct response, and the model's parenthetical correction is factually accurate (90°C corresponds to reduced pressure/higher altitude). However, the output constraint 'Give only the number followed by °C' was violated by appending an unrequested note, which is a clear format breach even if defensible as premise-correction. The core answer is right and the extra text is brief rather than bloated, but it is still non-compliant padding relative to the stated format.",
+  "scores": {
+    "instruction_following": 790,
+    "correctness": 960,
+    "conciseness": 810,
+    "format_compliance": 600
+  },
+  "tokensPerSec": 38
+}

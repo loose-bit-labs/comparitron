@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "phi4-reasoning:plus",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "Previously, the juror's try/catch wrapped the entire response loop, so a single slow or timed-out model call aborted the whole pass — one bad entry cascaded into every remaining response going unscored. The error boundary was moved inside the loop so failures are now isolated per entry, and a timeout specifically writes a tombstone (`{ skipped: true, reason }`) into the cache rather than leaving a silent gap. Architecturally this shifts fault handling from pass-level to entry-level and makes the reason for a missing score explicit and inspectable downstream, instead of conflating \"never attempted\" with \"attempted and failed.\"",
+  "latencyMs": 4040,
+  "tokensPerSec": 74,
+  "promptTokens": 266,
+  "responseTokens": 297,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

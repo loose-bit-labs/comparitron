@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "deepseek-coder-v2:16b",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is a filesystem-backed persistence layer for benchmark runs: it mints self-describing, chronologically sortable run IDs from a timestamp plus hardware tag and scenario list, locates the newest run by scanning the runs directory, and stores per-run metadata and per-prompt throughput measurements (tokens/sec, prompt-eval rate) as JSON on disk. The central design decision is that the filesystem *is* the database — run IDs are derived rather than looked up, so there's no index or registry to reconcile, and every read of absent data (unknown run ID, empty runs directory) returns `null` instead of throwing, pushing \"does this run exist?\" onto the caller while flattening the three-dimensional result space into a single `scenario:promptId:model` string key.",
+  "latencyMs": 4475,
+  "tokensPerSec": 69,
+  "promptTokens": 287,
+  "responseTokens": 311,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

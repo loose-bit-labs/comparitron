@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "qwen3.5:9b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "This change narrowed the failure boundary of the jury scoring pass from a whole juror loop to an individual entry. Previously a single Ollama timeout was caught at the loop level, which silently aborted every remaining response for that juror and left those score paths unpopulated — a cascade where one slow call degraded an entire evaluation run. By moving the `try`/`catch` inside the loop and writing a `{ skipped: true, reason }` tombstone on timeout, the system preserved fault isolation per entry and established a cache-completeness invariant: every entry path is guaranteed a record, so downstream consumers can distinguish \"never scored\" from \"deliberately skipped\" instead of inferring absence.",
+  "latencyMs": 4157,
+  "tokensPerSec": 71,
+  "promptTokens": 266,
+  "responseTokens": 296,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

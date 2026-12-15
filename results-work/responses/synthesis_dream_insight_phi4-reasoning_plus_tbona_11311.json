@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "dream_insight",
+  "model": "phi4-reasoning:plus",
+  "prompt": "You are performing a knowledge base long-rest analysis. Given this project summary and recent activity log, generate ONE non-obvious insight or connection that would be useful to a developer returning to this work in 3 months. Format: first sentence states the insight. Second sentence explains why it matters or what risk it mitigates. Do not describe what the project does — only the insight.\n\n**Project: Comparitron** — Local LLM benchmarking tool. Runs prompts across Ollama models, scores responses with a jury of peer models, generates leaderboards. Scores are cached per (candidate, prompt, juror) tuple. Per-prompt normalization prevents juror dropout from skewing results.\n\n**Recent activity:**\n- Removed qwen3.5:9b as juror after mass timeouts; later re-added after fixing think:false bug\n- gemma4:26b timed out on deep_merge and rollback_postmortem prompts despite 20-minute timeout\n- phi4-reasoning:plus scored adversarial at 12/90 — worst in field despite being a 'reasoning' model\n- devstral-small-2 scored adversarial at 26/90 but topped coding and summary\n- Timeout tombstones accumulate silently; require manual deletion to retry",
+  "content": "Insight: the timeout tombstones are cached as if they were real scores, and per-prompt normalization divides by however many jurors actually returned — so a model with silent tombstones gets a plausible-looking leaderboard position computed from a smaller, self-selected subset of prompts, meaning the fairness feature designed to make dropout harmless is precisely what hides it. This matters because the qwen3.5 re-add only cleared the *cause* of the timeouts, not the tombstones written during the think:false outage, and because the timeouts cluster on specific prompt shapes (deep_merge, rollback_postmortem) rather than on specific models — so a returning developer should treat \"which prompts timed out for me\" as a prompt-length/output-budget problem and invalidate tombstones keyed by (prompt, juror) before trusting any ranking, especially for models that were ever removed and restored.",
+  "latencyMs": 8832,
+  "tokensPerSec": 68,
+  "promptTokens": 285,
+  "responseTokens": 597,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

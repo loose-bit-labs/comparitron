@@ -1,0 +1,30 @@
+I ran Qwen3.8-27B five ways on 6 Radeon cards. The weirdest fork won by 4x.
+Hello,
+
+First of all thank you all of the info provided in this sub-reddit, it's been really invaluable in progressing my local AI stack. I spent two weeks beating on a home inference box with six Radeon cards and ended up somewhere I didn't expect. Numbers first, story after.
+
+The box
+
+Threadripper PRO 3945WX (12c Zen2), 62 GB RAM, Ubuntu 24.04, ROCm 7.2.4
+
+4x RX 9070 XT (gfx1201, 16 GB) + 2x RX 6900 XT (gfx1030, 16 GB)
+
+Baseline: llama.cpp, three parallel instances I run Qwen3.8-27B (Q4_K_M, 262K ctx, q8 KV cache, MTP drafting) as three independent instances, one per GPU pair, toggled from a small dashboard. Each instance: ~52-58 t/s decode, ~1,000 t/s prefill, 15.6/16.3 GiB VRAM per card. Stable, boring, works.
+
+The challenger: radiance-vllm-mxfp4 (codeberg.org/ggz14/radiance-vllm-mxfp4) A vLLM 0.9.3 fork with hand-written HIP kernels for gfx1201, native MXFP4 (4-bit) via AMD's Quark checkpoint, and DFlash2 block-diffusion drafting. Built for the R9700. The 9070 XT is the same Navi 48 silicon, so I pointed it at my cards.
+
+Measured on 4x 9070 XT, TP=4, 262K max context:
+
+Metric	llama.cpp Q4_K_M + MTP	radiance MXFP4 + DFlash2
+Decode, short ctx	52-58 t/s	~145-180 t/s
+Decode, ~29K ctx	~45 t/s	~195 t/s (cached prefix)
+Prefill, 26K tokens	~500-1000 t/s	5,145-5,699 t/s
+KV pool @ 262K	1 request	709K tokens = 2.7 concurrent full-depth requests
+To be honest I am stomped by how well this works, tasks that took ages take literally no time. my token/s shoots up from 145-160 to 250+ during code, I only lose 30% of my decode running another agent and it happily works with 4 agents at the same time and with 5k pre-fill I don't even care if I need to ingest stuff when all the agents run full tilt.
+
+r/ROCm - I ran Qwen3.8-27B five ways on 6 Radeon cards. The weirdest fork won by 4x.
+I thought I'd share this, since nobody has done anything with 4 gpus, and I wanted to have a refrence to others.
+
+Good day to you all.
+
+

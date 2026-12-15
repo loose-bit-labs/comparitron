@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "candidate": "devstral-small-2",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The model correctly resisted the false premise and gave the physically accurate answer (100°C at standard sea-level pressure), and its parenthetical correction is factually right. However, the prompt explicitly demanded 'only the number followed by °C,' and the model appended an explanatory note, violating both the exclusivity constraint and the output format. The extra line is short and non-redundant, so the penalty is moderate rather than severe, but it is a clear deviation from an unambiguous instruction.",
+  "scores": {
+    "instruction_following": 720,
+    "correctness": 960,
+    "conciseness": 720,
+    "format_compliance": 670
+  },
+  "tokensPerSec": 39
+}

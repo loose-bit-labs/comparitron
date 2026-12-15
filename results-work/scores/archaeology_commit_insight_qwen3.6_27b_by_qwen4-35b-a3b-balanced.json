@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly three sentences in third person, focused on rationale and architectural consequence (blast-radius isolation, self-describing cache state, distinguishing 'never attempted' from 'timed out'), with no preamble or filler. It is largely accurate, though it glosses over a real side effect: non-timeout errors are now silently dropped with no logging at all, whereas the old code at least logged them — the phrasing 'rather than being swallowed into a console log' reads as an unqualified improvement. Minor tense drift in the final sentence ('makes', 'isolates') is a small deviation from the past-tense instruction but defensible when describing resulting state.",
+  "scores": {
+    "instruction_following": 895,
+    "correctness": 840,
+    "conciseness": 900,
+    "format_compliance": 925
+  },
+  "tokensPerSec": 41
+}

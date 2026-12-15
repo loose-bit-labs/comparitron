@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "deepseek-r1:14b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "**The pattern: durable-state externalization with replay-on-boot (checkpoint-and-recover).** In each case, ephemeral in-process state — a model response, an epoch boundary, a recency flag, a conversation history, a pending generation — is deliberately written to a persistent, usually append-only artifact on disk, and that artifact rather than memory is treated as the source of truth at startup. The program then rehydrates from the record and either skips work it has already done (the benchmark cache, the checkpoint) or reconstructs context to continue it (the chat transcript, the wake-word log, the replayable generation queue). Functionally this is the same write-ahead-log/caching hybrid found in databases and job schedulers: by making side effects durable *before* or *at* the point of execution, the system becomes idempotent, crash-tolerant, and resumable, trading recomputation cost for a file it can read back.",
+  "latencyMs": 6925,
+  "tokensPerSec": 69,
+  "promptTokens": 214,
+  "responseTokens": 481,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

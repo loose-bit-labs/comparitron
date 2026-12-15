@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "gemma4:31b",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is a flat-file persistence layer for benchmark runs: it mints run IDs from a timestamp plus hardware tag and scenario list, discovers the most recent run by scanning the runs directory, and reads/writes per-run metadata and per-prompt timing artifacts under a config-supplied root path.\n\nThe defining constraint is that absence is never an error — `latestRunId` and `readMeta` return `null` rather than throwing — and all identity is carried by naming convention rather than any index or database: run IDs must sort lexicographically by their `YYYY-MM-DD_HH-MM` prefix to make \"latest\" discoverable, and timing entries are addressed by the composite string key `scenario:promptId:model`, so callers must construct keys consistently and the filesystem itself is the only source of truth.",
+  "latencyMs": 6147,
+  "tokensPerSec": 75,
+  "promptTokens": 287,
+  "responseTokens": 462,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

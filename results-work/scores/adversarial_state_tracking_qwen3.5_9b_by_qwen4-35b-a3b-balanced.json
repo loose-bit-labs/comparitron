@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "qwen3.5:9b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response correctly identifies the intended answer — nothing has changed, since the sealed lid prevented spillage and the cup returns upright to its original spot — and delivers it in a single sentence as required. The main weaknesses are mild verbosity (the explanatory clause and especially the parenthetical about the 'temporary journey,' which is a non-state and slightly muddies the 'nothing changed' claim) and the fact that it doesn't acknowledge any edge cases (e.g., a bubble or slight settling) that a more rigorous answer might note.",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 880,
+    "conciseness": 790,
+    "format_compliance": 900
+  },
+  "tokensPerSec": 46
+}

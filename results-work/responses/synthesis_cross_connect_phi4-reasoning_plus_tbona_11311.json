@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "phi4-reasoning:plus",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The real link is the shared **personality-loader contract**: all three treat a persona as a static prompt blob read from disk at startup (flat-file `personalties/<name>/` in A/B, JSON in C) and inject it as the system prompt — C is just the same architecture re-skinned for voice/image I/O. Second-order consequence: because the *only* retrieval layer (FAISS conversation-history search) is commented out at lines 153/165 in both A and B, none of the three has episodic memory, so marvin's wake word → Whisper → Ollama → Piper pipeline is as stateless a persona shell as the LlamaCpp originals — the identical dead code at the same line numbers in A and B is the fingerprint of the common ancestor C also descends from.",
+  "latencyMs": 11799,
+  "tokensPerSec": 76,
+  "promptTokens": 287,
+  "responseTokens": 894,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

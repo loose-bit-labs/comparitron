@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "phi4-reasoning:plus",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the requested split — sentence one characterizes the module (filesystem-backed run naming + persistence of metadata and per-prompt throughput), sentence two names a genuine non-obvious constraint (no index/DB; directory scan plus lexicographically sortable timestamp-prefixed IDs, with null instead of throwing). It is tight and free of preamble, though the second sentence is a run-on that bundles several distinct claims (no database, scan-and-sort, sortability, null semantics), diluting the 'most important' single decision, and the sorting/no-database claims are inferences beyond what the doc comments state (plausible but unverified).",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 870,
+    "conciseness": 870,
+    "format_compliance": 940
+  },
+  "tokensPerSec": 39
+}

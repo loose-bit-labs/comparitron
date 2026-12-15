@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "phi4-reasoning:plus",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly three sentences in third person, focused on the causal chain (loop-level try/catch → cascade failure) and the architectural shift (pass-level to entry-level fault isolation, tombstone as an explicit, inspectable marker), which is precisely what the prompt requested. It is accurate about the diff, though it omits two minor details: the removal of the console.error logging and the fact that non-timeout errors still leave an unmarked cache gap. There is slight tense drift into present tense in the final clause, but no padding, preamble, or repetition, and the format is clean.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 895,
+    "conciseness": 930,
+    "format_compliance": 955
+  },
+  "tokensPerSec": 36
+}

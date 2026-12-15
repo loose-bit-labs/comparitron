@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "deepseek-r1:14b",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is the filesystem-backed persistence layer for benchmark runs: it mints and discovers run IDs and provides read/write access to each run's metadata JSON and per-prompt inference timing data, all rooted in a caller-supplied `config`. The key non-obvious constraint is that there is no database or registry — a run is identified solely by a self-describing, sortable ID string (`YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios>`) and timing entries by composite `scenario:promptId:model` keys, so \"latest run\" is determined by scanning the runs directory and every miss returns `null` rather than throwing.",
+  "latencyMs": 6132,
+  "tokensPerSec": 77,
+  "promptTokens": 287,
+  "responseTokens": 475,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

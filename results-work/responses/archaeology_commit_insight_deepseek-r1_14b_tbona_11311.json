@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "deepseek-r1:14b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "**Jury scoring: per-entry failure isolation**\n\nPreviously the juror scoring loop wrapped its entire iteration in a single try/catch, so one slow or timed-out model call aborted every remaining response for that juror — a single transient timeout cascaded into a whole missed scoring pass, and the failure was only logged rather than recorded anywhere. The try/catch was moved inside the loop so each entry is independently isolated, and timeouts now write an explicit tombstone (`{ skipped: true, reason }`) into the cache instead of silently vanishing.\n\nArchitecturally this shifts the cache from a partial-write model to a complete-state model: downstream consumers can distinguish \"not yet scored\" from \"deliberately skipped due to timeout,\" which makes passes resumable and idempotent rather than requiring a full re-run after any single flaky call.",
+  "latencyMs": 4281,
+  "tokensPerSec": 71,
+  "promptTokens": 266,
+  "responseTokens": 302,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

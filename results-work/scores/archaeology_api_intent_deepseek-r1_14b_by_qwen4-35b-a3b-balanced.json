@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the requested split (identity, then the key non-obvious constraint), and every claim is grounded in the doc comments: filesystem scanning for 'latest', null-on-miss semantics, the ID format, and the composite timing keys. The main weakness is that the second sentence bundles three related-but-distinct constraints (no registry, ID-as-identifier, null-not-throw) rather than isolating one 'most important' decision, making it dense and slightly overloaded; minor inferences like 'benchmark' and 'sortable' are reasonable but not stated in the source.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 920,
+    "conciseness": 880,
+    "format_compliance": 960
+  },
+  "tokensPerSec": 37
+}

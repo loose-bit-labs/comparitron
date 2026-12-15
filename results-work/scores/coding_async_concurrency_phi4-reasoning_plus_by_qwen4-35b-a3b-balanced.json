@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "phi4-reasoning:plus",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers a correct, idiomatic worker-pool implementation that satisfies every stated requirement: bounded concurrency, order preservation via fixed index slots, no external dependencies, and a usage example. The code is accurate (the `next++` race-free reasoning, the empty-array and over-large-limit edge cases, and the `Array.from(..., worker)` idiom are all sound), and the fail-fast/settled discussion is technically correct, though it omits that a rejection also prevents queued tasks from ever starting. The main weakness is scope creep: the prompt asked for a *brief* example, but the response adds instrumentation scaffolding plus an entire second `withConcurrencySettled` variant, which is useful but beyond what was requested.",
+  "scores": {
+    "instruction_following": 940,
+    "correctness": 940,
+    "conciseness": 790,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 33
+}

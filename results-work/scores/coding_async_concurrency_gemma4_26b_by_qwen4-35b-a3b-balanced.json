@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "gemma4:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The implementation is a correct, idiomatic fixed worker-pool solution: shared cursor with `next++` (safe since there's no await between read and increment), pre-sized results array preserving order, pool size clamped to task count, sensible input validation, and no external dependencies. The main flaw is the stated console output for the usage example, which is wrong — with limit 2 the actual interleaving is `start a, start b, end b, start c, end c, start d, end a, end d` (worker 2 picks up c and d before a finishes), not the sequence shown; the returned results array is correct, but the fabricated log ordering is a factual error. Extra sections (how it works, error-handling variant, concurrency-vs-parallelism note) are modestly beyond the ask but substantive rather than filler, and the fail-fast/unhandled-rejection claim is accurate.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 840,
+    "conciseness": 880,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 39
+}

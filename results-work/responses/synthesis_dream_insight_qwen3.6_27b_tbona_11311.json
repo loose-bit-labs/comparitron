@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "dream_insight",
+  "model": "qwen3.6:27b",
+  "prompt": "You are performing a knowledge base long-rest analysis. Given this project summary and recent activity log, generate ONE non-obvious insight or connection that would be useful to a developer returning to this work in 3 months. Format: first sentence states the insight. Second sentence explains why it matters or what risk it mitigates. Do not describe what the project does — only the insight.\n\n**Project: Comparitron** — Local LLM benchmarking tool. Runs prompts across Ollama models, scores responses with a jury of peer models, generates leaderboards. Scores are cached per (candidate, prompt, juror) tuple. Per-prompt normalization prevents juror dropout from skewing results.\n\n**Recent activity:**\n- Removed qwen3.5:9b as juror after mass timeouts; later re-added after fixing think:false bug\n- gemma4:26b timed out on deep_merge and rollback_postmortem prompts despite 20-minute timeout\n- phi4-reasoning:plus scored adversarial at 12/90 — worst in field despite being a 'reasoning' model\n- devstral-small-2 scored adversarial at 26/90 but topped coding and summary\n- Timeout tombstones accumulate silently; require manual deletion to retry",
+  "content": "The cache key (candidate, prompt, juror) has no failure-mode dimension, so a timeout tombstone and a genuinely poor answer are stored as the same event — meaning phi4-reasoning:plus's 12/90 adversarial score is not interpretable as a capability verdict until you've confirmed whether those cells are real scores or unexpired tombstones. The qwen3.5:9b episode is the precedent for why this matters: mass timeouts there were a client-side `think:false` misconfiguration, not model slowness, so before anyone prunes phi4-reasoning or gemma4:26b on leaderboard grounds they should rule out generation-config artifacts (thinking mode, context ceiling, `num_predict`) that would silently re-poison the cache on the very next re-run.",
+  "latencyMs": 9241,
+  "tokensPerSec": 74,
+  "promptTokens": 285,
+  "responseTokens": 682,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

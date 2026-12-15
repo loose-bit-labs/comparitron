@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "deepseek-r1:32b",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "This change relocated the jury's error boundary from wrapping the entire response loop to wrapping each individual response, because a single timeout on one LLM call previously aborted the whole juror pass — one slow model invocation silently cost the evaluation every remaining entry for that juror. Architecturally, this made each response an independent unit of work, so a flaky call now degrades only itself rather than cascading. It also introduced an explicit tombstone (`{ skipped: true, reason }`) written to the cache on timeout, which shifted the failure mode from *absent* data to *recorded* data, letting downstream consumers distinguish \"never scored\" from \"scored but skipped due to timeout\" instead of inferring it from a cache miss.",
+  "latencyMs": 4718,
+  "tokensPerSec": 74,
+  "promptTokens": 266,
+  "responseTokens": 350,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

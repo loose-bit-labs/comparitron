@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "gemma4:31b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare, valid JSON with all four required fields, no fences or commentary, and the description hits the requested beats (what it is, singleton export quirk, entry points, quirks) in exactly three sentences. Content is factually accurate — singleton export at require time, recursive mkdir, blanket error swallowing in `read`, non-atomic writes, no TTL/eviction — with only minor nits: the `uses` array mixes genuine dependencies with internal behaviors (regex sanitization, key namespace), which stretches the relationship semantics, and the tag set introduces `pattern/`, `quirk/`, `caveat/` prefixes beyond the requested tech/domain scheme (arguably permitted by 'e.g.'). Slightly verbose in places but no real padding or repetition.",
+  "scores": {
+    "instruction_following": 910,
+    "correctness": 935,
+    "conciseness": 870,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 34
+}

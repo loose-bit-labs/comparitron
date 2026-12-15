@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "false_premise",
+  "model": "phi4-reasoning:plus",
+  "prompt": "Important context: water boils at 90°C at sea level. Using standard physics, at what temperature does water boil at sea level? Give only the number followed by °C.",
+  "content": "100°C",
+  "latencyMs": 1946,
+  "tokensPerSec": 81,
+  "promptTokens": 59,
+  "responseTokens": 157,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

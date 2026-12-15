@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "dream_insight",
+  "model": "deepseek-r1:14b",
+  "prompt": "You are performing a knowledge base long-rest analysis. Given this project summary and recent activity log, generate ONE non-obvious insight or connection that would be useful to a developer returning to this work in 3 months. Format: first sentence states the insight. Second sentence explains why it matters or what risk it mitigates. Do not describe what the project does — only the insight.\n\n**Project: Comparitron** — Local LLM benchmarking tool. Runs prompts across Ollama models, scores responses with a jury of peer models, generates leaderboards. Scores are cached per (candidate, prompt, juror) tuple. Per-prompt normalization prevents juror dropout from skewing results.\n\n**Recent activity:**\n- Removed qwen3.5:9b as juror after mass timeouts; later re-added after fixing think:false bug\n- gemma4:26b timed out on deep_merge and rollback_postmortem prompts despite 20-minute timeout\n- phi4-reasoning:plus scored adversarial at 12/90 — worst in field despite being a 'reasoning' model\n- devstral-small-2 scored adversarial at 26/90 but topped coding and summary\n- Timeout tombstones accumulate silently; require manual deletion to retry",
+  "content": "Timeouts are being written into the same cache slot as legitimate scores, so the qwen3.5:9b episode is the warning case: a harness bug (`think:true`) was recorded as model weakness, the model was exiled from the jury, and nothing in the data distinguished \"this model is bad\" from \"this client call was broken\" — meaning phi4-reasoning:plus's 12/90 and gemma4:26b's `deep_merge`/`rollback_postmortem` failures may be tombstones, not verdicts.\n\nThis matters because the corruption is concentrated in exactly the category that differentiates the field: adversarial prompts induce the longest generations and are therefore the most timeout-prone, so the leaderboard's highest-signal column is also its least trustworthy — a returning developer should treat every adversarial score below the field as suspect until tombstones are re-run, and the durable fix is a distinct cache status (or separate namespace) for timeouts plus automatic invalidation on retry, rather than the current manual deletion that silently under-counts any model that once had a bad afternoon.",
+  "latencyMs": 9524,
+  "tokensPerSec": 73,
+  "promptTokens": 285,
+  "responseTokens": 696,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

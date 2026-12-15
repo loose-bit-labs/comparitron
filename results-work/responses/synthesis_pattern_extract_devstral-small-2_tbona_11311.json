@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "devstral-small-2",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "All five are the same pattern: durable, append-oriented state journalled to disk so that it outlives the process, and reconciled against on restart instead of being recomputed. In each case the filesystem is treated as the authoritative memory — the JSON response, the `.npz` checkpoint, the wake-word log, the transcript, and the prompt log are all externalized records of work already performed — and each consults that record at startup to skip redundant work, resume from a known point, or replay history to reconstruct context. In systems terms this is write-ahead logging with idempotent recovery: persist the intent or the result before acting, then make re-execution cheap and safe. The only real variation is granularity — #2 snapshots full state while the others journal incremental events — but the architectural commitment is identical: process state is disposable, the log is not.",
+  "latencyMs": 10778,
+  "tokensPerSec": 79,
+  "promptTokens": 214,
+  "responseTokens": 853,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

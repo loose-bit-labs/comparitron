@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "qwen3.5:9b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the correct division of labor: sentence one characterizes the module (filesystem-backed persistence for benchmark run identity, metadata, and timings), sentence two names the design decision (directory layout as the implicit database, scan-based 'latest', null-tolerant lookups, flattened composite keys). All claims are grounded in the doc comments, though 'no index or registry' and 'every lookup degrades to null rather than throwing' are mild inferences beyond what the signatures state, and the second sentence packs three distinct decisions rather than isolating the single most important one, making it dense and slightly overloaded. No preamble or filler; format is compliant apart from a stray italic emphasis.",
+  "scores": {
+    "instruction_following": 900,
+    "correctness": 870,
+    "conciseness": 850,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 39
+}

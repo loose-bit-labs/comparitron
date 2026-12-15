@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "qwen3.5:9b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly what was asked: a correctly-named async `withConcurrency(tasks, limit)` using a fixed worker-pool over a shared cursor, order-preserving writes into a preallocated results array, no external dependencies, plus a runnable usage example and useful notes on edge cases and error semantics (the claim about no `unhandledRejection` noise is accurate since `Promise.all` attaches handlers to every worker promise). The implementation itself is flawless, including the empty-array and limit>length cases. The main defects are in the example's commentary: the stated elapsed time of \"~230\" is wrong (with durations 100/20/60/40/10/30 at limit 2 the schedule finishes at ~140ms), and the `delay` helper defined at the top of the example is never used. Prose is mostly tight, though the \"How it works\" bullets and the extra error-collecting variant add some length beyond what was requested.",
+  "scores": {
+    "instruction_following": 960,
+    "correctness": 880,
+    "conciseness": 870,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 37
+}

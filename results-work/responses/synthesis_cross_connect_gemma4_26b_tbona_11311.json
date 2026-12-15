@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "cross_connect",
+  "model": "gemma4:26b",
+  "prompt": "These three knowledge base entries describe different projects. Identify the single most non-obvious connection between them — one NOT explicitly stated in any entry. Be specific: name the exact technical or conceptual link. Reply in 2-3 sentences maximum.\n\n**Entry A — muscleLLM:**\nPersonality chat engine using LangChain + LlamaCpp. Loads flat-file personalities (system prompt, greeting, farewell) from personalities/<name>/ directories. Uses FAISS vector search for conversation history. Known dead code: vector history search is commented out at lines 153 and 165.\n\n**Entry B — redux-mmllm:**\nThe canonical, most complete muscleLLM implementation despite the 'redux' name. 582 lines with the full MuscleLLM class. Same dead code: vector history search disabled at lines 153 and 165. Six personalities: ai, ariel, muscle-man, roommates, rudy, starling.\n\n**Entry C — marvin-mcmarvelous:**\nVoice-activated AI persona bot. Pipeline: wake word → Whisper STT → Ollama LLM → Piper TTS + Stable Diffusion image. Loads personalities from JSON files. Connects to all AI services at host 'aid' over REST.",
+  "content": "The hidden link is the **personality record schema**: A/B's flat-file triplet (system prompt, greeting, farewell) and C's JSON files are almost certainly the same data structure serialized two different ways, which would make marvin-mcmarvelous a voice front-end for the muscleLLM engine — but only after writing a JSON↔flat-file adapter, since C talks to Ollama over REST at host `aid` while A/B embed LlamaCpp locally. The corroborating conceptual link is that all three are **stateless single-turn responders**: the FAISS retrieval is commented out at lines 153/165 in A/B, and C's wake-word→Whisper→LLM→TTS pipeline has no memory module at all, so none can sustain conversational continuity despite C being the most feature-complete. (Inferred, not stated anywhere.)",
+  "latencyMs": 12284,
+  "tokensPerSec": 79,
+  "promptTokens": 287,
+  "responseTokens": 972,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

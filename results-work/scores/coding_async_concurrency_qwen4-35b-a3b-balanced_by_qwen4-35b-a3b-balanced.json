@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "async_concurrency",
+  "candidate": "qwen4-35b-a3b-balanced",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": true,
+  "reasoning": "The response delivers exactly what was asked: a correctly-named async `withConcurrency(tasks, limit)` using a fixed worker pool (min(limit, tasks.length)) that writes results by index, guaranteeing input order, with no external dependencies and a working usage example whose stated peak-concurrency and result outputs are verifiably correct. The implementation is sound (no await between read and increment, workers self-catch so Promise.all never rejects, sync throws are caught), with only pedantic nits: `limit = Infinity` is rejected by the integer check, the `tasks.length === 0` early return is redundant, and the truthiness check `if (failure)` would mis-handle a task that throws a falsy value. The extra 'Why this design' and 'Notes / variations' sections are useful but slightly beyond the requested scope, adding mild length.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 935,
+    "conciseness": 860,
+    "format_compliance": 955
+  },
+  "tokensPerSec": 39
+}

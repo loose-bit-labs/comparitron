@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "phi4-reasoning:plus",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare JSON with all four required fields, a 3-sentence description, prefixed tags, and relationships using only valid types. Every technical claim checks out (singleton export, require-time mkdirSync side effect, lossy sanitization collisions, error-swallowing read, non-atomic writes, blocking I/O), and the quirks called out are genuinely the ones worth remembering. Minor deductions: it invents tag prefixes beyond the tech/domain convention shown in the prompt (pattern/, api/, convention/, caveat/, scope/), 'scope/internal-module' is an unsupported inference, and the 'uses' list partially duplicates 'depends_on' by enumerating individual fs methods.",
+  "scores": {
+    "instruction_following": 930,
+    "correctness": 945,
+    "conciseness": 890,
+    "format_compliance": 980
+  },
+  "tokensPerSec": 39
+}

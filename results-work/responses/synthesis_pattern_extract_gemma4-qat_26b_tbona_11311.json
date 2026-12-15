@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "gemma4-qat:26b",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "All five are the same pattern: **durable, append-only state externalized to disk that is replayed on startup to reconstruct or resume execution** — the write-ahead-log / checkpoint-and-replay idiom, in which the filesystem, not the process's memory, is the source of truth. Each project spends an expensive or irreversible operation (an LLM call, an epoch of training, a diffusion generation, a conversation) and records the inputs, outputs, or events as a flat artifact — JSON, .npz, a timestamped log, a transcript — so that a later run can *skip, continue, infer, or retry* by reading that artifact instead of redoing the work. The unifying consequence is idempotent restartability: a crash or shutdown costs at most the in-flight unit of work, because recovery is just a replay of the log rather than a re-execution. Note the small variation in semantics — cases 1 and 5 treat the log as a *memoization/idempotency cache* (don't repeat completed work), while 2, 3, and 4 treat it as an *event journal* (rebuild state from what happened) — but the architectural commitment is identical: persist intent and results before or immediately after acting, and let startup be a function of that persisted record.",
+  "latencyMs": 6752,
+  "tokensPerSec": 65,
+  "promptTokens": 214,
+  "responseTokens": 440,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

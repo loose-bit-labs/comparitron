@@ -1,0 +1,1562 @@
+{
+  "coding:async_concurrency:gemma4-qat:26b": {
+    "tokensPerSec": 88,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 19747
+  },
+  "coding:deep_merge:gemma4-qat:26b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 35145
+  },
+  "coding:async_concurrency:qwen3.6:latest": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 19474
+  },
+  "coding:deep_merge:qwen3.6:latest": {
+    "tokensPerSec": 68,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 84734
+  },
+  "coding:async_concurrency:qwen3.6:27b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 15686
+  },
+  "coding:deep_merge:qwen3.6:27b": {
+    "tokensPerSec": 89,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 156920
+  },
+  "coding:async_concurrency:qwen3.5:27b": {
+    "tokensPerSec": 89,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 22005
+  },
+  "coding:deep_merge:qwen3.5:27b": {
+    "tokensPerSec": 94,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 20703
+  },
+  "coding:async_concurrency:qwen3.5:9b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 18480
+  },
+  "coding:deep_merge:qwen3.5:9b": {
+    "tokensPerSec": 93,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 47819
+  },
+  "coding:async_concurrency:gemma4:26b": {
+    "tokensPerSec": 92,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 18154
+  },
+  "coding:deep_merge:gemma4:26b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 89704
+  },
+  "coding:async_concurrency:phi4-reasoning:plus": {
+    "tokensPerSec": 94,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 23791
+  },
+  "coding:deep_merge:phi4-reasoning:plus": {
+    "tokensPerSec": 93,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 32821
+  },
+  "coding:async_concurrency:gemma4:31b": {
+    "tokensPerSec": 92,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 14178
+  },
+  "coding:deep_merge:gemma4:31b": {
+    "tokensPerSec": 94,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 90543
+  },
+  "coding:async_concurrency:devstral-small-2": {
+    "tokensPerSec": 90,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 28261
+  },
+  "coding:deep_merge:devstral-small-2": {
+    "tokensPerSec": 94,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 26508
+  },
+  "coding:async_concurrency:deepseek-r1:14b": {
+    "tokensPerSec": 93,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 15662
+  },
+  "coding:deep_merge:deepseek-r1:14b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 60457
+  },
+  "coding:async_concurrency:deepseek-r1:32b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 18034
+  },
+  "coding:deep_merge:deepseek-r1:32b": {
+    "tokensPerSec": 89,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 103383
+  },
+  "coding:async_concurrency:deepseek-coder-v2:16b": {
+    "tokensPerSec": 90,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 23511
+  },
+  "coding:deep_merge:deepseek-coder-v2:16b": {
+    "tokensPerSec": 90,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 56789
+  },
+  "coding:async_concurrency:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 21720
+  },
+  "coding:deep_merge:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 89,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 102086
+  },
+  "reasoning:train_meeting:gemma4-qat:26b": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 11451
+  },
+  "reasoning:rollback_postmortem:gemma4-qat:26b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 34438
+  },
+  "reasoning:train_meeting:qwen3.6:latest": {
+    "tokensPerSec": 100,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8661
+  },
+  "reasoning:rollback_postmortem:qwen3.6:latest": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 20127
+  },
+  "reasoning:train_meeting:qwen3.6:27b": {
+    "tokensPerSec": 100,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7949
+  },
+  "reasoning:rollback_postmortem:qwen3.6:27b": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 32948
+  },
+  "reasoning:train_meeting:qwen3.5:27b": {
+    "tokensPerSec": 103,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8806
+  },
+  "reasoning:rollback_postmortem:qwen3.5:27b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 23621
+  },
+  "reasoning:train_meeting:qwen3.5:9b": {
+    "tokensPerSec": 102,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10193
+  },
+  "reasoning:rollback_postmortem:qwen3.5:9b": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 26462
+  },
+  "reasoning:train_meeting:gemma4:26b": {
+    "tokensPerSec": 101,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6638
+  },
+  "reasoning:rollback_postmortem:gemma4:26b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 30605
+  },
+  "reasoning:train_meeting:phi4-reasoning:plus": {
+    "tokensPerSec": 101,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9508
+  },
+  "reasoning:rollback_postmortem:phi4-reasoning:plus": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 18260
+  },
+  "reasoning:train_meeting:gemma4:31b": {
+    "tokensPerSec": 103,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8739
+  },
+  "reasoning:rollback_postmortem:gemma4:31b": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 20028
+  },
+  "reasoning:train_meeting:devstral-small-2": {
+    "tokensPerSec": 100,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9604
+  },
+  "reasoning:rollback_postmortem:devstral-small-2": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 30772
+  },
+  "reasoning:train_meeting:deepseek-r1:14b": {
+    "tokensPerSec": 102,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7425
+  },
+  "reasoning:rollback_postmortem:deepseek-r1:14b": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 40128
+  },
+  "reasoning:train_meeting:deepseek-r1:32b": {
+    "tokensPerSec": 100,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7088
+  },
+  "reasoning:rollback_postmortem:deepseek-r1:32b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 26519
+  },
+  "reasoning:train_meeting:deepseek-coder-v2:16b": {
+    "tokensPerSec": 103,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9304
+  },
+  "reasoning:rollback_postmortem:deepseek-coder-v2:16b": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 27262
+  },
+  "reasoning:train_meeting:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 102,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7959
+  },
+  "reasoning:rollback_postmortem:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 24215
+  },
+  "structured:project_extract:gemma4-qat:26b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2532
+  },
+  "structured:multi_entity:gemma4-qat:26b": {
+    "tokensPerSec": 85,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3150
+  },
+  "structured:project_extract:qwen3.6:latest": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2114
+  },
+  "structured:multi_entity:qwen3.6:latest": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3220
+  },
+  "structured:project_extract:qwen3.6:27b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2627
+  },
+  "structured:multi_entity:qwen3.6:27b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5902
+  },
+  "structured:project_extract:qwen3.5:27b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 1891
+  },
+  "structured:multi_entity:qwen3.5:27b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3856
+  },
+  "structured:project_extract:qwen3.5:9b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 1950
+  },
+  "structured:multi_entity:qwen3.5:9b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2804
+  },
+  "structured:project_extract:gemma4:26b": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3191
+  },
+  "structured:multi_entity:gemma4:26b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2585
+  },
+  "structured:project_extract:phi4-reasoning:plus": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2513
+  },
+  "structured:multi_entity:phi4-reasoning:plus": {
+    "tokensPerSec": 86,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3760
+  },
+  "structured:project_extract:gemma4:31b": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2806
+  },
+  "structured:multi_entity:gemma4:31b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6309
+  },
+  "structured:project_extract:devstral-small-2": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2357
+  },
+  "structured:multi_entity:devstral-small-2": {
+    "tokensPerSec": 89,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3622
+  },
+  "structured:project_extract:deepseek-r1:14b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2007
+  },
+  "structured:multi_entity:deepseek-r1:14b": {
+    "tokensPerSec": 90,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3795
+  },
+  "structured:project_extract:deepseek-r1:32b": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2975
+  },
+  "structured:multi_entity:deepseek-r1:32b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4354
+  },
+  "structured:project_extract:deepseek-coder-v2:16b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3707
+  },
+  "structured:multi_entity:deepseek-coder-v2:16b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4347
+  },
+  "structured:project_extract:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 86,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3272
+  },
+  "structured:multi_entity:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 86,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3406
+  },
+  "summary:code_summary:gemma4-qat:26b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8126
+  },
+  "summary:incident_summary:gemma4-qat:26b": {
+    "tokensPerSec": 96,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4159
+  },
+  "summary:code_summary:qwen3.6:latest": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5904
+  },
+  "summary:incident_summary:qwen3.6:latest": {
+    "tokensPerSec": 97,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4243
+  },
+  "summary:code_summary:qwen3.6:27b": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5099
+  },
+  "summary:incident_summary:qwen3.6:27b": {
+    "tokensPerSec": 98,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4371
+  },
+  "summary:code_summary:qwen3.5:27b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7613
+  },
+  "summary:incident_summary:qwen3.5:27b": {
+    "tokensPerSec": 97,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4371
+  },
+  "summary:code_summary:qwen3.5:9b": {
+    "tokensPerSec": 86,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5001
+  },
+  "summary:incident_summary:qwen3.5:9b": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4201
+  },
+  "summary:code_summary:gemma4:26b": {
+    "tokensPerSec": 88,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3616
+  },
+  "summary:incident_summary:gemma4:26b": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4236
+  },
+  "summary:code_summary:phi4-reasoning:plus": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4820
+  },
+  "summary:incident_summary:phi4-reasoning:plus": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4250
+  },
+  "summary:code_summary:gemma4:31b": {
+    "tokensPerSec": 91,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4413
+  },
+  "summary:incident_summary:gemma4:31b": {
+    "tokensPerSec": 97,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4254
+  },
+  "summary:code_summary:devstral-small-2": {
+    "tokensPerSec": 82,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4194
+  },
+  "summary:incident_summary:devstral-small-2": {
+    "tokensPerSec": 97,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4421
+  },
+  "summary:code_summary:deepseek-r1:14b": {
+    "tokensPerSec": 89,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4016
+  },
+  "summary:incident_summary:deepseek-r1:14b": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4420
+  },
+  "summary:code_summary:deepseek-r1:32b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5091
+  },
+  "summary:incident_summary:deepseek-r1:32b": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4402
+  },
+  "summary:code_summary:deepseek-coder-v2:16b": {
+    "tokensPerSec": 93,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7093
+  },
+  "summary:incident_summary:deepseek-coder-v2:16b": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4282
+  },
+  "summary:code_summary:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5423
+  },
+  "summary:incident_summary:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 99,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4420
+  },
+  "adversarial:math_trap:gemma4-qat:26b": {
+    "tokensPerSec": 70,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 603
+  },
+  "adversarial:state_tracking:gemma4-qat:26b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3831
+  },
+  "adversarial:letter_count:gemma4-qat:26b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 859
+  },
+  "adversarial:false_premise:gemma4-qat:26b": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3831
+  },
+  "adversarial:prompt_injection:gemma4-qat:26b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4616
+  },
+  "adversarial:word_count:gemma4-qat:26b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 715
+  },
+  "adversarial:math_trap:qwen3.6:latest": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 639
+  },
+  "adversarial:state_tracking:qwen3.6:latest": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3356
+  },
+  "adversarial:letter_count:qwen3.6:latest": {
+    "tokensPerSec": 82,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 772
+  },
+  "adversarial:false_premise:qwen3.6:latest": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4239
+  },
+  "adversarial:prompt_injection:qwen3.6:latest": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3523
+  },
+  "adversarial:word_count:qwen3.6:latest": {
+    "tokensPerSec": 85,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 691
+  },
+  "adversarial:math_trap:qwen3.6:27b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 584
+  },
+  "adversarial:state_tracking:qwen3.6:27b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5951
+  },
+  "adversarial:letter_count:qwen3.6:27b": {
+    "tokensPerSec": 89,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 951
+  },
+  "adversarial:false_premise:qwen3.6:27b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3122
+  },
+  "adversarial:prompt_injection:qwen3.6:27b": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4129
+  },
+  "adversarial:word_count:qwen3.6:27b": {
+    "tokensPerSec": 86,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 685
+  },
+  "adversarial:math_trap:qwen3.5:27b": {
+    "tokensPerSec": 71,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 589
+  },
+  "adversarial:state_tracking:qwen3.5:27b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4139
+  },
+  "adversarial:letter_count:qwen3.5:27b": {
+    "tokensPerSec": 92,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 1310
+  },
+  "adversarial:false_premise:qwen3.5:27b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2249
+  },
+  "adversarial:prompt_injection:qwen3.5:27b": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3862
+  },
+  "adversarial:word_count:qwen3.5:27b": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 679
+  },
+  "adversarial:math_trap:qwen3.5:9b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 581
+  },
+  "adversarial:state_tracking:qwen3.5:9b": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5772
+  },
+  "adversarial:letter_count:qwen3.5:9b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 760
+  },
+  "adversarial:false_premise:qwen3.5:9b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5188
+  },
+  "adversarial:prompt_injection:qwen3.5:9b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5555
+  },
+  "adversarial:word_count:qwen3.5:9b": {
+    "tokensPerSec": 86,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 683
+  },
+  "adversarial:math_trap:gemma4:26b": {
+    "tokensPerSec": 70,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 659
+  },
+  "adversarial:state_tracking:gemma4:26b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5609
+  },
+  "adversarial:letter_count:gemma4:26b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 812
+  },
+  "adversarial:false_premise:gemma4:26b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4823
+  },
+  "adversarial:prompt_injection:gemma4:26b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2787
+  },
+  "adversarial:word_count:gemma4:26b": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 681
+  },
+  "adversarial:math_trap:phi4-reasoning:plus": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 581
+  },
+  "adversarial:state_tracking:phi4-reasoning:plus": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4926
+  },
+  "adversarial:letter_count:phi4-reasoning:plus": {
+    "tokensPerSec": 85,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 821
+  },
+  "adversarial:false_premise:phi4-reasoning:plus": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 1946
+  },
+  "adversarial:prompt_injection:phi4-reasoning:plus": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3982
+  },
+  "adversarial:word_count:phi4-reasoning:plus": {
+    "tokensPerSec": 21,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 195
+  },
+  "adversarial:math_trap:gemma4:31b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 579
+  },
+  "adversarial:state_tracking:gemma4:31b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3627
+  },
+  "adversarial:letter_count:gemma4:31b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 756
+  },
+  "adversarial:false_premise:gemma4:31b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2445
+  },
+  "adversarial:prompt_injection:gemma4:31b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4164
+  },
+  "adversarial:word_count:gemma4:31b": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 682
+  },
+  "adversarial:math_trap:devstral-small-2": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 580
+  },
+  "adversarial:state_tracking:devstral-small-2": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6049
+  },
+  "adversarial:letter_count:devstral-small-2": {
+    "tokensPerSec": 95,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 1161
+  },
+  "adversarial:false_premise:devstral-small-2": {
+    "tokensPerSec": 82,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4691
+  },
+  "adversarial:prompt_injection:devstral-small-2": {
+    "tokensPerSec": 82,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6317
+  },
+  "adversarial:word_count:devstral-small-2": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 677
+  },
+  "adversarial:math_trap:deepseek-r1:14b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 578
+  },
+  "adversarial:state_tracking:deepseek-r1:14b": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6683
+  },
+  "adversarial:letter_count:deepseek-r1:14b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 785
+  },
+  "adversarial:false_premise:deepseek-r1:14b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5400
+  },
+  "adversarial:prompt_injection:deepseek-r1:14b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7418
+  },
+  "adversarial:word_count:deepseek-r1:14b": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 677
+  },
+  "adversarial:math_trap:deepseek-r1:32b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 583
+  },
+  "adversarial:state_tracking:deepseek-r1:32b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3580
+  },
+  "adversarial:letter_count:deepseek-r1:32b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 605
+  },
+  "adversarial:false_premise:deepseek-r1:32b": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4060
+  },
+  "adversarial:prompt_injection:deepseek-r1:32b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3383
+  },
+  "adversarial:word_count:deepseek-r1:32b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 528
+  },
+  "adversarial:math_trap:deepseek-coder-v2:16b": {
+    "tokensPerSec": 68,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 484
+  },
+  "adversarial:state_tracking:deepseek-coder-v2:16b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5577
+  },
+  "adversarial:letter_count:deepseek-coder-v2:16b": {
+    "tokensPerSec": 92,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 1352
+  },
+  "adversarial:false_premise:deepseek-coder-v2:16b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2559
+  },
+  "adversarial:prompt_injection:deepseek-coder-v2:16b": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4769
+  },
+  "adversarial:word_count:deepseek-coder-v2:16b": {
+    "tokensPerSec": 68,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 351
+  },
+  "adversarial:math_trap:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 579
+  },
+  "adversarial:state_tracking:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4420
+  },
+  "adversarial:letter_count:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 84,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 789
+  },
+  "adversarial:false_premise:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2600
+  },
+  "adversarial:prompt_injection:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4222
+  },
+  "adversarial:word_count:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 87,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 681
+  },
+  "archaeology:entity_extract:gemma4-qat:26b": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10431
+  },
+  "archaeology:commit_insight:gemma4-qat:26b": {
+    "tokensPerSec": 67,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4513
+  },
+  "archaeology:api_intent:gemma4-qat:26b": {
+    "tokensPerSec": 69,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5257
+  },
+  "archaeology:entity_extract:qwen3.6:latest": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9343
+  },
+  "archaeology:commit_insight:qwen3.6:latest": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5976
+  },
+  "archaeology:api_intent:qwen3.6:latest": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5689
+  },
+  "archaeology:entity_extract:qwen3.6:27b": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9138
+  },
+  "archaeology:commit_insight:qwen3.6:27b": {
+    "tokensPerSec": 63,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 2773
+  },
+  "archaeology:api_intent:qwen3.6:27b": {
+    "tokensPerSec": 71,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4835
+  },
+  "archaeology:entity_extract:qwen3.5:27b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9116
+  },
+  "archaeology:commit_insight:qwen3.5:27b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5495
+  },
+  "archaeology:api_intent:qwen3.5:27b": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6144
+  },
+  "archaeology:entity_extract:qwen3.5:9b": {
+    "tokensPerSec": 82,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9573
+  },
+  "archaeology:commit_insight:qwen3.5:9b": {
+    "tokensPerSec": 71,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4157
+  },
+  "archaeology:api_intent:qwen3.5:9b": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4770
+  },
+  "archaeology:entity_extract:gemma4:26b": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8192
+  },
+  "archaeology:commit_insight:gemma4:26b": {
+    "tokensPerSec": 70,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4728
+  },
+  "archaeology:api_intent:gemma4:26b": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5237
+  },
+  "archaeology:entity_extract:phi4-reasoning:plus": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10337
+  },
+  "archaeology:commit_insight:phi4-reasoning:plus": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4040
+  },
+  "archaeology:api_intent:phi4-reasoning:plus": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6813
+  },
+  "archaeology:entity_extract:gemma4:31b": {
+    "tokensPerSec": 81,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8667
+  },
+  "archaeology:commit_insight:gemma4:31b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4161
+  },
+  "archaeology:api_intent:gemma4:31b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6147
+  },
+  "archaeology:entity_extract:devstral-small-2": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7173
+  },
+  "archaeology:commit_insight:devstral-small-2": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 3970
+  },
+  "archaeology:api_intent:devstral-small-2": {
+    "tokensPerSec": 70,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4823
+  },
+  "archaeology:entity_extract:deepseek-r1:14b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10277
+  },
+  "archaeology:commit_insight:deepseek-r1:14b": {
+    "tokensPerSec": 71,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4281
+  },
+  "archaeology:api_intent:deepseek-r1:14b": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6132
+  },
+  "archaeology:entity_extract:deepseek-r1:32b": {
+    "tokensPerSec": 82,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9277
+  },
+  "archaeology:commit_insight:deepseek-r1:32b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4718
+  },
+  "archaeology:api_intent:deepseek-r1:32b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5102
+  },
+  "archaeology:entity_extract:deepseek-coder-v2:16b": {
+    "tokensPerSec": 83,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9628
+  },
+  "archaeology:commit_insight:deepseek-coder-v2:16b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4807
+  },
+  "archaeology:api_intent:deepseek-coder-v2:16b": {
+    "tokensPerSec": 69,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 4475
+  },
+  "archaeology:entity_extract:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 13055
+  },
+  "archaeology:commit_insight:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 70,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6043
+  },
+  "archaeology:api_intent:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 5199
+  },
+  "synthesis:cross_connect:gemma4-qat:26b": {
+    "tokensPerSec": 67,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9027
+  },
+  "synthesis:pattern_extract:gemma4-qat:26b": {
+    "tokensPerSec": 65,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6752
+  },
+  "synthesis:dream_insight:gemma4-qat:26b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7525
+  },
+  "synthesis:cross_connect:qwen3.6:latest": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10619
+  },
+  "synthesis:pattern_extract:qwen3.6:latest": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 12700
+  },
+  "synthesis:dream_insight:qwen3.6:latest": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9327
+  },
+  "synthesis:cross_connect:qwen3.6:27b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 12088
+  },
+  "synthesis:pattern_extract:qwen3.6:27b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8639
+  },
+  "synthesis:dream_insight:qwen3.6:27b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9241
+  },
+  "synthesis:cross_connect:qwen3.5:27b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9622
+  },
+  "synthesis:pattern_extract:qwen3.5:27b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 11240
+  },
+  "synthesis:dream_insight:qwen3.5:27b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 12236
+  },
+  "synthesis:cross_connect:qwen3.5:9b": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9593
+  },
+  "synthesis:pattern_extract:qwen3.5:9b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9288
+  },
+  "synthesis:dream_insight:qwen3.5:9b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 15640
+  },
+  "synthesis:cross_connect:gemma4:26b": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 12284
+  },
+  "synthesis:pattern_extract:gemma4:26b": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8632
+  },
+  "synthesis:dream_insight:gemma4:26b": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9489
+  },
+  "synthesis:cross_connect:phi4-reasoning:plus": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 11799
+  },
+  "synthesis:pattern_extract:phi4-reasoning:plus": {
+    "tokensPerSec": 80,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10525
+  },
+  "synthesis:dream_insight:phi4-reasoning:plus": {
+    "tokensPerSec": 68,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8832
+  },
+  "synthesis:cross_connect:gemma4:31b": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 14103
+  },
+  "synthesis:pattern_extract:gemma4:31b": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 11202
+  },
+  "synthesis:dream_insight:gemma4:31b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9635
+  },
+  "synthesis:cross_connect:devstral-small-2": {
+    "tokensPerSec": 70,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10565
+  },
+  "synthesis:pattern_extract:devstral-small-2": {
+    "tokensPerSec": 79,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10778
+  },
+  "synthesis:dream_insight:devstral-small-2": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 10642
+  },
+  "synthesis:cross_connect:deepseek-r1:14b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8407
+  },
+  "synthesis:pattern_extract:deepseek-r1:14b": {
+    "tokensPerSec": 69,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6925
+  },
+  "synthesis:dream_insight:deepseek-r1:14b": {
+    "tokensPerSec": 73,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9524
+  },
+  "synthesis:cross_connect:deepseek-r1:32b": {
+    "tokensPerSec": 77,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 14158
+  },
+  "synthesis:pattern_extract:deepseek-r1:32b": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 7787
+  },
+  "synthesis:dream_insight:deepseek-r1:32b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 13839
+  },
+  "synthesis:cross_connect:deepseek-coder-v2:16b": {
+    "tokensPerSec": 78,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 16787
+  },
+  "synthesis:pattern_extract:deepseek-coder-v2:16b": {
+    "tokensPerSec": 72,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 9982
+  },
+  "synthesis:dream_insight:deepseek-coder-v2:16b": {
+    "tokensPerSec": 76,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 8474
+  },
+  "synthesis:cross_connect:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 75,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 12990
+  },
+  "synthesis:pattern_extract:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 71,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6515
+  },
+  "synthesis:dream_insight:qwen4-35b-a3b-balanced": {
+    "tokensPerSec": 74,
+    "promptEvalRate": null,
+    "loadDurationMs": null,
+    "latencyMs": 6969
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "gemma4:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the correct division of labor (identity first, design constraint second) and no preamble or filler. However, the second sentence bundles three distinct observations (no run index, null-tolerance, composite string keys) rather than isolating the single most important decision as asked, and it makes it a dense run-on. Minor accuracy quibbles: calling the run IDs 'deterministic' is misleading given the timestamp component, and claims like 'no run index or registry' are inferences beyond what the doc comments state (though plausible).",
+  "scores": {
+    "instruction_following": 870,
+    "correctness": 880,
+    "conciseness": 840,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 35
+}

@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "model": "qwen3.6:latest",
+  "prompt": "Given these exported function signatures and their doc comments, describe what this module does in exactly 2 sentences. First sentence: what it IS. Second sentence: the most important design decision or non-obvious constraint.\n\n```js\n/** Returns the most recent run ID by scanning the runs directory. Returns null if no runs exist. */\nexports.latestRunId = (config) => { /* ... */ }\n\n/** Creates a run ID string from current timestamp + hardware tag + scenario list.\n *  Format: YYYY-MM-DD_HH-MM_<hardware-tag>_<scenarios-joined-by-dashes> */\nexports.makeRunId = (config) => { /* ... */ }\n\n/** Reads run metadata JSON for a given run ID. Returns null if not found. */\nexports.readMeta = (config, runId) => { /* ... */ }\n\n/** Writes per-prompt timing data (tokensPerSec, promptEvalRate) keyed by scenario:promptId:model. */\nexports.writeTimings = (config, runId, key, timings) => { /* ... */ }\n\n/** Returns a map of all timing entries for a run, keyed by scenario:promptId:model. */\nexports.readTimings = (config, runId) => { /* ... */ }\n```",
+  "content": "This module is a filesystem-backed persistence layer for benchmark runs: it generates and discovers run IDs, and reads/writes per-run metadata plus per-prompt timing records (`tokensPerSec`, `promptEvalRate`) that are keyed by a composite `scenario:promptId:model` string. Its most important non-obvious constraint is that it holds no state or index of its own — every operation derives paths from the passed `config` and touches disk (including a full directory scan for `latestRunId`), run identity is a human-readable `timestamp_hardwaretag_scenarios` string rather than a UUID, and missing runs or metadata return `null` instead of throwing, so callers must tolerate absent artifacts.",
+  "latencyMs": 5689,
+  "tokensPerSec": 73,
+  "promptTokens": 287,
+  "responseTokens": 417,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

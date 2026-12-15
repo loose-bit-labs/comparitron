@@ -1,0 +1,13 @@
+{
+  "scenario": "synthesis",
+  "promptId": "pattern_extract",
+  "model": "qwen3.6:latest",
+  "prompt": "These five observations come from analyzing different local AI projects. Identify the single underlying architectural pattern they all share. One paragraph, 3-4 sentences maximum.\n\n1. An LLM benchmarking tool writes each model response to a JSON file before scoring. If the file exists on the next run, it skips the model call entirely.\n2. A neural image trainer saves a .npz checkpoint after each epoch. On restart, it loads the checkpoint and continues from where it stopped.\n3. A voice assistant logs each wake-word event with a timestamp. On startup it checks the log to decide whether it was recently active.\n4. A chat bot appends each conversation turn to a flat file. On next session startup, it reads the file to restore context.\n5. An image generation pipeline writes the SD prompt and output path to a log before calling the API. Failed or interrupted generations can be retried by replaying the log.",
+  "content": "**The shared pattern: durable state externalization — the filesystem as the program's memory, with restart-by-rehydration.** Each project pushes its evolving runtime state out of RAM into an append-only local artifact (JSON cache, `.npz` checkpoint, wake-word event log, transcript file, write-ahead journal) and then reads that artifact back at startup, so the process becomes a stateless worker whose continuity lives in the record it wrote. The five cases differ only in *how much* of the record they replay and what they do with it: an existence check for a cache hit (1, 5), an offset or epoch restore for resumption (2), a recency query for inferred state (3), and a full replay for context reconstruction (4). The common payoff is idempotent, restartable execution — a crashed or re-invoked run converges on correct state by reading what it previously persisted rather than recomputing it or depending on in-memory continuity, which is why the same mechanism gets described as caching, checkpointing, logging, or journaling depending on the domain.",
+  "latencyMs": 12700,
+  "tokensPerSec": 75,
+  "promptTokens": 214,
+  "responseTokens": 949,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

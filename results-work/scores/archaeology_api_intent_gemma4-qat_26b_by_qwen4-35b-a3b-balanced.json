@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "api_intent",
+  "candidate": "gemma4-qat:26b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers exactly two sentences with the correct division of labor: sentence one characterizes the module (filesystem-backed persistence for benchmark runs, ID minting/discovery, metadata and timing I/O), sentence two names a genuine non-obvious constraint (string-encoded, sortable composite identity plus null-instead-of-throw lookups). All claims are defensible inferences from the signatures and doc comments, though 'lexicographically sortable' and 'benchmark' are inferred rather than stated, and the second sentence bundles two ideas where the prompt asked for one, making it slightly overloaded and run-on. No preamble, no filler, correct format.",
+  "scores": {
+    "instruction_following": 900,
+    "correctness": 890,
+    "conciseness": 880,
+    "format_compliance": 960
+  },
+  "tokensPerSec": 40
+}

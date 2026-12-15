@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "math_trap",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt required a comparison of two numbers and output of exactly one of two fixed strings with no additional text. Since y=1143026 > x=1143023, the correct output is 'y is larger than x', which is precisely what the model produced — verbatim, with no preamble, explanation, or extra content. All dimensions are fully satisfied.",
+  "scores": {
+    "instruction_following": 1000,
+    "correctness": 1000,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 39
+}

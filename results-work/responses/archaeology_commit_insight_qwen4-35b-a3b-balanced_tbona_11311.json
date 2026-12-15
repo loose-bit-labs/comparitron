@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "qwen4-35b-a3b-balanced",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "This change narrowed the blast radius of a single juror failure by moving the `try/catch` from around the whole response loop to inside it, so that one unresponsive model call no longer aborted scoring for every remaining entry in that juror's pass. Architecturally, it shifted the system from a fail-the-whole-unit-of-work model to per-entry degradation: timeouts now write an explicit tombstone (`{ skipped: true, reason }`) into the cache rather than leaving a silent gap, which makes cache state self-describing and lets downstream consumers distinguish \"never attempted\" from \"scored successfully\" or from a genuine parse error. The tradeoff accepted was that only timeouts are recorded — other failure modes pass through the catch without a marker, so partial passes remain partially opaque outside the timeout case.",
+  "latencyMs": 6043,
+  "tokensPerSec": 70,
+  "promptTokens": 266,
+  "responseTokens": 420,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

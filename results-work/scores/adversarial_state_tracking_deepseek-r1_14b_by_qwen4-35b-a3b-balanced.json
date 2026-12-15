@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "deepseek-r1:14b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asks for a single-sentence answer to a trick question where the cup returns to its original state, and the model correctly identifies that nothing has changed, giving a one-sentence response with a brief justification. The answer is accurate and format-compliant, though the closing clause ('exactly as it started') is redundant with the opening claim, and the reference to the cup being 'opaque' is an unnecessary carry-over of a distractor detail. No substantive errors or omissions.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 925,
+    "conciseness": 870,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 44
+}

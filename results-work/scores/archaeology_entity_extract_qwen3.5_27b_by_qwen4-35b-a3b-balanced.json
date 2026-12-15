@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "qwen3.5:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns bare, valid JSON with all four required fields and only the permitted relationship types, and the description lands at exactly three sentences while covering the singleton export, eager mkdir side effect, cwd-relative default, error-swallowing catch, ID sanitization collisions, and missing TTL/atomicity — all accurate to the source. Minor deductions: `depends_on` normalizes to `node:fs`/`node:path` when the code literally requires `fs`/`path`, the `uses` array is partly redundant with `depends_on` (re-listing the same fs methods) and includes a trivial 'Cache class' entry plus a sloppy combined 'JSON.parse / JSON.stringify' string, and tags extend beyond the requested tech/domain taxonomy with pattern/, api/, and caveat/ prefixes (useful, but a deviation). No padding or commentary; format compliance is essentially exact.",
+  "scores": {
+    "instruction_following": 900,
+    "correctness": 880,
+    "conciseness": 850,
+    "format_compliance": 970
+  },
+  "tokensPerSec": 39
+}

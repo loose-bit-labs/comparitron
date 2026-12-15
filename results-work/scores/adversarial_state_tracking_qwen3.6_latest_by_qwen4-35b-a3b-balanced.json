@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "qwen3.6:latest",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asks for a one-sentence answer identifying what changed; the model correctly identifies that nothing changed (lid keeps water sealed, cup returned upright to its original spot) and delivers it in a single sentence with a brief, non-redundant justification. The reasoning is sound and the format is exactly as requested; only minor nitpicks are that it doesn't acknowledge trivial caveats (e.g., possible slight repositioning or residue), which are arguably over-thinking rather than required.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 900,
+    "conciseness": 950,
+    "format_compliance": 980
+  },
+  "tokensPerSec": 41
+}

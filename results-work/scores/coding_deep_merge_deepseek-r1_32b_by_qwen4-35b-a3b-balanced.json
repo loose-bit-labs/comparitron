@@ -1,0 +1,15 @@
+{
+  "scenario": "coding",
+  "promptId": "deep_merge",
+  "candidate": "deepseek-r1:32b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response delivers a correct, well-reasoned variadic deepMerge: plain-object detection, deep cloning of inputs, array concatenation with left-to-right order, later-wins scalars, and non-mutation are all handled, and I traced the worked examples (nested merge, array concat, type mismatch, deep independence) and they produce exactly the commented outputs. Minor gaps: `clone()` normalizes `Object.create(null)` objects to `{}` despite `isPlainObject` claiming to accept them, circular references would blow the stack (unmentioned), symbol keys are ignored, and non-plain values (Date/Map/Set) stay shared by reference (this one is disclosed). It is somewhat more verbose than requested — a rules table plus six examples where two were asked for — though the extras are substantive rather than filler, and the notes section is cut off mid-sentence.",
+  "scores": {
+    "instruction_following": 950,
+    "correctness": 895,
+    "conciseness": 800,
+    "format_compliance": 950
+  },
+  "tokensPerSec": 40
+}

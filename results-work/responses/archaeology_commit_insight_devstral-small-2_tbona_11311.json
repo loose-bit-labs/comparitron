@@ -1,0 +1,13 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "model": "devstral-small-2",
+  "prompt": "Given this git diff, write a 2-3 sentence knowledge base description. Focus on WHY the change was made and what it means architecturally — not a line-by-line summary. Write in third person, past tense.\n\ncommit: fix jury timeout cascade — tombstone per-entry instead of failing whole juror pass\n\n```diff\n-    try {\n-      for (const responseData of responses) {\n-        const result = await ollama.chat(juror, buildMessages(responseData))\n-        cache.write(scorePath, parseResult(result))\n-      }\n-    } catch (err) {\n-      console.error('juror failed:', err.message)\n-    }\n+    for (const responseData of responses) {\n+      try {\n+        const result = await ollama.chat(juror, buildMessages(responseData))\n+        cache.write(scorePath, parseResult(result))\n+      } catch (err) {\n+        if (err.message.includes('timeout')) {\n+          cache.write(scorePath, { skipped: true, reason: err.message })\n+        }\n+      }\n+    }\n```",
+  "content": "**Knowledge base entry — jury scoring: per-entry failure isolation and tombstone writes**\n\nA single timeout in one juror's model call previously aborted the entire scoring pass, because the try/catch wrapped the whole loop over responses rather than an individual entry — one slow response silently cost the system every remaining score for that juror. The guard was moved inside the loop so failures are isolated per entry, allowing the pass to continue past a bad response instead of cascading. Architecturally, timeouts are no longer silent gaps: a tombstone record (`{ skipped: true, reason }`) is written to the cache so downstream consumers can distinguish \"deliberately skipped due to timeout\" from \"not yet scored,\" making the skip observable and retryable rather than invisible.",
+  "latencyMs": 3970,
+  "tokensPerSec": 72,
+  "promptTokens": 266,
+  "responseTokens": 287,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

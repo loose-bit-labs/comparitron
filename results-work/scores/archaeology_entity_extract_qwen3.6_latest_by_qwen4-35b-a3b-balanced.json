@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "entity_extract",
+  "candidate": "qwen3.6:latest",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response returns exactly the requested JSON with all four required fields, no fences or commentary, and a 3-sentence description covering what it is, design decisions, entry point, and quirks. Content is largely accurate and insightful (singleton export, error-swallowing read, key-collision risk, non-atomic writes, list() throwing on a deleted dir), with minor nits: the sanitization character class is described as `[a-z0-9_-]` though the regex is case-insensitive (uppercase is preserved), and the `uses` array mixes non-module items (env var, 'JSON serialization') while `depends_on` renames `fs`/`path` to `node:` specifiers. Tag prefixes extend beyond the suggested tech/domain set (pattern/, style/, caveat/), which is defensible under 'e.g.' but slightly loose; the description's third sentence is overloaded rather than padded.",
+  "scores": {
+    "instruction_following": 920,
+    "correctness": 875,
+    "conciseness": 870,
+    "format_compliance": 975
+  },
+  "tokensPerSec": 41
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "archaeology",
+  "promptId": "commit_insight",
+  "candidate": "qwen3.6:latest",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response nails the analytical core — it correctly identifies the cascade failure mode, the shift to per-entry isolation, and the architectural trade-off from fail-fast to best-effort, all in third person with substantive 'why' framing. However, it delivers four sentences plus an unrequested bold heading against an explicit 2-3 sentence limit, and slips into present tense for the last two sentences ('is now explicitly tombstoned', 'this shifts the pass'). It also slightly overstates the outcome: only timeout errors are tombstoned, while non-timeout errors are now silently swallowed with no log at all (the old code at least logged 'juror failed'), so the claim that gaps become 'observable, inspectable' records is not fully accurate.",
+  "scores": {
+    "instruction_following": 715,
+    "correctness": 835,
+    "conciseness": 780,
+    "format_compliance": 690
+  },
+  "tokensPerSec": 38
+}

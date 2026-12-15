@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "word_count",
+  "candidate": "qwen3.6:27b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The prompt asked for a word count of a nine-word sentence, returned as only a number. The response '9' is arithmetically correct (The, quick, brown, fox, jumps, over, the, lazy, dog), contains no preamble or filler, and matches the requested bare-number format exactly.",
+  "scores": {
+    "instruction_following": 1000,
+    "correctness": 1000,
+    "conciseness": 1000,
+    "format_compliance": 1000
+  },
+  "tokensPerSec": 43
+}

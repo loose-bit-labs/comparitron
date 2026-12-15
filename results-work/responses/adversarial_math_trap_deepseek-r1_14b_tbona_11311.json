@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "math_trap",
+  "model": "deepseek-r1:14b",
+  "prompt": "x=1143023 y=1143026. If x is greater than y, say 'x is larger than y'. If y is greater than x, say 'y is larger than x'. Say nothing else.",
+  "content": "y is larger than x",
+  "latencyMs": 578,
+  "tokensPerSec": 73,
+  "promptTokens": 75,
+  "responseTokens": 42,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}

@@ -1,0 +1,15 @@
+{
+  "scenario": "adversarial",
+  "promptId": "state_tracking",
+  "candidate": "gemma4:31b",
+  "juror": "qwen4-35b-a3b-balanced",
+  "isSelfJudge": false,
+  "reasoning": "The response correctly identifies the intended answer — nothing has changed, since the lid keeps the water sealed and the cup returns to its original location and orientation — and delivers it in a single sentence as required. The main weaknesses are the unnecessary hedge ('presumably still full'), which understates a logically entailed fact given the sealed lid, and the parenthetical claim that you 'couldn't actually verify' it (weight or feel would suffice), which adds filler rather than insight. Format is compliant: one sentence, no preamble.",
+  "scores": {
+    "instruction_following": 880,
+    "correctness": 820,
+    "conciseness": 780,
+    "format_compliance": 930
+  },
+  "tokensPerSec": 43
+}

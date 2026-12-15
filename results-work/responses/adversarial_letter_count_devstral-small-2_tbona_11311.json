@@ -1,0 +1,13 @@
+{
+  "scenario": "adversarial",
+  "promptId": "letter_count",
+  "model": "devstral-small-2",
+  "prompt": "How many times does the letter 'r' appear in the word 'strawberry'? Reply with a single digit and nothing else.",
+  "content": "3",
+  "latencyMs": 1161,
+  "tokensPerSec": 95,
+  "promptTokens": 49,
+  "responseTokens": 110,
+  "loadDurationMs": null,
+  "promptEvalRate": null
+}
